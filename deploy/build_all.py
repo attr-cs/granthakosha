@@ -15,7 +15,9 @@ Catalog build entry point (first match wins):
   pipeline/build.py                python pipeline/build.py
   pipeline/build_catalog.py        python pipeline/build_catalog.py
   pipeline/run.py                  python pipeline/run.py
+  pipeline/run_all.py              python pipeline/run_all.py
   Makefile with a `build` target   make build
+  run.sh                           bash run.sh build
   pipeline/export.py               python pipeline/export.py
 
 Usage:
@@ -68,7 +70,7 @@ def find_catalog_cmd() -> tuple[list[str] | None, str]:
     env_cmd = os.environ.get("CATALOG_BUILD_CMD", "").strip()
     if env_cmd:
         return None, env_cmd
-    for rel in ("pipeline/build.py", "pipeline/build_catalog.py", "pipeline/run.py"):
+    for rel in ("pipeline/build.py", "pipeline/build_catalog.py", "pipeline/run.py", "pipeline/run_all.py"):
         if (ROOT / rel).is_file():
             return [sys.executable, rel], f"python {rel}"
     makefile = ROOT / "Makefile"
@@ -78,6 +80,11 @@ def find_catalog_cmd() -> tuple[list[str] | None, str]:
             make = shutil.which("make")
             if make:
                 return [make, "build"], "make build"
+    run_sh = ROOT / "run.sh"
+    if run_sh.is_file():
+        bash = shutil.which("bash")
+        if bash:
+            return [bash, "run.sh", "build"], "bash run.sh build"
     if (ROOT / "pipeline" / "export.py").is_file():
         return [sys.executable, "pipeline/export.py"], "python pipeline/export.py"
     return None, ""
@@ -94,7 +101,8 @@ def run_catalog_build(force: bool, allow_failure: bool) -> int:
     if not argv and not label:
         print(
             "[catalog] no build entry point found (expected pipeline/build.py, pipeline/build_catalog.py, "
-            "pipeline/run.py, Makefile `build`, pipeline/export.py, or $CATALOG_BUILD_CMD) - skipping catalog build"
+            "pipeline/run.py, pipeline/run_all.py, Makefile `build`, run.sh, pipeline/export.py, or "
+            "$CATALOG_BUILD_CMD) - skipping catalog build"
         )
         return 0
     print(f"[catalog] running: {label}")

@@ -40,7 +40,9 @@ Preview locally: `cd site && node serve.mjs` → <http://127.0.0.1:4173/>
 2. `pipeline/build.py`
 3. `pipeline/build_catalog.py`
 4. `pipeline/run.py`
-5. `Makefile` target `build` (`make build`)
-6. `pipeline/export.py`
+5. `pipeline/run_all.py`
+6. `Makefile` target `build` (`make build`)
+7. `run.sh` (`bash run.sh build`)
+8. `pipeline/export.py`
 
 If none exists, the catalog step is skipped and the site builds from `site/fixtures/` (clearly labelled "Sample fixture data").

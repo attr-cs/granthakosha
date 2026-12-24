@@ -30,8 +30,10 @@ Granthakosha is a static site: a Python pipeline builds the catalog export (`cat
        2. `pipeline/build.py`
        3. `pipeline/build_catalog.py`
        4. `pipeline/run.py`
-       5. `Makefile` target `build` (`make build`)
-       6. `pipeline/export.py`
+       5. `pipeline/run_all.py`
+       6. `Makefile` target `build` (`make build`)
+       7. `run.sh` (`bash run.sh build`)
+       8. `pipeline/export.py`
      - **Site step**: `node site/build.mjs` (reads `catalog/export/`, falls back to `site/fixtures/` with a visible "Sample fixture data" banner when the export is absent).
      - Writes `site/dist/.nojekyll` and prints a summary from `site/dist/build-info.json`.
    - `actions/upload-pages-artifact@v5` uploads `site/dist` with `include-hidden-files: true` (so `.nojekyll` is included).
