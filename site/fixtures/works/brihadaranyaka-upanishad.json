@@ -1,0 +1,99 @@
+{
+  "work": {
+    "id": "brihadaranyaka-upanishad",
+    "title_sa": "बृहदारण्यकोपनिषद्",
+    "title_translit": "Bṛhadāraṇyakopaniṣad",
+    "title_en": "Brihadaranyaka Upanishad",
+    "aliases": [
+      "Brihadaranyaka"
+    ],
+    "category": "upanishad",
+    "subcategory": null,
+    "tradition": [
+      "Hinduism",
+      "Vedanta"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Vedic period (traditional)",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": null,
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "One of the longest and oldest principal Upanishads, traditionally attached to the Shukla Yajurveda.",
+    "status": "canonical"
+  },
+  "editions": [
+    {
+      "id": "fixture:brihadaranyaka-upanishad-text",
+      "work_id": "brihadaranyaka-upanishad",
+      "title": "Brihadaranyaka Upanishad — Sanskrit text (sample record)",
+      "type": "original",
+      "author_id": null,
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "Sanskrit",
+      "script": "Devanagari",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    }
+  ],
+  "versions": [
+    {
+      "id": "fixture:v-bu-1",
+      "work_id": "brihadaranyaka-upanishad",
+      "edition_id": null,
+      "seq": 1,
+      "date_label": "Vedic period (traditional)",
+      "date_start": null,
+      "date_end": null,
+      "event": "composed",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    }
+  ],
+  "lineage": [
+    {
+      "id": "fixture:e13",
+      "from_type": "work",
+      "from_id": "brahma-sutra-bhashya-shankara",
+      "to_type": "work",
+      "to_id": "brihadaranyaka-upanishad",
+      "relation": "cites",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "low"
+    }
+  ],
+  "passages": [],
+  "topics": [
+    {
+      "topic_id": "atman",
+      "count": 1
+    },
+    {
+      "topic_id": "brahman",
+      "count": 1
+    }
+  ]
+}

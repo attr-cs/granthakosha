@@ -1,0 +1,231 @@
+{
+  "work": {
+    "id": "brahma-sutras",
+    "title_sa": "ब्रह्मसूत्र",
+    "title_translit": "Brahmasūtra",
+    "title_en": "The Brahma Sutras",
+    "aliases": [
+      "Vedanta Sutra",
+      "Brahmasutra",
+      "Vedantasutra"
+    ],
+    "category": "darshana",
+    "subcategory": "vedanta",
+    "tradition": [
+      "Hinduism",
+      "Vedanta"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Traditional",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "badarayana",
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "Aphorisms (sutras) systematizing the teaching of the Upanishads; the root text of Vedanta.",
+    "status": "canonical"
+  },
+  "editions": [
+    {
+      "id": "fixture:brahma-sutras-text",
+      "work_id": "brahma-sutras",
+      "title": "Brahma Sutras — Sanskrit text (sample record)",
+      "type": "original",
+      "author_id": "badarayana",
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "Sanskrit",
+      "script": "Devanagari",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    },
+    {
+      "id": "fixture:brahma-sutras-translation",
+      "work_id": "brahma-sutras",
+      "title": "The Brahma Sutras — English translation (sample record)",
+      "type": "translation",
+      "author_id": null,
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "English",
+      "script": "Latin",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    }
+  ],
+  "versions": [
+    {
+      "id": "fixture:v-bs-1",
+      "work_id": "brahma-sutras",
+      "edition_id": null,
+      "seq": 1,
+      "date_label": "Unknown (scholarly estimates vary)",
+      "date_start": null,
+      "date_end": null,
+      "event": "composed",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    },
+    {
+      "id": "fixture:v-bs-2",
+      "work_id": "brahma-sutras",
+      "edition_id": null,
+      "seq": 2,
+      "date_label": "c. 8th century CE (traditional)",
+      "date_start": null,
+      "date_end": null,
+      "event": "commented",
+      "actor_id": "shankara",
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    },
+    {
+      "id": "fixture:v-bs-3",
+      "work_id": "brahma-sutras",
+      "edition_id": null,
+      "seq": 3,
+      "date_label": "c. 11th–12th century CE",
+      "date_start": null,
+      "date_end": null,
+      "event": "commented",
+      "actor_id": "ramanuja",
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    },
+    {
+      "id": "fixture:v-bs-4",
+      "work_id": "brahma-sutras",
+      "edition_id": null,
+      "seq": 4,
+      "date_label": "c. 13th century CE",
+      "date_start": null,
+      "date_end": null,
+      "event": "commented",
+      "actor_id": "madhva",
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    }
+  ],
+  "lineage": [
+    {
+      "id": "fixture:e03",
+      "from_type": "work",
+      "from_id": "brahma-sutras",
+      "to_type": "person",
+      "to_id": "badarayana",
+      "relation": "authored_by",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:e08",
+      "from_type": "work",
+      "from_id": "brahma-sutra-bhashya-shankara",
+      "to_type": "work",
+      "to_id": "brahma-sutras",
+      "relation": "commentary_on",
+      "evidence_edition_id": "fixture:brahma-sutra-bhashya-shankara-text",
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:e19",
+      "from_type": "work",
+      "from_id": "brahma-sutras",
+      "to_type": "person",
+      "to_id": "shankara",
+      "relation": "commented_by",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:e20",
+      "from_type": "work",
+      "from_id": "brahma-sutras",
+      "to_type": "person",
+      "to_id": "ramanuja",
+      "relation": "commented_by",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:e21",
+      "from_type": "work",
+      "from_id": "brahma-sutras",
+      "to_type": "person",
+      "to_id": "madhva",
+      "relation": "commented_by",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "medium"
+    }
+  ],
+  "passages": [
+    {
+      "id": "fixture:p-bs-1-1-1",
+      "edition_id": "fixture:brahma-sutras-text",
+      "work_id": "brahma-sutras",
+      "location": "1.1.1",
+      "text": "अथातो ब्रह्मजिज्ञासा",
+      "lang": "sa",
+      "translation": "Now, therefore, the inquiry into Brahman.",
+      "translation_lang": "en",
+      "source_url": null
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "brahman",
+      "count": 1
+    },
+    {
+      "topic_id": "vedanta",
+      "count": 1
+    }
+  ]
+}

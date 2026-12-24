@@ -1,0 +1,192 @@
+[
+  {
+    "id": "vyasa",
+    "name": "Vyasa",
+    "aliases": [
+      "Vedavyasa",
+      "Krishna Dvaipayana"
+    ],
+    "roles": [
+      "author"
+    ],
+    "dates": "Traditional; no verified historical dates",
+    "tradition": "Hindu tradition",
+    "bio": "Traditionally credited with compiling the Vedas and with composing the Mahabharata and the Puranas.",
+    "guru_ids": [],
+    "shishya_ids": [],
+    "source_url": null
+  },
+  {
+    "id": "valmiki",
+    "name": "Valmiki",
+    "aliases": [],
+    "roles": [
+      "author"
+    ],
+    "dates": "Traditional; no verified historical dates",
+    "tradition": "Hindu tradition",
+    "bio": "Traditional author of the Ramayana.",
+    "guru_ids": [],
+    "shishya_ids": [],
+    "source_url": null
+  },
+  {
+    "id": "badarayana",
+    "name": "Badarayana",
+    "aliases": [
+      "Vedavyasa (traditional identification)"
+    ],
+    "roles": [
+      "author"
+    ],
+    "dates": "Traditional; no verified historical dates",
+    "tradition": "Hindu tradition",
+    "bio": "Traditional author of the Brahma Sutras.",
+    "guru_ids": [],
+    "shishya_ids": [],
+    "source_url": null
+  },
+  {
+    "id": "patanjali",
+    "name": "Patanjali",
+    "aliases": [],
+    "roles": [
+      "author"
+    ],
+    "dates": "Traditional; no verified historical dates",
+    "tradition": "Hindu tradition",
+    "bio": "Traditional author of the Yoga Sutras.",
+    "guru_ids": [],
+    "shishya_ids": [],
+    "source_url": null
+  },
+  {
+    "id": "shankara",
+    "name": "Adi Shankara",
+    "aliases": [
+      "Śaṅkara",
+      "Shankaracharya",
+      "Śaṅkarācārya"
+    ],
+    "roles": [
+      "author",
+      "commentator"
+    ],
+    "dates": "c. 8th century CE (traditional dates vary)",
+    "tradition": "Advaita Vedanta",
+    "bio": "Philosopher of Advaita Vedanta, author of commentaries on the Brahma Sutras, the Bhagavad Gita and the principal Upanishads.",
+    "guru_ids": [
+      "govinda-bhagavatpada"
+    ],
+    "shishya_ids": [
+      "sureshvara"
+    ],
+    "source_url": null
+  },
+  {
+    "id": "ishvarakrishna",
+    "name": "Ishvarakrishna",
+    "aliases": [
+      "Īśvarakṛṣṇa"
+    ],
+    "roles": [
+      "author"
+    ],
+    "dates": "Traditional; no verified historical dates",
+    "tradition": "Samkhya",
+    "bio": "Author of the Samkhyakarika.",
+    "guru_ids": [],
+    "shishya_ids": [],
+    "source_url": null
+  },
+  {
+    "id": "ramanuja",
+    "name": "Ramanuja",
+    "aliases": [
+      "Rāmānuja",
+      "Ramanujacharya"
+    ],
+    "roles": [
+      "author",
+      "commentator"
+    ],
+    "dates": "c. 1017–1137 CE",
+    "tradition": "Vishishtadvaita Vedanta",
+    "bio": "Philosopher of Vishishtadvaita Vedanta, author of the Sri Bhashya on the Brahma Sutras and a commentary on the Bhagavad Gita.",
+    "guru_ids": [],
+    "shishya_ids": [],
+    "source_url": null
+  },
+  {
+    "id": "madhva",
+    "name": "Madhva",
+    "aliases": [
+      "Madhvacharya",
+      "Ānandatīrtha"
+    ],
+    "roles": [
+      "author",
+      "commentator"
+    ],
+    "dates": "c. 1238–1317 CE",
+    "tradition": "Dvaita Vedanta",
+    "bio": "Philosopher of Dvaita Vedanta, author of commentaries on the Brahma Sutras, the Bhagavad Gita and the Upanishads.",
+    "guru_ids": [],
+    "shishya_ids": [],
+    "source_url": null
+  },
+  {
+    "id": "govinda-bhagavatpada",
+    "name": "Govinda Bhagavatpada",
+    "aliases": [
+      "Govindapada"
+    ],
+    "roles": [
+      "guru"
+    ],
+    "dates": "Traditional; no verified historical dates",
+    "tradition": "Advaita Vedanta",
+    "bio": "Traditional guru of Adi Shankara.",
+    "guru_ids": [],
+    "shishya_ids": [
+      "shankara"
+    ],
+    "source_url": null
+  },
+  {
+    "id": "sureshvara",
+    "name": "Sureshvara",
+    "aliases": [
+      "Sureśvara",
+      "Mandanamishra (traditional identification)"
+    ],
+    "roles": [
+      "author",
+      "shishya"
+    ],
+    "dates": "Traditional; no verified historical dates",
+    "tradition": "Advaita Vedanta",
+    "bio": "Traditional disciple of Adi Shankara and author of works on Advaita Vedanta.",
+    "guru_ids": [
+      "shankara"
+    ],
+    "shishya_ids": [],
+    "source_url": null
+  },
+  {
+    "id": "edwin-arnold",
+    "name": "Edwin Arnold",
+    "aliases": [
+      "Sir Edwin Arnold"
+    ],
+    "roles": [
+      "translator"
+    ],
+    "dates": "1832–1904 CE",
+    "tradition": "Modern study",
+    "bio": "English poet and journalist, translator of the Bhagavad Gita as The Song Celestial (1885).",
+    "guru_ids": [],
+    "shishya_ids": [],
+    "source_url": null
+  }
+]

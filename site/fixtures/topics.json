@@ -1,0 +1,718 @@
+{
+  "topics": [
+    {
+      "id": "dharma",
+      "name": "Dharma",
+      "name_sa": "धर्म",
+      "aliases": [
+        "Dharma",
+        "धर्म",
+        "dharma",
+        "righteousness",
+        "duty",
+        "law"
+      ],
+      "type": "concept",
+      "description": "Order, duty, righteousness and the law of conduct; a central concept across the epics, Dharmashastra and the Bhagavad Gita.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "karma",
+      "name": "Karma",
+      "name_sa": "कर्म",
+      "aliases": [
+        "Karma",
+        "कर्म",
+        "karma",
+        "action"
+      ],
+      "type": "concept",
+      "description": "Action and its consequences; in the Bhagavad Gita, the path of action without attachment to results.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "yoga",
+      "name": "Yoga",
+      "name_sa": "योग",
+      "aliases": [
+        "Yoga",
+        "योग",
+        "yoga"
+      ],
+      "type": "concept",
+      "description": "Discipline and union; in the Yoga Sutras, the stilling of the fluctuations of the mind (yogaś citta-vṛtti-nirodhaḥ).",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "atman",
+      "name": "Atman",
+      "name_sa": "आत्मन्",
+      "aliases": [
+        "Ātman",
+        "Atman",
+        "आत्मा",
+        "Self"
+      ],
+      "type": "concept",
+      "description": "The self or inner principle; a central term in the Upanishads and Vedanta.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "brahman",
+      "name": "Brahman",
+      "name_sa": "ब्रह्मन्",
+      "aliases": [
+        "Brahman",
+        "ब्रह्म"
+      ],
+      "type": "concept",
+      "description": "The ultimate reality in Vedanta; the subject of the Brahma Sutras and the Upanishads.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "moksha",
+      "name": "Moksha",
+      "name_sa": "मोक्ष",
+      "aliases": [
+        "Mokṣa",
+        "Moksha",
+        "मोक्ष",
+        "liberation",
+        "release"
+      ],
+      "type": "concept",
+      "description": "Liberation or release from bondage and rebirth; the goal of many Indian philosophical and religious paths.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "bhakti",
+      "name": "Bhakti",
+      "name_sa": "भक्ति",
+      "aliases": [
+        "Bhakti",
+        "भक्ति",
+        "devotion"
+      ],
+      "type": "concept",
+      "description": "Devotion and loving participation in the divine; a major theme of the Puranas and later devotional literature.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "samsara",
+      "name": "Samsara",
+      "name_sa": "संसार",
+      "aliases": [
+        "Saṃsāra",
+        "Samsara",
+        "संसार",
+        "rebirth",
+        "cycle of birth and death"
+      ],
+      "type": "concept",
+      "description": "The cycle of birth, death and rebirth.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "maya",
+      "name": "Maya",
+      "name_sa": "माया",
+      "aliases": [
+        "Māyā",
+        "Maya",
+        "माया",
+        "illusion"
+      ],
+      "type": "concept",
+      "description": "Illusion or creative power; in Advaita Vedanta, the power that veils Brahman.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "krishna",
+      "name": "Krishna",
+      "name_sa": "कृष्ण",
+      "aliases": [
+        "Kṛṣṇa",
+        "Krishna",
+        "कृष्ण"
+      ],
+      "type": "deity",
+      "description": "God in the Bhagavad Gita and a central figure of Vaishnava devotion and the Bhagavata Purana.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "vishnu",
+      "name": "Vishnu",
+      "name_sa": "विष्णु",
+      "aliases": [
+        "Viṣṇu",
+        "Vishnu",
+        "विष्णु"
+      ],
+      "type": "deity",
+      "description": "One of the great Hindu deities; the preserver in the trimurti and the focus of Vaishnava traditions.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "agni",
+      "name": "Agni",
+      "name_sa": "अग्नि",
+      "aliases": [
+        "Agni",
+        "अग्नि",
+        "fire"
+      ],
+      "type": "deity",
+      "description": "The deity of fire and the divine officiant of the sacrifice; the first hymn of the Rigveda is addressed to Agni.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "shiva",
+      "name": "Shiva",
+      "name_sa": "शिव",
+      "aliases": [
+        "Śiva",
+        "Shiva",
+        "शिव"
+      ],
+      "type": "deity",
+      "description": "One of the great Hindu deities; the focus of Shaiva traditions.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "kurukshetra",
+      "name": "Kurukshetra",
+      "name_sa": "कुरुक्षेत्र",
+      "aliases": [
+        "Kurukṣetra",
+        "Kurukshetra",
+        "कुरुक्षेत्र"
+      ],
+      "type": "place",
+      "description": "The plain on which the Mahabharata war is set and where the Bhagavad Gita dialogue takes place.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "yajna",
+      "name": "Yajna",
+      "name_sa": "यज्ञ",
+      "aliases": [
+        "Yajña",
+        "Yajna",
+        "यज्ञ",
+        "sacrifice"
+      ],
+      "type": "ritual",
+      "description": "Vedic sacrifice and offering; a central ritual of the Vedic corpus.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "vedanta",
+      "name": "Vedanta",
+      "name_sa": "वेदान्त",
+      "aliases": [
+        "Vedānta",
+        "Vedanta",
+        "वेदान्त"
+      ],
+      "type": "school",
+      "description": "The philosophical traditions grounded in the Upanishads, Bhagavad Gita and Brahma Sutras.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "advaita",
+      "name": "Advaita Vedanta",
+      "name_sa": "अद्वैत",
+      "aliases": [
+        "Advaita",
+        "Advaita Vedanta",
+        "अद्वैत"
+      ],
+      "type": "school",
+      "description": "The non-dual school of Vedanta, associated with Adi Shankara.",
+      "parent_topic_id": "vedanta",
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "samkhya",
+      "name": "Samkhya",
+      "name_sa": "सांख्य",
+      "aliases": [
+        "Sāṃkhya",
+        "Samkhya",
+        "Sankhya",
+        "सांख्य"
+      ],
+      "type": "school",
+      "description": "One of the six classical schools of Indian philosophy; the Samkhyakarika is its root text.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "adi-shankara",
+      "name": "Adi Shankara",
+      "name_sa": "आदि शङ्कर",
+      "aliases": [
+        "Adi Shankara",
+        "Śaṅkara",
+        "Shankara",
+        "Shankaracharya",
+        "आदि शङ्कर"
+      ],
+      "type": "person",
+      "description": "Philosopher of Advaita Vedanta, author of commentaries on the Brahma Sutras, the Bhagavad Gita and the principal Upanishads.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "canonical"
+    },
+    {
+      "id": "om",
+      "name": "Om",
+      "name_sa": "ॐ",
+      "aliases": [
+        "Oṃ",
+        "Om",
+        "Aum",
+        "ॐ"
+      ],
+      "type": "mantra",
+      "description": "The sacred syllable, chanted at the beginning and end of recitation and meditation.",
+      "parent_topic_id": null,
+      "source_url": null,
+      "status": "provisional"
+    }
+  ],
+  "topic_edges": [
+    {
+      "id": "fixture:te01",
+      "from_topic_id": "dharma",
+      "to_topic_id": "karma",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te02",
+      "from_topic_id": "dharma",
+      "to_topic_id": "moksha",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te03",
+      "from_topic_id": "karma",
+      "to_topic_id": "samsara",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te04",
+      "from_topic_id": "samsara",
+      "to_topic_id": "moksha",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te05",
+      "from_topic_id": "atman",
+      "to_topic_id": "brahman",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te06",
+      "from_topic_id": "atman",
+      "to_topic_id": "moksha",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te07",
+      "from_topic_id": "brahman",
+      "to_topic_id": "vedanta",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te08",
+      "from_topic_id": "vedanta",
+      "to_topic_id": "samkhya",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te09",
+      "from_topic_id": "yoga",
+      "to_topic_id": "samkhya",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te10",
+      "from_topic_id": "krishna",
+      "to_topic_id": "vishnu",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te11",
+      "from_topic_id": "vishnu",
+      "to_topic_id": "bhakti",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te12",
+      "from_topic_id": "krishna",
+      "to_topic_id": "bhakti",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te13",
+      "from_topic_id": "agni",
+      "to_topic_id": "yajna",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te14",
+      "from_topic_id": "yajna",
+      "to_topic_id": "karma",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te15",
+      "from_topic_id": "adi-shankara",
+      "to_topic_id": "vedanta",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te16",
+      "from_topic_id": "maya",
+      "to_topic_id": "brahman",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te17",
+      "from_topic_id": "bhakti",
+      "to_topic_id": "moksha",
+      "relation": "related",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:te18",
+      "from_topic_id": "advaita",
+      "to_topic_id": "vedanta",
+      "relation": "broader",
+      "confidence": "high"
+    }
+  ],
+  "topic_mentions": [
+    {
+      "id": "fixture:tm01",
+      "topic_id": "dharma",
+      "passage_id": "fixture:p-bg-4-7",
+      "edition_id": "fixture:bhagavad-gita-original",
+      "work_id": "bhagavad-gita",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm02",
+      "topic_id": "dharma",
+      "passage_id": "fixture:p-bg-18-66",
+      "edition_id": "fixture:bhagavad-gita-original",
+      "work_id": "bhagavad-gita",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm03",
+      "topic_id": "karma",
+      "passage_id": "fixture:p-bg-2-47",
+      "edition_id": "fixture:bhagavad-gita-original",
+      "work_id": "bhagavad-gita",
+      "count": 2,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm04",
+      "topic_id": "yoga",
+      "passage_id": "fixture:p-ys-1-2",
+      "edition_id": "fixture:yoga-sutras-text",
+      "work_id": "yoga-sutras",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm05",
+      "topic_id": "brahman",
+      "passage_id": "fixture:p-bs-1-1-1",
+      "edition_id": "fixture:brahma-sutras-text",
+      "work_id": "brahma-sutras",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm06",
+      "topic_id": "agni",
+      "passage_id": "fixture:p-rv-1-1-1",
+      "edition_id": "fixture:rigveda-text",
+      "work_id": "rigveda",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm07",
+      "topic_id": "yajna",
+      "passage_id": "fixture:p-rv-1-1-1",
+      "edition_id": "fixture:rigveda-text",
+      "work_id": "rigveda",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm08",
+      "topic_id": "atman",
+      "passage_id": "fixture:p-bg-2-20",
+      "edition_id": "fixture:bhagavad-gita-original",
+      "work_id": "bhagavad-gita",
+      "count": 1,
+      "method": "curated",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:tm09",
+      "topic_id": "moksha",
+      "passage_id": "fixture:p-bg-18-66",
+      "edition_id": "fixture:bhagavad-gita-original",
+      "work_id": "bhagavad-gita",
+      "count": 1,
+      "method": "curated",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:tm10",
+      "topic_id": "dharma",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "mahabharata",
+      "count": 1,
+      "method": "seed",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:tm11",
+      "topic_id": "dharma",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "ramayana",
+      "count": 1,
+      "method": "seed",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:tm12",
+      "topic_id": "krishna",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "bhagavad-gita",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm13",
+      "topic_id": "kurukshetra",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "bhagavad-gita",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm14",
+      "topic_id": "vedanta",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "brahma-sutras",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm15",
+      "topic_id": "brahman",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "isha-upanishad",
+      "count": 1,
+      "method": "seed",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:tm16",
+      "topic_id": "atman",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "brihadaranyaka-upanishad",
+      "count": 1,
+      "method": "seed",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:tm17",
+      "topic_id": "brahman",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "brihadaranyaka-upanishad",
+      "count": 1,
+      "method": "seed",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:tm18",
+      "topic_id": "vedanta",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "brahma-sutra-bhashya-shankara",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm19",
+      "topic_id": "adi-shankara",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "brahma-sutra-bhashya-shankara",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm20",
+      "topic_id": "advaita",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "brahma-sutra-bhashya-shankara",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm21",
+      "topic_id": "brahman",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "brahma-sutra-bhashya-shankara",
+      "count": 1,
+      "method": "seed",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:tm22",
+      "topic_id": "samkhya",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "samkhyakarika",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm23",
+      "topic_id": "krishna",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "bhagavata-purana",
+      "count": 1,
+      "method": "seed",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:tm24",
+      "topic_id": "vishnu",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "bhagavata-purana",
+      "count": 1,
+      "method": "seed",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:tm25",
+      "topic_id": "bhakti",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "bhagavata-purana",
+      "count": 1,
+      "method": "seed",
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:tm26",
+      "topic_id": "vishnu",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "vishnu-sahasranama",
+      "count": 1,
+      "method": "seed",
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:tm27",
+      "topic_id": "bhakti",
+      "passage_id": null,
+      "edition_id": null,
+      "work_id": "vishnu-sahasranama",
+      "count": 1,
+      "method": "seed",
+      "confidence": "medium"
+    }
+  ]
+}

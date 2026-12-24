@@ -1,0 +1,148 @@
+{
+  "work": {
+    "id": "bhagavata-purana",
+    "title_sa": "भागवतपुराण",
+    "title_translit": "Bhāgavatapurāṇa",
+    "title_en": "The Bhagavata Purana",
+    "aliases": [
+      "Srimad Bhagavatam",
+      "Bhagavata"
+    ],
+    "category": "purana",
+    "subcategory": "mahapurana",
+    "tradition": [
+      "Hinduism",
+      "Vaishnava"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Traditional",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "vyasa",
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "A major Vaishnava Purana, traditionally attributed to Vyasa.",
+    "status": "canonical"
+  },
+  "editions": [
+    {
+      "id": "fixture:bhagavata-purana-text",
+      "work_id": "bhagavata-purana",
+      "title": "Bhagavata Purana — Sanskrit text (sample record)",
+      "type": "original",
+      "author_id": "vyasa",
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "Sanskrit",
+      "script": "Devanagari",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "truncated",
+      "quality_notes": "Sample fixture record illustrating a truncated item; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    },
+    {
+      "id": "fixture:bhagavata-purana-translation",
+      "work_id": "bhagavata-purana",
+      "title": "Bhagavata Purana — English translation (sample record)",
+      "type": "translation",
+      "author_id": null,
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "English",
+      "script": "Latin",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    }
+  ],
+  "versions": [
+    {
+      "id": "fixture:v-bp-1",
+      "work_id": "bhagavata-purana",
+      "edition_id": null,
+      "seq": 1,
+      "date_label": "Unknown (scholarly estimates vary)",
+      "date_start": null,
+      "date_end": null,
+      "event": "composed",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    },
+    {
+      "id": "fixture:v-bp-2",
+      "work_id": "bhagavata-purana",
+      "edition_id": "fixture:bhagavata-purana-text",
+      "seq": 2,
+      "date_label": null,
+      "date_start": null,
+      "date_end": null,
+      "event": "digitized",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    }
+  ],
+  "lineage": [
+    {
+      "id": "fixture:e23",
+      "from_type": "work",
+      "from_id": "bhagavata-purana",
+      "to_type": "person",
+      "to_id": "vyasa",
+      "relation": "authored_by",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "medium"
+    }
+  ],
+  "passages": [],
+  "topics": [
+    {
+      "topic_id": "krishna",
+      "count": 1
+    },
+    {
+      "topic_id": "vishnu",
+      "count": 1
+    },
+    {
+      "topic_id": "bhakti",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "work": {
+    "id": "yoga-sutras",
+    "title_sa": "योगसूत्र",
+    "title_translit": "Yogasūtra",
+    "title_en": "The Yoga Sutras",
+    "aliases": [
+      "Patanjali Yoga Sutras",
+      "Yogasutra"
+    ],
+    "category": "darshana",
+    "subcategory": "yoga",
+    "tradition": [
+      "Hinduism",
+      "Yoga"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Traditional",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "patanjali",
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "Aphorisms on yoga in four chapters, traditionally attributed to Patanjali.",
+    "status": "canonical"
+  },
+  "editions": [
+    {
+      "id": "fixture:yoga-sutras-text",
+      "work_id": "yoga-sutras",
+      "title": "Yoga Sutras — Sanskrit text (sample record)",
+      "type": "original",
+      "author_id": "patanjali",
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "Sanskrit",
+      "script": "Devanagari",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    },
+    {
+      "id": "fixture:yoga-sutras-translation",
+      "work_id": "yoga-sutras",
+      "title": "Yoga Sutras — English translation (sample record)",
+      "type": "translation",
+      "author_id": null,
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "English",
+      "script": "Latin",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    }
+  ],
+  "versions": [
+    {
+      "id": "fixture:v-ys-1",
+      "work_id": "yoga-sutras",
+      "edition_id": null,
+      "seq": 1,
+      "date_label": "Unknown (scholarly estimates vary)",
+      "date_start": null,
+      "date_end": null,
+      "event": "composed",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    },
+    {
+      "id": "fixture:v-ys-2",
+      "work_id": "yoga-sutras",
+      "edition_id": null,
+      "seq": 2,
+      "date_label": "Traditional",
+      "date_start": null,
+      "date_end": null,
+      "event": "commented",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry: Yoga Bhashya attributed to Vyasa.",
+      "source_url": null
+    },
+    {
+      "id": "fixture:v-ys-3",
+      "work_id": "yoga-sutras",
+      "edition_id": "fixture:yoga-sutras-translation",
+      "seq": 3,
+      "date_label": null,
+      "date_start": null,
+      "date_end": null,
+      "event": "translated",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    }
+  ],
+  "lineage": [
+    {
+      "id": "fixture:e04",
+      "from_type": "work",
+      "from_id": "yoga-sutras",
+      "to_type": "person",
+      "to_id": "patanjali",
+      "relation": "authored_by",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "medium"
+    }
+  ],
+  "passages": [
+    {
+      "id": "fixture:p-ys-1-2",
+      "edition_id": "fixture:yoga-sutras-text",
+      "work_id": "yoga-sutras",
+      "location": "1.2",
+      "text": "योगश्चित्तवृत्तिनिरोधः",
+      "lang": "sa",
+      "translation": "Yoga is the stilling of the fluctuations of the mind.",
+      "translation_lang": "en",
+      "source_url": null
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "yoga",
+      "count": 1
+    }
+  ]
+}

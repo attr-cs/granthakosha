@@ -1,0 +1,13 @@
+{
+  "works": 12,
+  "editions": 23,
+  "persons": 11,
+  "passages": 8,
+  "versions": 27,
+  "lineage_edges": 23,
+  "topics": 20,
+  "topic_edges": 18,
+  "topic_mentions": 27,
+  "generated_at": null,
+  "note": "Sample fixture data for site development; not the live catalog."
+}

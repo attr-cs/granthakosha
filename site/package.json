@@ -1,0 +1,15 @@
+{
+  "name": "granthakosha-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static site for Granthakosha — a public, deduplicated, structured catalog of Hindu and Vedic texts.",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node serve.mjs",
+    "start": "node serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

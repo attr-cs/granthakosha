@@ -1,0 +1,140 @@
+{
+  "work": {
+    "id": "samkhyakarika",
+    "title_sa": "सांख्यकारिका",
+    "title_translit": "Sāṃkhyakārikā",
+    "title_en": "The Samkhyakarika",
+    "aliases": [
+      "Samkhya Karika",
+      "Sankhyakarika"
+    ],
+    "category": "darshana",
+    "subcategory": "samkhya",
+    "tradition": [
+      "Hinduism",
+      "Samkhya"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Traditional",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "ishvarakrishna",
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "The root text of classical Samkhya, attributed to Ishvarakrishna.",
+    "status": "canonical"
+  },
+  "editions": [
+    {
+      "id": "fixture:samkhyakarika-text",
+      "work_id": "samkhyakarika",
+      "title": "Samkhyakarika — Sanskrit text (sample record)",
+      "type": "original",
+      "author_id": "ishvarakrishna",
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "Sanskrit",
+      "script": "Devanagari",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    },
+    {
+      "id": "fixture:samkhyakarika-translation",
+      "work_id": "samkhyakarika",
+      "title": "Samkhyakarika — English translation (sample record)",
+      "type": "translation",
+      "author_id": null,
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "English",
+      "script": "Latin",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    }
+  ],
+  "versions": [
+    {
+      "id": "fixture:v-sk-1",
+      "work_id": "samkhyakarika",
+      "edition_id": null,
+      "seq": 1,
+      "date_label": "Unknown (scholarly estimates vary)",
+      "date_start": null,
+      "date_end": null,
+      "event": "composed",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    },
+    {
+      "id": "fixture:v-sk-2",
+      "work_id": "samkhyakarika",
+      "edition_id": "fixture:samkhyakarika-translation",
+      "seq": 2,
+      "date_label": null,
+      "date_start": null,
+      "date_end": null,
+      "event": "translated",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    }
+  ],
+  "lineage": [
+    {
+      "id": "fixture:e22",
+      "from_type": "work",
+      "from_id": "samkhyakarika",
+      "to_type": "person",
+      "to_id": "ishvarakrishna",
+      "relation": "authored_by",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "medium"
+    }
+  ],
+  "passages": [],
+  "topics": [
+    {
+      "topic_id": "samkhya",
+      "count": 1
+    }
+  ]
+}

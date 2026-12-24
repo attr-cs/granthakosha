@@ -1,0 +1,143 @@
+{
+  "work": {
+    "id": "rigveda",
+    "title_sa": "ऋग्वेद",
+    "title_translit": "Ṛgveda",
+    "title_en": "The Rigveda",
+    "aliases": [
+      "Rig Veda",
+      "Rgveda"
+    ],
+    "category": "veda",
+    "subcategory": "rigveda",
+    "tradition": [
+      "Hinduism",
+      "Vedic"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Vedic period (traditional)",
+    "period_scholarly": "c. 1500–1200 BCE (scholarly estimates vary)",
+    "author_id": null,
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "The oldest of the four Vedas: 1,028 hymns arranged in ten mandalas.",
+    "status": "canonical"
+  },
+  "editions": [
+    {
+      "id": "fixture:rigveda-text",
+      "work_id": "rigveda",
+      "title": "Rigveda — Sanskrit text (sample record)",
+      "type": "original",
+      "author_id": null,
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "Sanskrit",
+      "script": "Devanagari",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    },
+    {
+      "id": "fixture:rigveda-translation",
+      "work_id": "rigveda",
+      "title": "Rigveda — English translation (sample record)",
+      "type": "translation",
+      "author_id": null,
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "English",
+      "script": "Latin",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    }
+  ],
+  "versions": [
+    {
+      "id": "fixture:v-rv-1",
+      "work_id": "rigveda",
+      "edition_id": null,
+      "seq": 1,
+      "date_label": "c. 1500–1200 BCE (scholarly estimates vary)",
+      "date_start": null,
+      "date_end": null,
+      "event": "composed",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    },
+    {
+      "id": "fixture:v-rv-2",
+      "work_id": "rigveda",
+      "edition_id": "fixture:rigveda-text",
+      "seq": 2,
+      "date_label": null,
+      "date_start": null,
+      "date_end": null,
+      "event": "digitized",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    }
+  ],
+  "lineage": [],
+  "passages": [
+    {
+      "id": "fixture:p-rv-1-1-1",
+      "edition_id": "fixture:rigveda-text",
+      "work_id": "rigveda",
+      "location": "1.1.1",
+      "text": "अग्निमीळे पुरोहितं यज्ञस्य देवमृत्विजम्। होतारं रत्नधातमम्॥",
+      "lang": "sa",
+      "translation": "I praise Agni, the household priest, the divine officiant of the sacrifice, the invoker, the greatest bestower of treasure.",
+      "translation_lang": "en",
+      "source_url": null
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "agni",
+      "count": 1
+    },
+    {
+      "topic_id": "yajna",
+      "count": 1
+    }
+  ]
+}

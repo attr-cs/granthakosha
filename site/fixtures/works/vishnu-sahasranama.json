@@ -1,0 +1,100 @@
+{
+  "work": {
+    "id": "vishnu-sahasranama",
+    "title_sa": "विष्णुसहस्रनाम",
+    "title_translit": "Viṣṇusahasranāma",
+    "title_en": "Vishnu Sahasranama",
+    "aliases": [
+      "Vishnusahasranama",
+      "Thousand Names of Vishnu"
+    ],
+    "category": "stotra",
+    "subcategory": null,
+    "tradition": [
+      "Hinduism",
+      "Vaishnava"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Epic period (traditional)",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": null,
+    "parent_work_id": null,
+    "part_of_work_id": "mahabharata",
+    "description": "A hymn of a thousand names of Vishnu, set within the Mahabharata.",
+    "status": "canonical"
+  },
+  "editions": [
+    {
+      "id": "fixture:vishnu-sahasranama-scan",
+      "work_id": "vishnu-sahasranama",
+      "title": "Vishnu Sahasranama — scan (sample record)",
+      "type": "original",
+      "author_id": null,
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "Sanskrit",
+      "script": "Devanagari",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "broken",
+      "quality_notes": "Sample fixture record illustrating a broken file flag; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    }
+  ],
+  "versions": [
+    {
+      "id": "fixture:v-vs-1",
+      "work_id": "vishnu-sahasranama",
+      "edition_id": null,
+      "seq": 1,
+      "date_label": "Epic period (traditional)",
+      "date_start": null,
+      "date_end": null,
+      "event": "composed",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry.",
+      "source_url": null
+    }
+  ],
+  "lineage": [
+    {
+      "id": "fixture:e07",
+      "from_type": "work",
+      "from_id": "vishnu-sahasranama",
+      "to_type": "work",
+      "to_id": "mahabharata",
+      "relation": "part_of",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "high"
+    }
+  ],
+  "passages": [],
+  "topics": [
+    {
+      "topic_id": "vishnu",
+      "count": 1
+    },
+    {
+      "topic_id": "bhakti",
+      "count": 1
+    }
+  ]
+}

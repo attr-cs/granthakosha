@@ -1,0 +1,354 @@
+{
+  "work": {
+    "id": "bhagavad-gita",
+    "title_sa": "भगवद्गीता",
+    "title_translit": "Bhagavadgītā",
+    "title_en": "The Bhagavad Gita",
+    "aliases": [
+      "Gita",
+      "Song of God"
+    ],
+    "category": "itihasa",
+    "subcategory": "mahabharata",
+    "tradition": [
+      "Hinduism",
+      "Vedanta",
+      "Vaishnava"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Epic period (traditional)",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "vyasa",
+    "parent_work_id": null,
+    "part_of_work_id": "mahabharata",
+    "description": "Dialogue between Krishna and Arjuna in the Bhishma Parva of the Mahabharata; one of the most widely translated and commented-upon Sanskrit texts.",
+    "status": "canonical"
+  },
+  "editions": [
+    {
+      "id": "fixture:bhagavad-gita-original",
+      "work_id": "bhagavad-gita",
+      "title": "Bhagavad Gita — Sanskrit text (sample record)",
+      "type": "original",
+      "author_id": "vyasa",
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "Sanskrit",
+      "script": "Devanagari",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    },
+    {
+      "id": "fixture:bhagavad-gita-arnold-1885",
+      "work_id": "bhagavad-gita",
+      "title": "The Song Celestial; or, Bhagavad-Gita (translated by Edwin Arnold)",
+      "type": "translation",
+      "author_id": "edwin-arnold",
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": "1885",
+      "language": "English",
+      "script": "Latin",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    },
+    {
+      "id": "fixture:bhagavad-gita-shankara-bhashya",
+      "work_id": "bhagavad-gita",
+      "title": "Shankara's Bhagavad Gita Bhashya (sample record)",
+      "type": "commentary",
+      "author_id": "shankara",
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "Sanskrit",
+      "script": "Devanagari",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "partial",
+      "quality_notes": "Sample fixture record illustrating a partial item; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    },
+    {
+      "id": "fixture:bhagavad-gita-study",
+      "work_id": "bhagavad-gita",
+      "title": "A Reader's Guide to the Bhagavad Gita (sample record)",
+      "type": "study",
+      "author_id": null,
+      "editor": null,
+      "publisher": null,
+      "place": null,
+      "year": null,
+      "language": "English",
+      "script": "Latin",
+      "pages": null,
+      "source": "fixture",
+      "source_item_id": null,
+      "source_url": null,
+      "download_url": null,
+      "text_url": null,
+      "file_sha256": null,
+      "file_size": null,
+      "license": null,
+      "rights": null,
+      "quality": "unverified",
+      "quality_notes": "Sample fixture record; not a real catalog item.",
+      "duplicate_of": null,
+      "harvested_at": null,
+      "metadata_json": {
+        "fixture": true,
+        "note": "Sample fixture record; not a real catalog item."
+      }
+    }
+  ],
+  "versions": [
+    {
+      "id": "fixture:v-bg-1",
+      "work_id": "bhagavad-gita",
+      "edition_id": null,
+      "seq": 1,
+      "date_label": "Epic period (traditional)",
+      "date_start": null,
+      "date_end": null,
+      "event": "composed",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry: composition within the Mahabharata tradition.",
+      "source_url": null
+    },
+    {
+      "id": "fixture:v-bg-2",
+      "work_id": "bhagavad-gita",
+      "edition_id": null,
+      "seq": 2,
+      "date_label": "c. 8th century CE (traditional)",
+      "date_start": null,
+      "date_end": null,
+      "event": "commented",
+      "actor_id": "shankara",
+      "notes": "Sample fixture timeline entry: Shankara's commentary.",
+      "source_url": null
+    },
+    {
+      "id": "fixture:v-bg-3",
+      "work_id": "bhagavad-gita",
+      "edition_id": "fixture:bhagavad-gita-arnold-1885",
+      "seq": 3,
+      "date_label": "1885",
+      "date_start": null,
+      "date_end": null,
+      "event": "translated",
+      "actor_id": "edwin-arnold",
+      "notes": "Sample fixture timeline entry: Edwin Arnold's English verse translation, The Song Celestial.",
+      "source_url": null
+    },
+    {
+      "id": "fixture:v-bg-4",
+      "work_id": "bhagavad-gita",
+      "edition_id": "fixture:bhagavad-gita-original",
+      "seq": 4,
+      "date_label": null,
+      "date_start": null,
+      "date_end": null,
+      "event": "digitized",
+      "actor_id": null,
+      "notes": "Sample fixture timeline entry: digital edition placeholder.",
+      "source_url": null
+    }
+  ],
+  "lineage": [
+    {
+      "id": "fixture:e05",
+      "from_type": "work",
+      "from_id": "bhagavad-gita",
+      "to_type": "person",
+      "to_id": "vyasa",
+      "relation": "authored_by",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:e06",
+      "from_type": "work",
+      "from_id": "bhagavad-gita",
+      "to_type": "work",
+      "to_id": "mahabharata",
+      "relation": "part_of",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "high"
+    },
+    {
+      "id": "fixture:e15",
+      "from_type": "work",
+      "from_id": "bhagavad-gita",
+      "to_type": "person",
+      "to_id": "shankara",
+      "relation": "commented_by",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:e16",
+      "from_type": "work",
+      "from_id": "bhagavad-gita",
+      "to_type": "person",
+      "to_id": "ramanuja",
+      "relation": "commented_by",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:e17",
+      "from_type": "work",
+      "from_id": "bhagavad-gita",
+      "to_type": "person",
+      "to_id": "madhva",
+      "relation": "commented_by",
+      "evidence_edition_id": null,
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "medium"
+    },
+    {
+      "id": "fixture:e18",
+      "from_type": "work",
+      "from_id": "bhagavad-gita",
+      "to_type": "person",
+      "to_id": "edwin-arnold",
+      "relation": "translated_by",
+      "evidence_edition_id": "fixture:bhagavad-gita-arnold-1885",
+      "evidence_quote": null,
+      "source_url": null,
+      "confidence": "high"
+    }
+  ],
+  "passages": [
+    {
+      "id": "fixture:p-bg-2-47",
+      "edition_id": "fixture:bhagavad-gita-original",
+      "work_id": "bhagavad-gita",
+      "location": "2.47",
+      "text": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥",
+      "lang": "sa",
+      "translation": "You have a right to action alone, never to its fruits. Do not let the fruits of action be your motive, and do not let your attachment be to inaction.",
+      "translation_lang": "en",
+      "source_url": null
+    },
+    {
+      "id": "fixture:p-bg-4-7",
+      "edition_id": "fixture:bhagavad-gita-original",
+      "work_id": "bhagavad-gita",
+      "location": "4.7",
+      "text": "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत। अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥",
+      "lang": "sa",
+      "translation": "Whenever there is a decline of dharma, O Bharata, and a rise of adharma, then I manifest myself.",
+      "translation_lang": "en",
+      "source_url": null
+    },
+    {
+      "id": "fixture:p-bg-2-20",
+      "edition_id": "fixture:bhagavad-gita-original",
+      "work_id": "bhagavad-gita",
+      "location": "2.20",
+      "text": "न जायते म्रियते वा कदाचिन्नायं भूत्वा भविता वा न भूयः। अजो नित्यः शाश्वतोऽयं पुराणो न हन्यते हन्यमाने शरीरे॥",
+      "lang": "sa",
+      "translation": "It is never born and never dies; it has not come into being, nor will it cease to be. Unborn, eternal, everlasting and ancient, it is not slain when the body is slain.",
+      "translation_lang": "en",
+      "source_url": null
+    },
+    {
+      "id": "fixture:p-bg-18-66",
+      "edition_id": "fixture:bhagavad-gita-original",
+      "work_id": "bhagavad-gita",
+      "location": "18.66",
+      "text": "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज। अहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥",
+      "lang": "sa",
+      "translation": "Abandoning all dharmas, take refuge in me alone. I will liberate you from all sins; do not grieve.",
+      "translation_lang": "en",
+      "source_url": null
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "dharma",
+      "count": 2
+    },
+    {
+      "topic_id": "karma",
+      "count": 2
+    },
+    {
+      "topic_id": "moksha",
+      "count": 1
+    },
+    {
+      "topic_id": "atman",
+      "count": 1
+    },
+    {
+      "topic_id": "krishna",
+      "count": 1
+    },
+    {
+      "topic_id": "kurukshetra",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+[
+  {
+    "id": "bhagavad-gita",
+    "title_sa": "भगवद्गीता",
+    "title_translit": "Bhagavadgītā",
+    "title_en": "The Bhagavad Gita",
+    "aliases": [
+      "Gita",
+      "Song of God"
+    ],
+    "category": "itihasa",
+    "subcategory": "mahabharata",
+    "tradition": [
+      "Hinduism",
+      "Vedanta",
+      "Vaishnava"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Epic period (traditional)",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "vyasa",
+    "parent_work_id": null,
+    "part_of_work_id": "mahabharata",
+    "description": "Dialogue between Krishna and Arjuna in the Bhishma Parva of the Mahabharata; one of the most widely translated and commented-upon Sanskrit texts.",
+    "status": "canonical"
+  },
+  {
+    "id": "mahabharata",
+    "title_sa": "महाभारत",
+    "title_translit": "Mahābhārata",
+    "title_en": "The Mahabharata",
+    "aliases": [
+      "Bharata"
+    ],
+    "category": "itihasa",
+    "subcategory": "mahabharata",
+    "tradition": [
+      "Hinduism"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Epic period (traditional)",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "vyasa",
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "The great Sanskrit epic in eighteen parvans, traditionally attributed to Vyasa.",
+    "status": "canonical"
+  },
+  {
+    "id": "ramayana",
+    "title_sa": "रामायण",
+    "title_translit": "Rāmāyaṇa",
+    "title_en": "The Ramayana",
+    "aliases": [
+      "Valmiki Ramayana"
+    ],
+    "category": "itihasa",
+    "subcategory": "ramayana",
+    "tradition": [
+      "Hinduism"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Epic period (traditional)",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "valmiki",
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "The Sanskrit epic of Rama, traditionally attributed to Valmiki.",
+    "status": "canonical"
+  },
+  {
+    "id": "rigveda",
+    "title_sa": "ऋग्वेद",
+    "title_translit": "Ṛgveda",
+    "title_en": "The Rigveda",
+    "aliases": [
+      "Rig Veda",
+      "Rgveda"
+    ],
+    "category": "veda",
+    "subcategory": "rigveda",
+    "tradition": [
+      "Hinduism",
+      "Vedic"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Vedic period (traditional)",
+    "period_scholarly": "c. 1500–1200 BCE (scholarly estimates vary)",
+    "author_id": null,
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "The oldest of the four Vedas: 1,028 hymns arranged in ten mandalas.",
+    "status": "canonical"
+  },
+  {
+    "id": "brahma-sutras",
+    "title_sa": "ब्रह्मसूत्र",
+    "title_translit": "Brahmasūtra",
+    "title_en": "The Brahma Sutras",
+    "aliases": [
+      "Vedanta Sutra",
+      "Brahmasutra",
+      "Vedantasutra"
+    ],
+    "category": "darshana",
+    "subcategory": "vedanta",
+    "tradition": [
+      "Hinduism",
+      "Vedanta"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Traditional",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "badarayana",
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "Aphorisms (sutras) systematizing the teaching of the Upanishads; the root text of Vedanta.",
+    "status": "canonical"
+  },
+  {
+    "id": "yoga-sutras",
+    "title_sa": "योगसूत्र",
+    "title_translit": "Yogasūtra",
+    "title_en": "The Yoga Sutras",
+    "aliases": [
+      "Patanjali Yoga Sutras",
+      "Yogasutra"
+    ],
+    "category": "darshana",
+    "subcategory": "yoga",
+    "tradition": [
+      "Hinduism",
+      "Yoga"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Traditional",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "patanjali",
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "Aphorisms on yoga in four chapters, traditionally attributed to Patanjali.",
+    "status": "canonical"
+  },
+  {
+    "id": "isha-upanishad",
+    "title_sa": "ईशोपनिषद्",
+    "title_translit": "Īśopaniṣad",
+    "title_en": "Isha Upanishad",
+    "aliases": [
+      "Ishavasya Upanishad",
+      "Ishopanishad"
+    ],
+    "category": "upanishad",
+    "subcategory": null,
+    "tradition": [
+      "Hinduism",
+      "Vedanta"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Vedic period (traditional)",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": null,
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "A short Upanishad of eighteen verses, traditionally attached to the Shukla Yajurveda.",
+    "status": "canonical"
+  },
+  {
+    "id": "brihadaranyaka-upanishad",
+    "title_sa": "बृहदारण्यकोपनिषद्",
+    "title_translit": "Bṛhadāraṇyakopaniṣad",
+    "title_en": "Brihadaranyaka Upanishad",
+    "aliases": [
+      "Brihadaranyaka"
+    ],
+    "category": "upanishad",
+    "subcategory": null,
+    "tradition": [
+      "Hinduism",
+      "Vedanta"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Vedic period (traditional)",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": null,
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "One of the longest and oldest principal Upanishads, traditionally attached to the Shukla Yajurveda.",
+    "status": "canonical"
+  },
+  {
+    "id": "brahma-sutra-bhashya-shankara",
+    "title_sa": "ब्रह्मसूत्रभाष्य",
+    "title_translit": "Brahmasūtrabhāṣya",
+    "title_en": "Shankara's Commentary on the Brahma Sutras",
+    "aliases": [
+      "Brahmasutrabhashya",
+      "Shankara Bhashya"
+    ],
+    "category": "bhashya",
+    "subcategory": "vedanta",
+    "tradition": [
+      "Hinduism",
+      "Advaita Vedanta"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "c. 8th century CE (traditional)",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "shankara",
+    "parent_work_id": "brahma-sutras",
+    "part_of_work_id": null,
+    "description": "Adi Shankara's commentary on the Brahma Sutras, a foundational text of Advaita Vedanta.",
+    "status": "canonical"
+  },
+  {
+    "id": "samkhyakarika",
+    "title_sa": "सांख्यकारिका",
+    "title_translit": "Sāṃkhyakārikā",
+    "title_en": "The Samkhyakarika",
+    "aliases": [
+      "Samkhya Karika",
+      "Sankhyakarika"
+    ],
+    "category": "darshana",
+    "subcategory": "samkhya",
+    "tradition": [
+      "Hinduism",
+      "Samkhya"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Traditional",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "ishvarakrishna",
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "The root text of classical Samkhya, attributed to Ishvarakrishna.",
+    "status": "canonical"
+  },
+  {
+    "id": "bhagavata-purana",
+    "title_sa": "भागवतपुराण",
+    "title_translit": "Bhāgavatapurāṇa",
+    "title_en": "The Bhagavata Purana",
+    "aliases": [
+      "Srimad Bhagavatam",
+      "Bhagavata"
+    ],
+    "category": "purana",
+    "subcategory": "mahapurana",
+    "tradition": [
+      "Hinduism",
+      "Vaishnava"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Traditional",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": "vyasa",
+    "parent_work_id": null,
+    "part_of_work_id": null,
+    "description": "A major Vaishnava Purana, traditionally attributed to Vyasa.",
+    "status": "canonical"
+  },
+  {
+    "id": "vishnu-sahasranama",
+    "title_sa": "विष्णुसहस्रनाम",
+    "title_translit": "Viṣṇusahasranāma",
+    "title_en": "Vishnu Sahasranama",
+    "aliases": [
+      "Vishnusahasranama",
+      "Thousand Names of Vishnu"
+    ],
+    "category": "stotra",
+    "subcategory": null,
+    "tradition": [
+      "Hinduism",
+      "Vaishnava"
+    ],
+    "language": "Sanskrit",
+    "script": "Devanagari",
+    "period_traditional": "Epic period (traditional)",
+    "period_scholarly": "Scholarly estimates vary",
+    "author_id": null,
+    "parent_work_id": null,
+    "part_of_work_id": "mahabharata",
+    "description": "A hymn of a thousand names of Vishnu, set within the Mahabharata.",
+    "status": "canonical"
+  }
+]
