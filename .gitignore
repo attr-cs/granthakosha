@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node (site thread)
+node_modules/
+
+# Large generated catalog artifacts (regenerable with ./run.sh all)
+catalog/granthakosha.db
+catalog/granthakosha.db-wal
+catalog/granthakosha.db-shm
+catalog/raw/ia/items.jsonl
+catalog/raw/ia/state.json
+catalog/raw/*/items.jsonl
+catalog/raw/*/text/
+catalog/raw/*/cache/
+catalog/raw/*/state.json
+catalog/raw/*/verses.jsonl
+catalog/raw/*/harvest.log
+catalog/text/
+catalog/export/full/
+catalog/ocr/
+
+# Local caches / scratch
+.cache/
+*.tmp
+*.log

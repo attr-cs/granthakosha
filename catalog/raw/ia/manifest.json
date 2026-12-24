@@ -1,0 +1,15 @@
+{
+ "source": "internet_archive",
+ "generated_at": "2026-12-24T18:34:27Z",
+ "count": 70000,
+ "bytes": 124572704,
+ "leaves": 166,
+ "leaves_done": 1,
+ "queries": [
+  "collection:JaiGyan AND NOT identifier:in.gazette*",
+  "collection:digitallibraryindia AND NOT collection:JaiGyan",
+  "(subject:(hinduism OR vedas OR vedic OR upanishad OR upanishads OR purana OR puranas OR tantra OR ramayana OR mahabharata OR sanskrit OR shaivism OR vaishnavism OR shaktism OR smriti OR stotra OR bhashya) OR language:san) AND NOT collection:JaiGyan",
+  "language:san AND NOT collection:JaiGyan"
+ ],
+ "notes": "Internet Archive metadata via services/search/v1/scrape; excludes in.gazette* periodicals; raw item kept in metadata.raw"
+}
