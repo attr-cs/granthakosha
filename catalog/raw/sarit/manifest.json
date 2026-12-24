@@ -1,0 +1,32 @@
+{
+ "source": "sarit",
+ "name": "SARIT — Search and Retrieval of Indic Texts corpus",
+ "base_url": "https://github.com/sarit/SARIT-corpus",
+ "generated_at": "2026-12-24T19:11:53Z",
+ "repo_commit": "1eac9ee0b055c8d11147edac4a75c76008ccc363",
+ "count": 83,
+ "text_files": 83,
+ "text_bytes_gz": 25413791,
+ "text_chars": 56689888,
+ "languages": {
+  "sa": 64,
+  "unknown": 18,
+  "braj": 1
+ },
+ "scripts": {
+  "Latn": 42,
+  "Deva": 41
+ },
+ "licenses": {
+  "Restricted — see rights (SARIT availability)": 42,
+  "CC BY-SA 3.0": 25,
+  "CC BY-SA 4.0": 14,
+  "MIT": 1,
+  "unknown": 1
+ },
+ "skipped_files": [
+  "00-sarit-tei-header-template.xml",
+  "saritcorpus.xml"
+ ],
+ "notes": "One item per TEI XML text at the root of sarit/SARIT-corpus. Header metadata comes from the TEI teiHeader; body text is serialised from <body> into UTF-8 plain text (verse lines preserved; editorial <note> apparatus omitted and counted in metadata.notes_omitted; the raw XML is at source_url). 00-sarit-tei-header-template.xml and saritcorpus.xml (collection metadata, empty body) are not texts and are skipped. Rights: SARIT files are mostly marked availability status=restricted with per-file licence/rights text (many CC BY-SA 3.0/4.0, some MIT, some all rights reserved); see per-item license and rights."
+}

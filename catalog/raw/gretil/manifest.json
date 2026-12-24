@@ -1,0 +1,773 @@
+{
+ "source": "gretil",
+ "name": "GRETIL — Göttingen Register of Electronic Texts in Indian Languages",
+ "base_url": "https://gretil.sub.uni-goettingen.de/",
+ "index_url": "https://gretil.sub.uni-goettingen.de/gretil.html",
+ "generated_at": "2026-12-24T19:11:52Z",
+ "count": 1290,
+ "count_tei": 801,
+ "count_legacy": 489,
+ "count_pending_legacy": 24,
+ "pending_legacy": [
+  {
+   "href": "gretil/4_drav/tamil/pm/pm013__u.htm",
+   "section": "Dravidian Languages > Tamil > V",
+   "title": "Vetanta Tecikar (~1269-1369): [Works] (input by …)"
+  },
+  {
+   "href": "gretil/6_sres/1_comp/aufrcc_u.htm",
+   "section": "Secondary Resources > Compilations",
+   "title": "Aufrecht: Catalogus Catalogorum. An Alphabetical Register of Sanskrit Works and Authors"
+  },
+  {
+   "href": "gretil/6_sres/1_comp/vedconc_u.htm",
+   "section": "Secondary Resources > Compilations",
+   "title": "Bloomfield: A Vedic Concordance (input by Marco Franceschini)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/aptees_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Apte: The Student's English-Sanskrit Dictionary (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/aptese_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Apte: The Practical Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/benfse_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Benfey: A Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/boppsl_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Bopp: Glossarium Sanscritum (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/bores_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Borooah: English-Sanskrit Dictionary (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/bursf_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Burnouf: Dictionnaire Classique Sanscrit-Francais (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/cappse_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Cappeller: A Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/cappsg_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Cappeller: Sanskrit-Wörterbuch (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/grasg_a.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Graßmann: Wörterbuch zum Rig-Veda (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/grasg_pu.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Graßmann: Wörterbuch zum Rig-Veda (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/macdse_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Macdonell: A Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/mwes_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Monier-Williams: English and Sanskrit Dictionary (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/mwse72_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Monier-Williams (1872): A Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/mwse_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Monier-Williams (1899): A Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/pwg_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Böhtlingk/Roth: Großes Petersburger Wörterbuch (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/pwk_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Böhtlingk: Kleines Petersburger Wörterbuch (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/schnzsw_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Schmidt: Nachträge zum Sanskrit-Wörterbuch (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/skdss_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Radhakantadeva: Sabdakalpadruma (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/stcsf_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Stchoupak: Dictionnaire Sanskrit-Francais (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/2_dict/vcpss_u.htm",
+   "section": "Secondary Resources > Dictionaries",
+   "title": "Bhattacarya: Vacaspatyam (input by Cologne Digital Sanskrit Lexicon)"
+  },
+  {
+   "href": "gretil/6_sres/3_encycl/pese_u.htm",
+   "section": "Secondary Resources > Encyclopaediae",
+   "title": "Mani: Puranic Encyclopaedia (input by Cologne Digital Sanskrit Lexicon)"
+  }
+ ],
+ "text_files": 1290,
+ "text_bytes_gz": 100869052,
+ "text_chars": 317295974,
+ "languages": {
+  "sa": 841,
+  "pi": 213,
+  "ta": 200,
+  "hi": 14,
+  "jv": 9,
+  "pra": 8,
+  "mr": 1,
+  "ml": 1,
+  "en": 1,
+  "xct": 1,
+  "bo": 1
+ },
+ "quality": {
+  "ok": 1289,
+  "empty": 1
+ },
+ "index_entries_with_links": 1148,
+ "skipped_entries": 72,
+ "skipped": [
+  {
+   "section": "Cumulative Download",
+   "title": "",
+   "links": [
+    "gretil/1_sanskr.zip",
+    "gretil/2_pali.zip",
+    "gretil/2_prakrt.zip",
+    "gretil/3_nia.zip",
+    "gretil/4_drav.zip",
+    "gretil/5_oldjav.zip"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Samhita > Black Yajurveda",
+   "title": "Kathaka-Samhita (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Samhita > Black Yajurveda",
+   "title": "Taittiriya-Samhita (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Samhita > White Yajurveda",
+   "title": "Vajasaneyi-Samhita (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Brahmana",
+   "title": "Aitareya-Brahmana (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Brahmana",
+   "title": "Jaiminiya-Brahmana (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Brahmana",
+   "title": "Jaiminiya-Upanisad-Brahmana [Talavakara-Brahmana] (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Brahmana",
+   "title": "Kathaka-Brahmana [remnants] (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Brahmana",
+   "title": "Mantra-Brahmana [Chandogya-Brahmana] (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Brahmana",
+   "title": "Taittiriya-Brahmana (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Brahmana",
+   "title": "Vamsa-Brahmana [Kauthuma] (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Aranyaka",
+   "title": "Kathaka-Aranyaka [Brahmana-sections] (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Aranyaka",
+   "title": "Taittiriya-Aranyaka (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Upanisad",
+   "title": "Kausitaki-Upanisad [RV] (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Upanisad",
+   "title": "Kena-Upanisad [SV] (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Upanisad",
+   "title": "Maha-Narayana-Upanisad [YV/Krsna] (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Upanisad",
+   "title": "Maitrayaniya-Upanisad [YV/Krsna] (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Upanisad",
+   "title": "Mundaka-Upanisad [AV] (input by …)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Upanisad",
+   "title": "Siva-Upanisad",
+   "links": [
+    "#SivUp"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Upanisad > Various later Upanisads (input by Anshuman Pandey)",
+   "title": "Amrtabindu-Upanisad | Aruneya-Upanisad | Atma-Upanisad | Brahma-Upanisad | Parama-Upanisad | Tejabindu-Upanisad",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Vedanga > Srauta-Sutras",
+   "title": "Apastamba",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Vedanga > Srauta-Sutras",
+   "title": "Baudhayana | Hiranyakesi | Katyayana (6)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Vedanga > Srauta-Sutras",
+   "title": "Vaikhanasa (1-9)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Vedanga > Grhya-Sutras",
+   "title": "Agnivesya | Apastamba",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Vedanga > Grhya-Sutras",
+   "title": "Baudhayana | Bharadvaja | Gobhila | Hiranyakesi (Satyasadha)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Vedanga > Grhya-Sutras",
+   "title": "Kathaka_(Laugaksi)",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Vedanga > Grhya-Sutras",
+   "title": "Khadira (Drahyayana) | Manava",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Vedanga > Grhya-Sutras",
+   "title": "Vadhula | Vaikhanasa",
+   "links": [
+    "http://titus.uni-frankfurt.de/indexe.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Veda > Vedanga > Parisistas",
+   "title": "Atharvavidhikathana [ = Atharvavidhana] see , Adhy. 2,127",
+   "links": [
+    "#org104cc59"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Epics > Mahabharata",
+   "title": "Mahabharata: Metrically processed text (by Muneo Tokunaga)",
+   "links": [
+    "http://www.cc.kyoto-su.ac.jp/~yanom/sanskrit/"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Epics > Mahabharata",
+   "title": "Mahabharatatatparyanirnaya",
+   "links": [
+    "#org6e2f20c"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Vaisnava",
+   "title": "Visnudharmottara",
+   "links": [
+    "#org104cc59"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Saiva (see also Philosophy / Saiva)",
+   "title": "CUMULATIVE PADA INDEX of metric Sanskrit portions of Javano-Balinese Saiva texts (by Andrea Acri)",
+   "links": [
+    "#SktIndon_excerpts",
+    "#OldJavanese"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "Aksobhyamanjuvajra",
+   "links": [
+    "#orgb9f82cc"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "See | | | | | | | | | | | | | | | | | | | |",
+   "links": [
+    "#orga829cf3",
+    "#orgd56e272",
+    "#orgd4ef65b",
+    "#org54b026f",
+    "#org875d5b6",
+    "#orgc0a6ccc"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "See",
+   "links": [
+    "#org831eba1"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "Bower-Manuscript",
+   "links": [
+    "#BowerMs"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "Buddhist Dramas",
+   "links": [
+    "#dramfrag"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "See: | | | | | | | | | | | | | (see also: )",
+   "links": [
+    "#org62c4288",
+    "#org012b156",
+    "#org9966380",
+    "#orga9ed6fe",
+    "#orgbc21e2d",
+    "#Ratnaketupv"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "Lankavatarasutra",
+   "links": [
+    "#orgec61346"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "See: Mahamantra (n/a) | | | | | (see also )",
+   "links": [
+    "#org3ce707b",
+    "#org1bdc858",
+    "#org59e0ef6",
+    "#orgf1db4a2",
+    "#orgeced3e5",
+    "#org79a0cbe"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "See: | | | | | | | | | | | |",
+   "links": [
+    "#orgf5376fe",
+    "#orgb26cfac",
+    "#orgba4abd8",
+    "#org9f0cd5c",
+    "#org8a78dec",
+    "#org17a85ae"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "See",
+   "links": [
+    "#org86e1fe4"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "Ratnaketuparivarta see:",
+   "links": [
+    "#Ratnaketupv"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "See: | | | | |",
+   "links": [
+    "#org13075c1",
+    "#org8bf6d14",
+    "#orgdce301f",
+    "#orga7b9676",
+    "#org2f5e17c",
+    "#orgf0a390a"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "See",
+   "links": [
+    "#org831eba1"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "Stotras",
+   "links": [
+    "#BuSto1",
+    "#DSBC_Sto_1-108"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "See",
+   "links": [
+    "#orgee68317"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "Vinayasutra",
+   "links": [
+    "#orgc745e79"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Religious Literature > Buddhist",
+   "title": "[Vinayavastvagama]; see:",
+   "links": [
+    "#org05000a8",
+    "#orgf60b269",
+    "#orgf6e9142",
+    "#org12cb55b",
+    "#org5431825",
+    "#orga174259"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Poetry > Alamkara",
+   "title": "Bharata: Natyasastra",
+   "links": [
+    "#Natya"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Poetry > Alamkara",
+   "title": "Rudrabhatta: Srngaratilaka",
+   "links": [
+    "#Srngt"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Poetry > Kavya",
+   "title": "Kusalamisra",
+   "links": [
+    "#orga76d507"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Poetry > Drama",
+   "title": "Asvaghosa: Sariputraprakarana",
+   "links": [
+    "#dramfrag"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Sastra > Philosophy > Vedanta",
+   "title": "Badarayana: Brahmasutra, separate commentaries (without mula text):",
+   "links": [
+    "#orgfaf53e2",
+    "#org0afae59"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Sastra > Philosophy > Saiva (see also Religious Literature / Saiva)",
+   "title": "Abhinavagupta: Paratrimsikavivarana",
+   "links": [
+    "#ParTri_VS"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Sastra > Philosophy > Buddhist",
+   "title": "Sthiramati: Trimsikavijnaptibhasya",
+   "links": [
+    "#org48c4f3d"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Sastra > Dharmasastra > Smrti",
+   "title": "of metric Dharmasastra texts",
+   "links": [
+    "gretil/corpustei/transformations/html/pAda-index_sa-dharma.htm",
+    "gretil/corpustei/transformations/html/pAda-index_sa-dharma.htm"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Sanskrit > Sastra > Miscellanea",
+   "title": "Silpasastra",
+   "links": [
+    "#org5f82b68"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > C",
+   "title": "Campantar",
+   "links": [
+    "#org9e2ec3a"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > C",
+   "title": "Cuppiramaniya Aiyar (18th cent.)",
+   "links": [
+    "#org12e0148"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > C",
+   "title": "Cuppurattinam, Kanaka (1891-1964)",
+   "links": [
+    "#PM0037"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > K",
+   "title": "Kalki",
+   "links": [
+    "#orgbd37ac7"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > K",
+   "title": "Karthigesu, Re.",
+   "links": [
+    "#org5685004"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > K",
+   "title": "Krisnamurtti",
+   "links": [
+    "#orgbd37ac7"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > N",
+   "title": "Nanacampatar",
+   "links": [
+    "#org9e2ec3a"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > P",
+   "title": "Pakavatkitai (input by …)",
+   "links": [
+    "http://www.projectmadurai.org/index.en.html"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > P",
+   "title": "Perunkunrur Perunkaucikanar (~210): Malaipatukatam (input by …)",
+   "links": [
+    "http://www.projectmadurai.org/index.en.html"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > P",
+   "title": "Pukalenti (12th cent.): Nalavenpa (input by …)",
+   "links": [
+    "http://www.projectmadurai.org/index.en.html"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > R",
+   "title": "Ramalinka",
+   "links": [
+    "#orgfb50166"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > T",
+   "title": "Tirunanacampantar",
+   "links": [
+    "#org9e2ec3a"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  },
+  {
+   "section": "Dravidian Languages > Tamil > U",
+   "title": "Uyyanvatateva",
+   "links": [
+    "#org95888ec"
+   ],
+   "reason": "no GRETIL text file (external link, anchor, index or archive only)"
+  }
+ ],
+ "notes": "One item per GRETIL text. TEI corpus (gretil/corpustei/*.xml) is primary: header metadata comes from the TEI teiHeader, body text is serialised from <body> into UTF-8 plain text. Legacy .htm files from the cumulative zips are harvested only for index entries that have no TEI XML (Pali, Prakrit, Tamil, Old Javanese, secondary resources, a few Sanskrit texts). GRETIL texts are Latin-script transliterations (IAST/GRETIL encoding); no Devanagari. Licence: TEI files carry CC BY-NC-SA 4.0 (see per-item license/rights); legacy files are reference copies under the terms of their source file. Entries with only external links, anchors, archive links or HTML-only indexes are listed in skipped. Legacy files whose cumulative archive was not downloaded yet (6_sres.zip: dictionaries, encyclopaediae and concordance, 23 files) are listed in pending_legacy and picked up on the next run; pm013__u.htm is a dead link (404 on the site and absent from 4_drav.zip)."
+}
