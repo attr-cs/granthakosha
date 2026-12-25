@@ -3,11 +3,11 @@
  "name": "GRETIL — Göttingen Register of Electronic Texts in Indian Languages",
  "base_url": "https://gretil.sub.uni-goettingen.de/",
  "index_url": "https://gretil.sub.uni-goettingen.de/gretil.html",
- "generated_at": "2026-12-24T19:11:52Z",
- "count": 1290,
+ "generated_at": "2026-12-25T04:38:30Z",
+ "count": 1312,
  "count_tei": 801,
- "count_legacy": 489,
- "count_pending_legacy": 24,
+ "count_legacy": 511,
+ "count_pending_legacy": 2,
  "pending_legacy": [
   {
    "href": "gretil/4_drav/tamil/pm/pm013__u.htm",
@@ -15,126 +15,16 @@
    "title": "Vetanta Tecikar (~1269-1369): [Works] (input by …)"
   },
   {
-   "href": "gretil/6_sres/1_comp/aufrcc_u.htm",
-   "section": "Secondary Resources > Compilations",
-   "title": "Aufrecht: Catalogus Catalogorum. An Alphabetical Register of Sanskrit Works and Authors"
-  },
-  {
-   "href": "gretil/6_sres/1_comp/vedconc_u.htm",
-   "section": "Secondary Resources > Compilations",
-   "title": "Bloomfield: A Vedic Concordance (input by Marco Franceschini)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/aptees_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Apte: The Student's English-Sanskrit Dictionary (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/aptese_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Apte: The Practical Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/benfse_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Benfey: A Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/boppsl_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Bopp: Glossarium Sanscritum (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/bores_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Borooah: English-Sanskrit Dictionary (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/bursf_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Burnouf: Dictionnaire Classique Sanscrit-Francais (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/cappse_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Cappeller: A Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/cappsg_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Cappeller: Sanskrit-Wörterbuch (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
    "href": "gretil/6_sres/2_dict/grasg_a.htm",
    "section": "Secondary Resources > Dictionaries",
    "title": "Graßmann: Wörterbuch zum Rig-Veda (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/grasg_pu.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Graßmann: Wörterbuch zum Rig-Veda (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/macdse_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Macdonell: A Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/mwes_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Monier-Williams: English and Sanskrit Dictionary (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/mwse72_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Monier-Williams (1872): A Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/mwse_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Monier-Williams (1899): A Sanskrit-English Dictionary (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/pwg_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Böhtlingk/Roth: Großes Petersburger Wörterbuch (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/pwk_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Böhtlingk: Kleines Petersburger Wörterbuch (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/schnzsw_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Schmidt: Nachträge zum Sanskrit-Wörterbuch (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/skdss_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Radhakantadeva: Sabdakalpadruma (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/stcsf_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Stchoupak: Dictionnaire Sanskrit-Francais (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/2_dict/vcpss_u.htm",
-   "section": "Secondary Resources > Dictionaries",
-   "title": "Bhattacarya: Vacaspatyam (input by Cologne Digital Sanskrit Lexicon)"
-  },
-  {
-   "href": "gretil/6_sres/3_encycl/pese_u.htm",
-   "section": "Secondary Resources > Encyclopaediae",
-   "title": "Mani: Puranic Encyclopaedia (input by Cologne Digital Sanskrit Lexicon)"
   }
  ],
- "text_files": 1290,
- "text_bytes_gz": 100869052,
- "text_chars": 317295974,
+ "text_files": 1312,
+ "text_bytes_gz": 167891355,
+ "text_chars": 488944598,
  "languages": {
-  "sa": 841,
+  "sa": 863,
   "pi": 213,
   "ta": 200,
   "hi": 14,
@@ -147,7 +37,7 @@
   "bo": 1
  },
  "quality": {
-  "ok": 1289,
+  "ok": 1311,
   "empty": 1
  },
  "index_entries_with_links": 1148,
@@ -769,5 +659,5 @@
    "reason": "no GRETIL text file (external link, anchor, index or archive only)"
   }
  ],
- "notes": "One item per GRETIL text. TEI corpus (gretil/corpustei/*.xml) is primary: header metadata comes from the TEI teiHeader, body text is serialised from <body> into UTF-8 plain text. Legacy .htm files from the cumulative zips are harvested only for index entries that have no TEI XML (Pali, Prakrit, Tamil, Old Javanese, secondary resources, a few Sanskrit texts). GRETIL texts are Latin-script transliterations (IAST/GRETIL encoding); no Devanagari. Licence: TEI files carry CC BY-NC-SA 4.0 (see per-item license/rights); legacy files are reference copies under the terms of their source file. Entries with only external links, anchors, archive links or HTML-only indexes are listed in skipped. Legacy files whose cumulative archive was not downloaded yet (6_sres.zip: dictionaries, encyclopaediae and concordance, 23 files) are listed in pending_legacy and picked up on the next run; pm013__u.htm is a dead link (404 on the site and absent from 4_drav.zip)."
+ "notes": "One item per GRETIL text. TEI corpus (gretil/corpustei/*.xml) is primary: header metadata comes from the TEI teiHeader, body text is serialised from <body> into UTF-8 plain text. Legacy .htm files from the cumulative zips are harvested only for index entries that have no TEI XML (Pali, Prakrit, Tamil, Old Javanese, secondary resources, a few Sanskrit texts). GRETIL texts are Latin-script transliterations (IAST/GRETIL encoding); no Devanagari. Licence: TEI files carry CC BY-NC-SA 4.0 (see per-item license/rights); legacy files are reference copies under the terms of their source file. Entries with only external links, anchors, archive links or HTML-only indexes are listed in skipped. The two entries in pending_legacy (pm013__u.htm, grasg_a.htm) are dead links: 404 on the GRETIL site and absent from the cumulative archives."
 }

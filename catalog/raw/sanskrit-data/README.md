@@ -9,7 +9,7 @@ fit the project disk budget.
 
 | Repo | Items | What |
 |---|---|---|
-| `sanskrit/ebhAratI-sampat` | 1236 | Markdown books (restored dump of `sanskrit/raw_etexts`) with frontmatter: title, author, publisher, publish year, pages, language, editor, printer, serial no., source_url (ebharatisampat.in). One item per book. **Metadata-only** (frontmatter read via HTTP Range; full markdown text not downloaded — see `download_url`). |
+| `sanskrit/ebhAratI-sampat` | 1233 | Markdown books (restored dump of `sanskrit/raw_etexts`) with frontmatter: title, author, publisher, publish year, pages, language, editor, printer, serial no., source_url (ebharatisampat.in). One item per book, full markdown text. |
 | `sanskrit/raw_etexts_english` | 222 | English translations / studies / OCR texts (txt, md, html). One item per file. |
 | `sanskrit/ashtadhyayi` | 9 | Aṣṭādhyāyī of Pāṇini per-sūtra collections (vAsu-summary, padachcheda, topic, adhikara, full_sutra, anuvritti, satishabodha, archive) + data tables. One item per collection. |
 | `sanskrit/data` | 25 | Sanskrit linguistic CSV datasets (monier-williams, sanskrit-heritage-site, learnsanskrit.org, ashtadhyayi.com). One item per CSV. |
@@ -44,12 +44,6 @@ source sha256/bytes, text chars/lines, frontmatter for ebhAratI-sampat,
 collection/file counts, quality).
 
 Notes:
-- Items **without** `text_path` are metadata-only: `sanskrit/ebhAratI-sampat`
-  books carry full frontmatter metadata (title, author, publisher, year, pages,
-  editor, serial no., ebharatisampat.in source_url) but no text file, because the
-  repository is ~1.1 GB and the shared network budget did not allow cloning it.
-  `download_url` points to the raw markdown file; re-run with a clone in
-  `~/.capy/work/gk-sources/sanskrit-data/ebharati/` to add full texts.
 - ebhAratI-sampat frontmatter is kept verbatim in `metadata.frontmatter`
   (Devanagari title/author/publisher/editor, domain, sub-domain, serial no.,
   printer, books contributor, source_url).

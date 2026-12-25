@@ -943,10 +943,9 @@ def write_outputs(tei_cache: dict[str, dict], legacy_cache: dict[str, dict], pla
             "GRETIL texts are Latin-script transliterations (IAST/GRETIL encoding); no Devanagari. "
             "Licence: TEI files carry CC BY-NC-SA 4.0 (see per-item license/rights); legacy files are "
             "reference copies under the terms of their source file. Entries with only external links, "
-            "anchors, archive links or HTML-only indexes are listed in skipped. Legacy files whose "
-            "cumulative archive was not downloaded yet (6_sres.zip: dictionaries, encyclopaediae and "
-            "concordance, 23 files) are listed in pending_legacy and picked up on the next run; "
-            "pm013__u.htm is a dead link (404 on the site and absent from 4_drav.zip)."
+            "anchors, archive links or HTML-only indexes are listed in skipped. The two entries in "
+            "pending_legacy (pm013__u.htm, grasg_a.htm) are dead links: 404 on the GRETIL site and "
+            "absent from the cumulative archives."
         ),
     }
     save_json(OUT / "manifest.json", manifest)

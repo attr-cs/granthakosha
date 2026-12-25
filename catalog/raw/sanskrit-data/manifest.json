@@ -2,10 +2,10 @@
  "source": "sanskrit-data",
  "name": "sanskrit GitHub org e-text repositories",
  "base_url": "https://github.com/orgs/sanskrit/repositories",
- "generated_at": "2026-12-24T19:11:52Z",
- "count": 1496,
+ "generated_at": "2026-12-25T04:38:31Z",
+ "count": 1493,
  "by_repo": {
-  "sanskrit/ebhAratI-sampat": 1236,
+  "sanskrit/ebhAratI-sampat": 1233,
   "sanskrit/raw_etexts_english": 222,
   "sanskrit/data": 25,
   "sanskrit/ashtadhyayi": 9,
@@ -13,15 +13,15 @@
   "sanskrit/people": 1,
   "sanskrit/texts": 1
  },
- "text_files": 260,
- "text_bytes_gz": 38150159,
- "text_chars": 104599223,
+ "text_files": 1493,
+ "text_bytes_gz": 245013699,
+ "text_chars": 535152213,
  "languages": {
-  "sa": 1042,
-  "unknown": 224,
+  "sa": 1198,
   "en": 220,
+  "unknown": 65,
   "hi": 9,
   "mr": 1
  },
- "notes": "Harvested from the sanskrit GitHub org: ebhAratI-sampat (1236 markdown books, metadata-only from frontmatter via HTTP Range — full text not downloaded; the restored dump of sanskrit/raw_etexts), raw_etexts_english (English translations/studies/OCR texts), ashtadhyayi (Ashtadhyayi per-sutra collections), data (Sanskrit linguistic CSV datasets), texts (Meghaduta TEI), raw_etexts (umbrella repo: catalogs + mixed files; its submodules are other repos), people (Narasimha Acharya writings). Not harvested: raw_etexts submodules (huge third-party repos), samskrtam.ru (528 MB backup, only 3.9 MB of tiny OCR fragments), telugu-texts (PDF only), mattUru-shrauta-book (LaTeX/EPS/PNG sources), tts-corpus (speech), sanskrit-ocr-r0 (OCR project), code-only repos (sanskrit, sanscript, vyakarana, chandas, learnsanskrit.org, padmini, sanskrit.github.io, groups, projects, deva-chitrANi, gotra-haplogroup, ashtadhyayi_com_transforms, whatisindia_inscriptions_dump)."
+ "notes": "Harvested from the sanskrit GitHub org: ebhAratI-sampat (1233 markdown books with frontmatter metadata and full text; the restored dump of sanskrit/raw_etexts), raw_etexts_english (English translations/studies/OCR texts), ashtadhyayi (Ashtadhyayi per-sutra collections), data (Sanskrit linguistic CSV datasets), texts (Meghaduta TEI), raw_etexts (umbrella repo: catalogs + mixed files; its submodules are other repos), people (Narasimha Acharya writings). Not harvested: raw_etexts submodules (huge third-party repos), samskrtam.ru (528 MB backup, only 3.9 MB of tiny OCR fragments), telugu-texts (PDF only), mattUru-shrauta-book (LaTeX/EPS/PNG sources), tts-corpus (speech), sanskrit-ocr-r0 (OCR project), code-only repos (sanskrit, sanscript, vyakarana, chandas, learnsanskrit.org, padmini, sanskrit.github.io, groups, projects, deva-chitrANi, gotra-haplogroup, ashtadhyayi_com_transforms, whatisindia_inscriptions_dump)."
 }

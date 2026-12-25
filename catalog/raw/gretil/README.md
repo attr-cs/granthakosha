@@ -10,7 +10,7 @@ Prakrit, Tamil, Old Javanese, New Indo-Aryan, Tibetan) in Latin-script translite
 | Corpus | Files | How |
 |---|---|---|
 | TEI XML (`gretil/corpustei/<id>.xml`) | 801 | downloaded from the official site; TEI header parsed; `<body>` serialised to clean UTF-8 plain text |
-| Legacy `.htm` (cumulative zips `1_sanskr.zip` … `6_sres.zip`) | 489 | only index entries with **no** TEI XML (Pali, Prakrit, Tamil, Old Javanese, secondary resources, a few Sanskrit texts); GRETIL header/disclaimer stripped, body converted to text |
+| Legacy `.htm` (cumulative zips `1_sanskr.zip` … `6_sres.zip`) | 511 | only index entries with **no** TEI XML (Pali, Prakrit, Tamil, Old Javanese, secondary resources, a few Sanskrit texts); GRETIL header/disclaimer stripped, body converted to text |
 
 One item per text. Index entries that only link to external sites (TITUS, etc.),
 in-page anchors, archive files or HTML-only indexes are not items; they are listed

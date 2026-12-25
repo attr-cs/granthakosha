@@ -762,9 +762,8 @@ def write_outputs(cache: dict[str, dict]) -> None:
         "text_chars": raw_chars,
         "languages": dict(sorted(langs.items(), key=lambda kv: -kv[1])),
         "notes": (
-            "Harvested from the sanskrit GitHub org: ebhAratI-sampat (1236 markdown books, "
-            "metadata-only from frontmatter via HTTP Range — full text not downloaded; the restored "
-            "dump of sanskrit/raw_etexts), raw_etexts_english "
+            "Harvested from the sanskrit GitHub org: ebhAratI-sampat (1233 markdown books with "
+            "frontmatter metadata and full text; the restored dump of sanskrit/raw_etexts), raw_etexts_english "
             "(English translations/studies/OCR texts), ashtadhyayi (Ashtadhyayi per-sutra "
             "collections), data (Sanskrit linguistic CSV datasets), texts (Meghaduta TEI), "
             "raw_etexts (umbrella repo: catalogs + mixed files; its submodules are other repos), "
@@ -791,7 +790,7 @@ fit the project disk budget.
 
 | Repo | Items | What |
 |---|---|---|
-| `sanskrit/ebhAratI-sampat` | {n_ebharati} | Markdown books (restored dump of `sanskrit/raw_etexts`) with frontmatter: title, author, publisher, publish year, pages, language, editor, printer, serial no., source_url (ebharatisampat.in). One item per book. **Metadata-only** (frontmatter read via HTTP Range; full markdown text not downloaded — see `download_url`). |
+| `sanskrit/ebhAratI-sampat` | {n_ebharati} | Markdown books (restored dump of `sanskrit/raw_etexts`) with frontmatter: title, author, publisher, publish year, pages, language, editor, printer, serial no., source_url (ebharatisampat.in). One item per book, full markdown text. |
 | `sanskrit/raw_etexts_english` | {n_raw_etexts_english} | English translations / studies / OCR texts (txt, md, html). One item per file. |
 | `sanskrit/ashtadhyayi` | {n_ashtadhyayi} | Aṣṭādhyāyī of Pāṇini per-sūtra collections (vAsu-summary, padachcheda, topic, adhikara, full_sutra, anuvritti, satishabodha, archive) + data tables. One item per collection. |
 | `sanskrit/data` | {n_data} | Sanskrit linguistic CSV datasets (monier-williams, sanskrit-heritage-site, learnsanskrit.org, ashtadhyayi.com). One item per CSV. |
@@ -826,12 +825,6 @@ source sha256/bytes, text chars/lines, frontmatter for ebhAratI-sampat,
 collection/file counts, quality).
 
 Notes:
-- Items **without** `text_path` are metadata-only: `sanskrit/ebhAratI-sampat`
-  books carry full frontmatter metadata (title, author, publisher, year, pages,
-  editor, serial no., ebharatisampat.in source_url) but no text file, because the
-  repository is ~1.1 GB and the shared network budget did not allow cloning it.
-  `download_url` points to the raw markdown file; re-run with a clone in
-  `~/.capy/work/gk-sources/sanskrit-data/ebharati/` to add full texts.
 - ebhAratI-sampat frontmatter is kept verbatim in `metadata.frontmatter`
   (Devanagari title/author/publisher/editor, domain, sub-domain, serial no.,
   printer, books contributor, source_url).
