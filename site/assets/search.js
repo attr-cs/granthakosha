@@ -200,7 +200,6 @@
   var topicById = new Map();
   var topicWorkMentions = new Map();
   var topicEditionMentions = new Map();
-  var topicPassageMentions = new Map();
   var topicCategories = new Map();
   var topicLangs = new Map();
 
@@ -261,7 +260,6 @@
     topicById = new Map();
     topicWorkMentions = new Map();
     topicEditionMentions = new Map();
-    topicPassageMentions = new Map();
     topicCategories = new Map();
     topicLangs = new Map();
     var T = TOPICS_DATA || { topics: [], mentions: [] };
@@ -278,15 +276,13 @@
         });
       });
     }
-    if (T.workCounts || T.editionCounts || T.passageCounts) {
+    if (T.workCounts || T.editionCounts) {
       loadCounts(topicWorkMentions, T.workCounts);
       loadCounts(topicEditionMentions, T.editionCounts);
-      loadCounts(topicPassageMentions, T.passageCounts);
     } else {
       (T.mentions || []).forEach(function (m) {
         bump(topicWorkMentions, m.topic_id, m.work_id, m.count);
         bump(topicEditionMentions, m.topic_id, m.edition_id, m.count);
-        bump(topicPassageMentions, m.topic_id, m.passage_id, m.count);
       });
     }
     topicWorkMentions.forEach(function (inner, tid) {
@@ -410,22 +406,21 @@
   function topicHitBadge(r) {
     if (!r.topicHit || !r.topicHit.length) return "";
     var label = r.topicHit.slice(0, 2).join(", ") + (r.topicHit.length > 2 ? " +" + (r.topicHit.length - 2) : "");
-    return '<span class="badge badge-accent" title="Matched through the topic layer">topic: ' + escapeHtml(label) + (r.topicCount ? " × " + r.topicCount : "") + "</span>";
+    return '<span class="badge badge-accent" title="Matched through topic tags">topic: ' + escapeHtml(label) + (r.topicCount ? " × " + r.topicCount : "") + "</span>";
   }
 
   function renderTopic(r, terms) {
     var t = r.item;
     var meta = ['<span class="badge badge-neutral">' + escapeHtml(topicTypeLabel(t.type)) + "</span>"];
     if (t.status && t.status !== "canonical") meta.push('<span class="badge badge-warn">' + escapeHtml(t.status) + "</span>");
-    meta.push("<span>" + t.mention_total + " mention" + (t.mention_total === 1 ? "" : "s") + "</span>");
     meta.push("<span>" + t.work_total + " work" + (t.work_total === 1 ? "" : "s") + "</span>");
-    if (t.passage_total) meta.push("<span>" + t.passage_total + " passage" + (t.passage_total === 1 ? "" : "s") + "</span>");
+    meta.push("<span>" + t.edition_total + " edition" + (t.edition_total === 1 ? "" : "s") + "</span>");
     return (
       '<article class="result-card result-topic">' +
       '<p class="result-title"><a href="' + t.url + '">' + (t.name_sa ? '<span lang="sa">' + escapeHtml(t.name_sa) + "</span> · " : "") + highlight(t.name, terms) + "</a></p>" +
       '<div class="result-meta">' + meta.join("") + "</div>" +
       (t.description ? '<p class="result-snippet">' + makeSnippet(t.description, terms, 240) + "</p>" : "") +
-      '<div class="result-links"><a href="' + t.url + '">Open topic →</a><a href="search.html?q=' + encodeURIComponent(t.name) + '&type=passages">Passages →</a></div>' +
+      '<div class="result-links"><a href="' + t.url + '">Open topic →</a><a href="search.html?q=' + encodeURIComponent(t.name) + '&type=works">Works →</a></div>' +
       "</article>"
     );
   }
@@ -536,7 +531,7 @@
 
   function renderSuggestions() {
     var picks = INDEX.works.slice(0, 8);
-    var html = '<section class="result-group"><h2>Start somewhere</h2><div class="work-grid">';
+    var html = '<section class="result-group"><h2>Works in the catalog</h2><div class="work-grid">';
     picks.forEach(function (w) {
       html +=
         '<article class="work-card"><div class="work-card-top">' +
@@ -608,7 +603,7 @@
         ensureTopicIndexes();
         var allTopics = (TOPICS_DATA.topics || [])
           .map(function (t, i) {
-            return { item: t, score: t.mention_total || 0, idx: i };
+            return { item: t, score: t.work_total || 0, idx: i };
           })
           .sort(byScore);
         statusEl.textContent = allTopics.length + " topic" + (allTopics.length === 1 ? "" : "s") + " in the catalog.";
@@ -653,10 +648,9 @@
       }
     }
 
-    // Topic mention boosts for works / editions / passages
+    // Topic tag boosts for works and their editions (topics are book-level tags)
     var workBoost = new Map();
     var editionBoost = new Map();
-    var passageBoost = new Map();
     function addBoost(map, key, count, topicName) {
       if (!key) return;
       var entry = map.get(key);
@@ -672,8 +666,6 @@
       if (wm) wm.forEach(function (count, wid) { addBoost(workBoost, wid, count, t.name); });
       var em = topicEditionMentions.get(t.id);
       if (em) em.forEach(function (count, eid) { addBoost(editionBoost, eid, count, t.name); });
-      var pm = topicPassageMentions.get(t.id);
-      if (pm) pm.forEach(function (count, pid) { addBoost(passageBoost, pid, count, t.name); });
     });
 
     var workResults = [];
@@ -756,15 +748,12 @@
         }
         if (state.lang && ps.lang !== state.lang && ps.translation_lang !== state.lang) continue;
         var directP = matches(pah[m], terms);
-        var boostP = passageBoost.get(ps.id);
-        if (!directP && !boostP) continue;
-        var scoreP = (directP ? scorePassage(ps, terms, passageMeta[m]) : 0) + (boostP ? Math.min(boostP.count, 10) * 6 + 10 : 0);
+        if (!directP) continue;
+        var scoreP = scorePassage(ps, terms, passageMeta[m]);
         passageResults.push({
           item: ps,
           score: scoreP,
           idx: m,
-          topicHit: boostP ? boostP.topics : null,
-          topicCount: boostP ? boostP.count : 0,
         });
       }
       passageResults.sort(byScore);

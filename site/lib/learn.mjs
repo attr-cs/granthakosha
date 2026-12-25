@@ -32,7 +32,7 @@ export const PATHS = [
     title: "First steps: the Bhagavad Gita",
     level: "Beginner",
     intro:
-      "The Bhagavad Gita is a 700-verse dialogue between Krishna and Arjuna set in the Bhishma Parva of the Mahabharata. It is short, widely translated and commented upon across the schools of Vedanta — a good first text for learning how the catalog works.",
+      "The Bhagavad Gita is a 700-verse dialogue between Krishna and Arjuna set in the Bhishma Parva of the Mahabharata. It is short, widely translated and commented upon across the schools of Vedanta.",
     steps: [
       {
         title: "See where the text sits",
@@ -63,7 +63,7 @@ export const PATHS = [
       },
       {
         title: "Follow a topic",
-        text: "Topics connect ideas across works. Search a topic such as dharma or karma to get its topic page plus the works, editions and passages where it appears, ranked, with citations; every work page also lists its topics.",
+        text: "Topics are book-level subject tags. Search a topic such as dharma or karma to get its topic page plus the works and editions tagged with it; every work page also lists its topics.",
         search: { q: "dharma", type: "topics", label: "Search topic: dharma" },
       },
       {

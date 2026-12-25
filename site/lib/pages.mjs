@@ -17,6 +17,8 @@ import {
   layout,
   pageHead,
   emptyState,
+  ornament,
+  devNum,
 } from "./html.mjs";
 import {
   CATEGORIES,
@@ -147,7 +149,7 @@ function topicTypeBadge(type) {
 
 function topicChip(data, t, rel) {
   const slug = data.topicSlugById.get(t.id);
-  return `<a class="chip" href="${rel}topic/${slug}.html">${esc(t.name)}${t.name_sa ? ` <span class="sa-inline" lang="sa">${esc(t.name_sa)}</span>` : ""} <span class="chip-count">${t.mention_total}</span></a>`;
+  return `<a class="chip" href="${rel}topic/${slug}.html">${esc(t.name)}${t.name_sa ? ` <span class="sa-inline" lang="sa">${esc(t.name_sa)}</span>` : ""} <span class="chip-count">${t.work_total}</span></a>`;
 }
 
 function topicCard(data, t, rel) {
@@ -155,7 +157,7 @@ function topicCard(data, t, rel) {
   return `<a class="topic-card" href="${rel}topic/${slug}.html">
     <span class="topic-card-head"><span class="topic-name">${esc(t.name)}</span>${t.name_sa ? `<span class="sa-inline" lang="sa">${esc(t.name_sa)}</span>` : ""}</span>
     ${t.description ? `<span class="topic-desc muted">${esc(truncate(t.description, 120))}</span>` : ""}
-    <span class="topic-stats small muted">${t.mention_total} mention${t.mention_total === 1 ? "" : "s"} · ${t.work_total} work${t.work_total === 1 ? "" : "s"}</span>
+    <span class="topic-stats small muted">${t.work_total} work${t.work_total === 1 ? "" : "s"} · ${t.edition_total} edition${t.edition_total === 1 ? "" : "s"}</span>
   </a>`;
 }
 
@@ -270,15 +272,15 @@ export function renderHome(data, site) {
   const body = `
 <section class="hero">
   <p class="hero-sa" lang="sa">ग्रन्थकोश</p>
-  <h1>A treasury of Hindu and Vedic texts, structured and verifiable.</h1>
-  <p class="lede">Search titles, authors and full text. Every edition carries its provenance; every lineage link carries its evidence. Unknown fields are shown as <span class="unknown" title="Not recorded in the catalog">—</span>.</p>
+  <h1>A catalogue of Hindu and Vedic texts</h1>
+  <p class="lede">Works, editions, persons, lineage, versions and topics, with the source of every record. Search the full text or browse by category. Fields the catalog does not record are shown as <span class="unknown" title="Not recorded in the catalog">—</span>.</p>
   <form class="search-form search-form-lg" action="search.html" method="get" role="search">
     <label class="sr-only" for="home-q">Search the catalog</label>
-    <input id="home-q" name="q" type="search" placeholder="Search texts, authors, verses, pages…" autocomplete="off">
+    <input id="home-q" name="q" type="search" placeholder="Search titles, authors, verses, pages…" autocomplete="off">
     <button type="submit">Search</button>
   </form>
   <div class="quick-links">
-    <span class="muted">Try:</span>
+    <span class="muted">Examples:</span>
     <a href="search.html?q=dharma">dharma</a>
     <a href="search.html?q=upanishad">upanishad</a>
     <a href="search.html?q=yoga">yoga</a>
@@ -286,6 +288,7 @@ export function renderHome(data, site) {
     <a href="topics.html">topics →</a>
   </div>
 </section>
+${ornament()}
 
 <section class="stats-grid" aria-label="Catalog statistics">
   <a class="stat-card" href="browse.html"><span class="stat-num">${s.works.toLocaleString("en-US")}</span><span class="stat-label">Works</span></a>
@@ -306,7 +309,7 @@ ${
   data.topics.length
     ? `<section class="home-section">
   <div class="section-head"><h2>Browse topics</h2><a href="topics.html">All topics →</a></div>
-  <p class="muted section-note">Search a topic — Dharma, Shiva, Sandhya, Ashvamedha — and get the works, editions and passages where it appears, ranked, with citations.</p>
+  <p class="muted section-note">Topics are book-level subject tags. Open a topic to see the works and editions tagged with it.</p>
   <div class="category-grid">
     ${TOPIC_TYPES.filter((tp) => (data.topicsByType.get(tp.id) || []).length)
       .map((tp) => {
@@ -316,7 +319,7 @@ ${
       .join("")}
   </div>
   <div class="chip-row">${[...data.topics]
-    .sort((a, b) => b.mention_total - a.mention_total || a.name.localeCompare(b.name))
+    .sort((a, b) => b.work_total - a.work_total || a.name.localeCompare(b.name))
     .slice(0, 12)
     .map((t) => topicChip(data, t, rel))
     .join("")}</div>
@@ -325,7 +328,7 @@ ${
 }
 
 <section class="home-section">
-  <div class="section-head"><h2>Beginner paths</h2><a href="learn.html">All paths →</a></div>
+  <div class="section-head"><h2>Reading paths</h2><a href="learn.html">All paths →</a></div>
   <div class="path-grid">
     ${PATHS.slice(0, 4)
       .map(
@@ -333,7 +336,7 @@ ${
       <span class="badge badge-accent">${esc(p.level)}</span>
       <h3>${esc(p.title)}</h3>
       <p class="muted">${esc(truncate(p.intro, 150))}</p>
-      <span class="path-more">Start path →</span>
+      <span class="path-more">Open path →</span>
     </a>`
       )
       .join("")}
@@ -343,19 +346,19 @@ ${
 ${
   featured.length
     ? `<section class="home-section">
-  <div class="section-head"><h2>Start with these works</h2><a href="search.html">Search all →</a></div>
+  <div class="section-head"><h2>Works to start with</h2><a href="search.html">Search all →</a></div>
   <div class="work-grid">${featured.map((w) => workCard(data, w, rel)).join("")}</div>
 </section>`
     : ""
 }
 
 <section class="home-section">
-  <div class="section-head"><h2>How to read this catalog</h2><a href="about.html">About &amp; data →</a></div>
+  <div class="section-head"><h2>How to read a record</h2><a href="about.html">About &amp; data →</a></div>
   <div class="explainer-grid">
-    <div class="explainer"><h3>Editions &amp; provenance</h3><p class="muted">Every scan, e-text, translation and commentary is an edition with its own source, publisher, year, language, quality flag and download or read link.</p></div>
-    <div class="explainer"><h3>Versions timeline</h3><p class="muted">Each work can carry a git-log-like timeline: composed, revised, commented, translated, printed, scanned, digitized — with dates and actors where recorded.</p></div>
-    <div class="explainer"><h3>Lineage</h3><p class="muted">Works and persons are connected by commentary, translation, authorship, quotation and guru–shishya links, each with its confidence and evidence.</p></div>
-    <div class="explainer"><h3>Quality flags</h3><p class="muted">Broken, truncated, partial, low-OCR and unverified items are flagged, never silently dropped. Unknown values are shown as <span class="unknown" title="Not recorded in the catalog">—</span>.</p></div>
+    <div class="explainer"><h3>Editions &amp; provenance</h3><p class="muted">Each scan, e-text, translation and commentary is an edition with its own source, publisher, year, language, quality flag and read or download link.</p></div>
+    <div class="explainer"><h3>Versions</h3><p class="muted">A work's timeline records events — composed, revised, commented, translated, printed, scanned, digitized — with dates and actors where the catalog has them.</p></div>
+    <div class="explainer"><h3>Lineage</h3><p class="muted">Works and persons are linked by commentary, translation, authorship, quotation and guru–shishya relations, each with a confidence and evidence where recorded.</p></div>
+    <div class="explainer"><h3>Quality flags</h3><p class="muted">Broken, truncated, partial, low-OCR and unverified items are flagged, not dropped. Fields not recorded are shown as <span class="unknown" title="Not recorded in the catalog">—</span>.</p></div>
   </div>
 </section>`;
 
@@ -388,8 +391,9 @@ export function renderSearchPage(data, site) {
 ${pageHead({
   kicker: "Search",
   title: "Search the catalog",
-  sub: "Topics, works, editions, persons and full-text passages. Type a topic such as dharma or shiva to get its topic page plus the works, editions and passages where it appears, ranked, with citations.",
+  sub: "Search topics, works, editions, persons and passages. A topic search returns its topic page and the works and editions tagged with it. Passage results show the work, edition, location, a snippet and a link to the source page when one is recorded.",
 })}
+${ornament("ornament--small")}
 <form class="search-form search-form-lg" id="search-form" action="search.html" method="get" role="search">
   <label class="sr-only" for="search-q">Search query</label>
   <input id="search-q" name="q" type="search" placeholder="Search topics, titles, authors, verses, pages…" autocomplete="off">
@@ -471,7 +475,8 @@ export function renderWork(data, site, w) {
       ${w.category_raw && w.category === "other" && w.category_raw.toLowerCase() !== "other" ? `<span class="badge badge-warn" title="Original category value recorded in the catalog">raw category: ${esc(w.category_raw)}</span>` : ""}
     </div>
   </header>
-  ${w.description ? `<p class="lede work-desc">${esc(w.description)}</p>` : ""}`;
+  ${w.description ? `<p class="lede work-desc">${esc(w.description)}</p>` : ""}
+  ${ornament("ornament--small")}`;
 
   const facts = `<section class="work-facts" aria-label="Work facts">
     <dl class="facts">
@@ -623,19 +628,18 @@ export function renderWork(data, site, w) {
     .sort((a, b) => b.count - a.count || a.topic.name.localeCompare(b.topic.name));
 
   const topicsSection = `<section class="work-section" id="topics">
-    <div class="section-head"><h2>Topics in this book <span class="count">${workTopics.length}</span></h2>${data.topics.length ? `<a href="../topics.html">Browse all topics →</a>` : ""}</div>
+    <div class="section-head"><h2>Topics <span class="count">${workTopics.length}</span></h2>${data.topics.length ? `<a href="../topics.html">Browse all topics →</a>` : ""}</div>
     ${
       workTopics.length
         ? `<ul class="topic-list">${workTopics
             .map(
-              ({ topic, count }) => `<li class="topic-row">
+              ({ topic }) => `<li class="topic-row">
           <a class="topic-row-name" href="../topic/${data.topicSlugById.get(topic.id)}.html">${esc(topic.name)}${topic.name_sa ? ` <span class="sa-inline" lang="sa">${esc(topic.name_sa)}</span>` : ""}</a>
           ${topicTypeBadge(topic.type)}
-          <span class="small muted">${count} mention${count === 1 ? "" : "s"}</span>
         </li>`
             )
             .join("")}</ul>`
-        : emptyState("No topics recorded for this work yet", "Topics appear here when the catalog links them to this work or its passages.")
+        : emptyState("No topics recorded for this work yet", "Topics appear here when the catalog tags this work with subject terms.")
     }
   </section>`;
 
@@ -675,6 +679,7 @@ export function renderWork(data, site, w) {
   </section>`;
 
   const body = `${breadcrumb}${head}${facts}${editionsSection}${versionsSection}${lineageSection}${topicsSection}${relatedSection}${passagesSection}`;
+
 
   return layout({
     title: workTitle(w),
@@ -765,7 +770,7 @@ export function renderEdition(data, site, e) {
   </section>`
     : "";
 
-  const body = `${breadcrumb}${head}${actions}${facts}${evidenceSection}${rawMeta}`;
+  const body = `${breadcrumb}${head}${ornament("ornament--small")}${actions}${facts}${evidenceSection}${rawMeta}`;
 
   return layout({
     title: e.title || e.id,
@@ -884,7 +889,7 @@ export function renderPerson(data, site, p) {
     }
   </section>`;
 
-  const body = `${head}${facts}${relations}${worksSection}${editionsSection}${lineageSection}`;
+  const body = `${head}${ornament("ornament--small")}${facts}${relations}${worksSection}${editionsSection}${lineageSection}`;
 
   return layout({
     title: p.name,
@@ -905,8 +910,9 @@ export function renderBrowseIndex(data, site) {
 ${pageHead({
   kicker: "Browse",
   title: "Browse by category",
-  sub: `The catalog's taxonomy, from the Veda and its layers through Itihasa, Purana, Darshana, Tantra–Agama and beyond. ${total.toLocaleString("en-US")} works across ${data.stats.categories} categories in use.`,
+  sub: `The catalog's taxonomy: Veda and its layers, Vedanga, Upanishad, Itihasa, Purana, Smriti, Darshana, Tantra–Agama, Stotra, Kavya, Bhashya, Bhakti and Modern Study. ${total.toLocaleString("en-US")} works across ${data.stats.categories} categories in use.`,
 })}
+${ornament("ornament--small")}
 <div class="browse-grid">
   ${CATEGORIES.map((c) => {
     const count = data.categoryCounts.get(c.id) || 0;
@@ -994,6 +1000,7 @@ ${pageHead({
   title: esc(cat.label),
   sub: `${esc(cat.blurb)} <span class="count-inline">${works.length} work${works.length === 1 ? "" : "s"}.</span>`,
 })}
+${ornament("ornament--small")}
 ${works.length ? sections.join("") : emptyState("No works catalogued in this category yet", `Nothing has been classified under ${esc(cat.label)} in this data snapshot. <a href="../browse.html">Back to Browse</a>`)}`;
 
   return layout({
@@ -1031,9 +1038,10 @@ ${pageHead({
   kicker: "Topics",
   title: "Browse topics",
   sub: total
-    ? `${total.toLocaleString("en-US")} topic${total === 1 ? "" : "s"} across ${typesWithTopics.length} type${typesWithTopics.length === 1 ? "" : "s"}. Topics connect ideas, deities, places, rituals and schools across works — open a topic to see every work, edition and passage where it appears, with citations.`
-    : "Topics connect ideas, deities, places, rituals and schools across works. No topics have been recorded in this data snapshot yet.",
+    ? `${total.toLocaleString("en-US")} topic${total === 1 ? "" : "s"} across ${typesWithTopics.length} type${typesWithTopics.length === 1 ? "" : "s"}. Topics are book-level subject tags: concepts, deities, persons, places, texts, rituals, mantras, herbs, festivals, schools and terms. Open a topic to see the works and editions tagged with it.`
+    : "Topics are book-level subject tags: concepts, deities, persons, places, texts, rituals, mantras, herbs, festivals, schools and terms. No topics have been recorded in this data snapshot yet.",
 })}
+${ornament("ornament--small")}
 ${total ? `<div class="chip-row topic-type-nav">${typeNav}</div>${sections}` : emptyState("No topics recorded yet", "Topics appear here when the catalog exports topics.json and per-work topics.")}`;
 
   return layout({
@@ -1088,21 +1096,6 @@ export function renderTopicPage(data, site, t) {
     .filter((x) => x.edition)
     .sort((a, b) => b.count - a.count || editionLabel(a.edition).localeCompare(editionLabel(b.edition)));
 
-  const passageCounts = data.topicPassages.get(t.id) || new Map();
-  const passages = [...passageCounts.entries()]
-    .map(([pid, count]) => {
-      const p = data.passageById.get(pid);
-      const mention = (data.mentionsByPassage.get(pid) || []).find((m) => m.topic_id === t.id) || null;
-      return { passage: p, count, mention };
-    })
-    .filter((x) => x.passage)
-    .sort(
-      (a, b) =>
-        b.count - a.count ||
-        (a.passage.work_id || "").localeCompare(b.passage.work_id || "") ||
-        (a.passage.location || "").localeCompare(b.passage.location || "")
-    );
-
   const breadcrumb = `<nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="../index.html">Home</a><span class="sep">/</span>
     <a href="../topics.html">Topics</a><span class="sep">/</span>
@@ -1118,7 +1111,7 @@ export function renderTopicPage(data, site, t) {
     <div class="badge-row">
       ${topicTypeBadge(t.type)}
       ${statusBadge(t.status)}
-      <span class="badge badge-neutral">${t.mention_total} mention${t.mention_total === 1 ? "" : "s"}</span>
+      <span class="badge badge-neutral">${works.length} work${works.length === 1 ? "" : "s"}</span>
     </div>
   </header>
   ${t.description ? `<p class="lede work-desc">${esc(t.description)}</p>` : ""}`;
@@ -1127,17 +1120,15 @@ export function renderTopicPage(data, site, t) {
     <dl class="facts">
       <div><dt>Type</dt><dd>${esc(typeLabel)}</dd></div>
       <div><dt>Status</dt><dd>${statusBadge(t.status)}</dd></div>
-      <div><dt>Mentions</dt><dd>${t.mention_total}</dd></div>
       <div><dt>Works</dt><dd>${works.length}</dd></div>
       <div><dt>Editions</dt><dd>${editions.length}</dd></div>
-      <div><dt>Passages</dt><dd>${passages.length}</dd></div>
       <div><dt>Catalog ID</dt><dd><code>${esc(t.id)}</code></dd></div>
       <div><dt>Source</dt><dd>${safeUrl(t.source_url) ? extLink(t.source_url, t.source_url) : unknown()}</dd></div>
     </dl>
   </section>
   <div class="action-row">
     <a class="btn" href="../search.html?q=${encodeURIComponent(t.name)}">Search everything for “${esc(t.name)}”</a>
-    <a class="btn btn-ghost" href="../search.html?q=${encodeURIComponent(t.name)}&amp;type=passages">Search passages →</a>
+    <a class="btn btn-ghost" href="../search.html?q=${encodeURIComponent(t.name)}&amp;type=works">Search works →</a>
   </div>`;
 
   const relatedSection = `<section class="work-section" id="related-topics">
@@ -1152,39 +1143,42 @@ export function renderTopicPage(data, site, t) {
   </section>`;
 
   const worksSection = `<section class="work-section" id="works">
-    <div class="section-head"><h2>Works mentioning this topic <span class="count">${works.length}</span></h2></div>
+    <div class="section-head"><h2>Works tagged with this topic <span class="count">${works.length}</span></h2></div>
     ${
       works.length
         ? `<ul class="work-list">${works
             .slice(0, 100)
-            .map(
-              ({ work, count }) => `<li class="work-row">
+            .map(({ work }) => {
+              const edCount = (data.editionsByWork.get(work.id) || []).length;
+              const author = work.author_id ? data.personById.get(work.author_id) : null;
+              return `<li class="work-row">
           <div class="work-row-main">
             <a class="work-row-title" href="../work/${data.workSlugById.get(work.id)}.html">${work.title_sa ? `<span lang="sa">${esc(work.title_sa)}</span> · ` : ""}${esc(workTitle(work))}</a>
             ${work.title_en && work.title_translit ? `<span class="work-row-en">${esc(work.title_en)}</span>` : ""}
           </div>
           <div class="work-row-meta">
             <span class="badge badge-neutral">${esc(categoryLabel(work.category))}</span>
-            <span class="badge badge-accent">${count} mention${count === 1 ? "" : "s"}</span>
+            ${author ? `<span class="small muted">${esc(author.name)}</span>` : ""}
+            <span class="small muted">${edCount} edition${edCount === 1 ? "" : "s"}</span>
           </div>
-        </li>`
-            )
+        </li>`;
+            })
             .join("")}</ul>${works.length > 100 ? `<p class="small muted">Showing 100 of ${works.length} works.</p>` : ""}`
-        : emptyState("No works recorded for this topic yet", "Works appear here when the catalog records mentions of this topic.")
+        : emptyState("No works tagged with this topic yet", "Works appear here when the catalog tags them with this topic.")
     }
   </section>`;
 
   const editionsSection = `<section class="work-section" id="editions">
-    <div class="section-head"><h2>Editions mentioning this topic <span class="count">${editions.length}</span></h2></div>
+    <div class="section-head"><h2>Editions of tagged works <span class="count">${editions.length}</span></h2></div>
     ${
       editions.length
         ? `<div class="table-wrap">
       <table class="data-table">
-        <thead><tr><th>Edition</th><th>Work</th><th>Publisher · Year</th><th>Language</th><th>Quality</th><th>Mentions</th><th>Links</th></tr></thead>
+        <thead><tr><th>Edition</th><th>Work</th><th>Publisher · Year</th><th>Language</th><th>Quality</th><th>Links</th></tr></thead>
         <tbody>
         ${editions
           .slice(0, 100)
-          .map(({ edition: e, count }) => {
+          .map(({ edition: e }) => {
             const links = [`<a href="../edition/${data.editionSlugById.get(e.id)}.html">Details</a>`];
             const readUrl = safeUrl(e.text_url) || safeUrl(e.source_url);
             if (readUrl) links.push(extLink(readUrl, "Read"));
@@ -1195,7 +1189,6 @@ export function renderTopicPage(data, site, t) {
               <td>${fmt(e.publisher)}<div class="small muted">${fmt(e.year)}</div></td>
               <td>${fmt(e.language)}</td>
               <td>${qualityBadge(e.quality)}</td>
-              <td><span class="badge badge-accent">${count}</span></td>
               <td class="links-cell">${links.join(" · ")}</td>
             </tr>`;
           })
@@ -1203,44 +1196,15 @@ export function renderTopicPage(data, site, t) {
         </tbody>
       </table>
     </div>${editions.length > 100 ? `<p class="small muted">Showing 100 of ${editions.length} editions.</p>` : ""}`
-        : emptyState("No editions recorded for this topic yet", "Editions appear here when mentions are recorded at edition level.")
+        : emptyState("No editions recorded for the tagged works yet", "Editions appear here for works tagged with this topic.")
     }
   </section>`;
 
-  const passagesSection = `<section class="work-section" id="passages">
-    <div class="section-head"><h2>Passages mentioning this topic <span class="count">${passages.length}</span></h2></div>
-    ${
-      passages.length
-        ? `<ul class="passage-list">
-      ${passages
-        .slice(0, 50)
-        .map(({ passage: p, count, mention }) => {
-          const w = p.work_id ? data.workById.get(p.work_id) : null;
-          const ed = p.edition_id ? data.editionById.get(p.edition_id) : null;
-          return `<li class="passage-card">
-          <div class="passage-head">
-            ${w ? `<a href="../work/${data.workSlugById.get(w.id)}.html"><strong>${esc(workTitle(w))}</strong></a>` : ""}
-            ${ed ? `<a class="small" href="../edition/${data.editionSlugById.get(ed.id)}.html">${esc(editionLabel(ed))}</a>` : ""}
-            <span class="loc">${fmt(p.location)}</span>
-            <span class="badge badge-accent">${count} mention${count === 1 ? "" : "s"}</span>
-            ${mention ? `<span class="small muted">method: ${esc(mention.method)} · confidence: ${esc(mention.confidence)}</span>` : ""}
-          </div>
-          ${p.text ? `<p class="passage-text" lang="${esc(p.lang || "sa")}">${esc(truncate(p.text, 420))}</p>` : ""}
-          ${p.translation ? `<p class="passage-translation">${esc(truncate(p.translation, 420))}</p>` : ""}
-          <div class="passage-links">${safeUrl(p.source_url) ? extLink(p.source_url, "Open source page") : `<span class="small muted">No deep link recorded</span>`}${ed ? ` · <a href="../edition/${data.editionSlugById.get(ed.id)}.html">Edition details →</a>` : ""}</div>
-        </li>`;
-        })
-        .join("")}
-    </ul>${passages.length > 50 ? `<p class="small muted">Showing 50 of ${passages.length} passages. <a href="../search.html?q=${encodeURIComponent(t.name)}&amp;type=passages">Search all passages →</a></p>` : ""}`
-        : emptyState("No passages recorded for this topic yet", "Passages appear here when mentions are recorded at passage level.")
-    }
-  </section>`;
-
-  const body = `${breadcrumb}${head}${facts}${relatedSection}${worksSection}${editionsSection}${passagesSection}`;
+  const body = `${breadcrumb}${head}${ornament("ornament--small")}${facts}${relatedSection}${worksSection}${editionsSection}`;
 
   return layout({
     title: t.name,
-    description: t.description ? truncate(t.description, 180) : `${t.name} — topic page with works, editions and passages on Granthakosha.`,
+    description: t.description ? truncate(t.description, 180) : `${t.name} — topic page with tagged works and editions on Granthakosha.`,
     rel,
     active: "topics",
     body,
@@ -1269,11 +1233,13 @@ export function renderLineagePage(data, site, lineage) {
     return endpointLink(data, type, id, rel);
   };
 
+  const LIST_LIMIT = 100;
   const listHtml = groupEdgesByRelation(data.edges)
     .map(
       ([relation, list]) => `<div class="lineage-group">
-      <h3>${esc(relLabel(relation))} <span class="count">${list.length}</span></h3>
+      <h3>${esc(relLabel(relation))} <span class="count">${list.length.toLocaleString("en-US")}</span></h3>
       <ul class="edge-list">${list
+        .slice(0, LIST_LIMIT)
         .map((e) => {
           const meta = [confidenceBadge(e.confidence)];
           if (e.evidence_edition_id) meta.push(`<span class="small">Evidence: ${editionLink(data, e.evidence_edition_id, rel)}</span>`);
@@ -1285,6 +1251,7 @@ export function renderLineagePage(data, site, lineage) {
         </li>`;
         })
         .join("")}</ul>
+      ${list.length > LIST_LIMIT ? `<p class="small muted">Showing the first ${LIST_LIMIT} of ${list.length.toLocaleString("en-US")} edges. Use the graph filters above to narrow the view.</p>` : ""}
     </div>`
     )
     .join("");
@@ -1295,6 +1262,7 @@ ${pageHead({
   title: "Works, persons and their connections",
   sub: `Commentary, translation, authorship, quotation and guru–shishya links recorded in the catalog. ${nodes.length} connected node${nodes.length === 1 ? "" : "s"}, ${edges.length} edge${edges.length === 1 ? "" : "s"}.`,
 })}
+${ornament("ornament--small")}
 ${
   edges.length
     ? `<div class="lineage-toolbar">
@@ -1313,14 +1281,15 @@ ${
   <div class="lineage-graph-wrap">
     <svg id="lineage-graph" class="lineage-graph" viewBox="0 0 1000 640" role="img" aria-label="Lineage graph of works and persons"></svg>
     <p class="graph-legend small muted"><span class="legend-dot legend-work"></span> Work <span class="legend-dot legend-person"></span> Person · click a node to inspect its links</p>
+    <p class="graph-note small muted" id="lineage-graph-note" hidden></p>
   </div>
   <aside id="lineage-panel" class="lineage-panel" aria-live="polite">
-    <p class="muted">Select a node in the graph to see its lineage links.</p>
+    <p class="muted">Select a node to see its links.</p>
   </aside>
 </div>
 <p class="small muted">${lineage.unconnected.works} work${lineage.unconnected.works === 1 ? "" : "s"} and ${lineage.unconnected.persons} person${lineage.unconnected.persons === 1 ? "" : "s"} in the catalog have no lineage edges recorded yet.</p>
-<details class="lineage-list-wrap" open>
-  <summary>All lineage edges (${edges.length})</summary>
+<details class="lineage-list-wrap"${edges.length <= 200 ? " open" : ""}>
+  <summary>Lineage edges (${edges.length.toLocaleString("en-US")})</summary>
   ${listHtml}
 </details>`
     : emptyState("No lineage edges recorded yet", "Lineage edges connect works and persons through commentary, translation, authorship, quotation and guru–shishya relations. They appear here as the catalog records them with evidence.")
@@ -1384,7 +1353,7 @@ export function renderLearnPage(data, site) {
     }
     if (step.lineage) refs.push(`<a class="ref-link" href="lineage.html">Open lineage explorer →</a>`);
     return `<li class="learn-step">
-      <div class="learn-step-num" aria-hidden="true">${i + 1}</div>
+      <div class="learn-step-num" aria-hidden="true">॥ ${devNum(i + 1)} ॥</div>
       <div class="learn-step-body">
         <h3>${esc(step.title)}</h3>
         <p>${esc(step.text)}</p>
@@ -1415,24 +1384,25 @@ export function renderLearnPage(data, site) {
   const body = `
 ${pageHead({
   kicker: "Learn",
-  title: "Beginner paths into the corpus",
-  sub: "Guided reading paths and plain explanations of how the catalog works. This page is editorial guidance written for Granthakosha — not catalog metadata. Where a text is already in the catalog its name links to the work page; where it is not yet catalogued it is shown as plain text with a search link.",
+  title: "Reading paths and notes on the catalog",
+  sub: "Reading paths and notes on how the catalog works. This page is editorial guidance written for Granthakosha, not catalog metadata. Where a text is in the catalog its name links to the work page; where it is not yet catalogued it is shown as plain text with a search link.",
 })}
+${ornament("ornament--small")}
 
 <section class="home-section">
-  <div class="section-head"><h2>How to use this site</h2></div>
+  <div class="section-head"><h2>How to read the catalog</h2></div>
   <div class="explainer-grid">
-    <div class="explainer"><h3>Search</h3><p class="muted">One box over titles, authors and full text. Passage hits show the work, edition, location (chapter.verse or page), a snippet and a deep link to the source page when one is recorded.</p><a href="search.html">Open search →</a></div>
-    <div class="explainer"><h3>Work page</h3><p class="muted">The canonical entry for a text: titles in Devanagari, IAST and English; category, tradition, period and author; every edition; the versions timeline; lineage; related works.</p><a href="browse.html">Browse works →</a></div>
-    <div class="explainer"><h3>Edition page</h3><p class="muted">Full provenance for one concrete item — scan, e-text, translation or commentary: source, URLs, publisher, year, language, script, pages, license, file hash and size, quality flags and raw metadata.</p></div>
-    <div class="explainer"><h3>Lineage explorer</h3><p class="muted">A graph and list of works and persons connected by commentary, translation, authorship, quotation and guru–shishya links, each with its confidence and evidence.</p><a href="lineage.html">Open explorer →</a></div>
-    <div class="explainer"><h3>Topics</h3><p class="muted">Search a topic — Dharma, Shiva, Sandhya, Ashvamedha — and get its topic page plus the works, editions and passages where it appears, ranked, with citations. Every work page lists its topics.</p><a href="topics.html">Browse topics →</a></div>
+    <div class="explainer"><h3>Search</h3><p class="muted">Searches topics, titles, authors and full text. Passage results show the work, edition, location (chapter.verse or page), a snippet and a link to the source page when one is recorded.</p><a href="search.html">Open search →</a></div>
+    <div class="explainer"><h3>Work page</h3><p class="muted">The entry for a text: titles in Devanagari, IAST and English; category, tradition, period and author; editions; versions; lineage; topics; related works.</p><a href="browse.html">Browse works →</a></div>
+    <div class="explainer"><h3>Edition page</h3><p class="muted">Provenance for one item — scan, e-text, translation or commentary: source, URLs, publisher, year, language, script, pages, license, file hash and size, quality flags and raw metadata.</p></div>
+    <div class="explainer"><h3>Lineage explorer</h3><p class="muted">A graph and list of works and persons linked by commentary, translation, authorship, quotation and guru–shishya relations, with confidence and evidence.</p><a href="lineage.html">Open explorer →</a></div>
+    <div class="explainer"><h3>Topics</h3><p class="muted">Topics are book-level subject tags. A topic search returns the topic page and the works and editions tagged with it. Every work page lists its topics.</p><a href="topics.html">Browse topics →</a></div>
   </div>
 </section>
 
 <section class="home-section">
   <div class="section-head"><h2>Quality flags</h2></div>
-  <p class="muted">Broken, truncated, partial and low-OCR items are flagged, never silently dropped. Unknown values are shown as <span class="unknown" title="Not recorded in the catalog">—</span>.</p>
+  <p class="muted">Broken, truncated, partial and low-OCR items are flagged, not dropped. Fields not recorded in the catalog are shown as <span class="unknown" title="Not recorded in the catalog">—</span>.</p>
   <ul class="quality-list">${qualityHtml}</ul>
 </section>
 
@@ -1441,16 +1411,18 @@ ${pageHead({
   ${pathsHtml}
 </section>
 
+${ornament()}
+
 <section class="home-section" id="glossary">
   <div class="section-head"><h2>Glossary</h2></div>
   <dl class="glossary">${glossaryHtml}</dl>
 </section>
 
-<p class="small muted learn-note">This page is editorial guidance written for Granthakosha. It is not catalog metadata, and the absence of a work here does not mean it is absent from the tradition — the catalog is growing.</p>`;
+<p class="small muted learn-note">This page is editorial guidance written for Granthakosha. It is not catalog metadata, and the catalog does not yet include every text mentioned here.</p>`;
 
   return layout({
     title: "Learn",
-    description: "Beginner paths into Hindu and Vedic texts, plus a guide to reading editions, provenance, quality flags and lineage on Granthakosha.",
+    description: "Reading paths for Hindu and Vedic texts, and notes on reading editions, provenance, quality flags and lineage on Granthakosha.",
     rel,
     active: "learn",
     body,
@@ -1474,12 +1446,13 @@ export function renderAboutPage(data, site) {
 ${pageHead({
   kicker: "About",
   title: "About Granthakosha",
-  sub: "A public, deduplicated, structured and verifiable catalog of Hindu and Vedic texts — with lineage, versions, provenance and full-text search. Minimal, fast, and honest about what is unknown.",
+  sub: "A public catalog of Hindu and Vedic texts: works, editions, persons, lineage, versions and topics, with provenance for each record.",
 })}
+${ornament("ornament--small")}
 
 <section class="home-section prose">
   <h2>What this is</h2>
-  <p>Granthakosha (ग्रन्थकोश, “treasury of books”) aims to be one public platform for every Hindu and Vedic text that exists digitally. Instead of scattered scans and duplicate uploads, it groups items under canonical <strong>works</strong>, records every concrete <strong>edition</strong> (scan, e-text, translation, commentary) with its provenance, and connects works and persons through <strong>lineage</strong> and <strong>versions</strong>.</p>
+  <p class="dropcap">Granthakosha (ग्रन्थकोश) is a public catalog of Hindu and Vedic texts. It groups items under works, records each concrete edition — scan, e-text, translation or commentary — with its provenance, and connects works and persons through lineage, versions and topics.</p>
   <p>This site is a static front end over the catalog's JSON export. It needs no backend and no network connection: open <code>dist/index.html</code> or run the preview server.</p>
 </section>
 
@@ -1492,7 +1465,7 @@ ${pageHead({
     <li><strong>Persons</strong> — authors, commentators, translators, editors and teachers with dates, tradition, guru/shishya links and works.</li>
     <li><strong>Lineage edges</strong> — relations between works and persons (commentary, translation, authorship, quotation, guru–shishya, revision), each with confidence and evidence where recorded.</li>
     <li><strong>Versions</strong> — a timeline per work: composed, revised, commented, translated, printed, scanned, digitized.</li>
-    <li><strong>Topics</strong> — concepts, deities, persons, places, texts, rituals, mantras, herbs, festivals, schools and terms, with broader/narrower/related links and mention counts per passage, edition and work.</li>
+    <li><strong>Topics</strong> — book-level subject tags (concepts, deities, persons, places, texts, rituals, mantras, herbs, festivals, schools and terms) with broader/narrower/related links. A topic page lists the works tagged with it and their editions.</li>
   </ul>
 </section>
 
@@ -1509,7 +1482,7 @@ ${pageHead({
     <div><dt>Lineage edges</dt><dd>${s.lineage_edges.toLocaleString("en-US")}</dd></div>
     <div><dt>Topics</dt><dd>${s.topics.toLocaleString("en-US")}</dd></div>
     <div><dt>Topic edges</dt><dd>${s.topic_edges.toLocaleString("en-US")}</dd></div>
-    <div><dt>Topic mentions</dt><dd>${s.topic_mentions.toLocaleString("en-US")}</dd></div>
+    <div><dt>Work–topic tags</dt><dd>${s.topic_mentions.toLocaleString("en-US")}</dd></div>
     <div><dt>Sources</dt><dd>${s.sources.toLocaleString("en-US")}</dd></div>
     <div><dt>Categories in use</dt><dd>${s.categories}</dd></div>
   </dl>
@@ -1518,8 +1491,8 @@ ${pageHead({
 
 <section class="home-section prose">
   <h2>Truth and provenance</h2>
-  <p>Nothing on this site is invented. Fields the catalog does not record are shown as <span class="unknown" title="Not recorded in the catalog">—</span>. Every edition links to its source where a URL is recorded; every lineage edge carries its confidence and, where available, an evidence edition, quotation and source URL. Quality flags mark broken, truncated, partial, low-OCR and unverified items rather than hiding them.</p>
-  <p>Links to external sources (such as archive.org, GRETIL, SARIT, Wikisource and others) open the original item. Each edition records its own license and rights fields; Granthakosha does not grant rights it does not hold.</p>
+  <p>Fields the catalog does not record are shown as <span class="unknown" title="Not recorded in the catalog">—</span>. Every edition links to its source where a URL is recorded; every lineage edge carries its confidence and, where available, an evidence edition, quotation and source URL. Quality flags mark broken, truncated, partial, low-OCR and unverified items rather than hiding them.</p>
+  <p>Links to external sources (archive.org, GRETIL, SARIT, Wikisource and others) open the original item. Each edition records its own license and rights fields; Granthakosha does not grant rights it does not hold.</p>
 </section>
 
 ${warningsHtml}`;
@@ -1542,8 +1515,9 @@ export function renderNotFound(data, site) {
 ${pageHead({
   kicker: "404",
   title: "Page not found",
-  sub: "That page is not in this build of the catalog. Try searching, or browse by category.",
+  sub: "That page is not in this build of the catalog. Search the catalog or browse by category.",
 })}
+${ornament("ornament--small")}
 <div class="action-row">
   <a class="btn" href="search.html">Search the catalog</a>
   <a class="btn btn-ghost" href="browse.html">Browse categories</a>

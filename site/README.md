@@ -34,7 +34,7 @@ You can also open `site/dist/index.html` directly in a browser (`file://`). All 
 | Edition | `edition/<slug>.html` | Full provenance: source, URLs, publisher, year, language, script, pages, license, rights, file hash/size, quality flag + notes, duplicate link, raw metadata, lineage evidence |
 | Person | `person/<slug>.html` | Dates, tradition, roles, bio, guru/shishya links, authored works and editions, lineage edges |
 | Browse | `browse.html`, `browse/<category>.html` | Taxonomy from the master plan (Veda, Vedanga, Upanishad, Itihasa, Purana, Smriti, Darshana, Tantra–Agama, Stotra, Kavya, Bhashya, Bhakti, Modern Study, Other) with subcategory sections |
-| Topics | `topics.html`, `topic/<slug>.html` | Browse topics by type; topic page with Devanagari/IAST/English names, type, description, broader/narrower/related topics, and ranked works, editions and passages mentioning it with citations |
+| Topics | `topics.html`, `topic/<slug>.html` | Browse topics by type; topic page with Devanagari/IAST/English names, type, description, broader/narrower/related topics, and the works and editions tagged with it |
 | Lineage explorer | `lineage.html` | Interactive graph + list of works and persons connected by commentary, translation, authorship, quotation and guru–shishya edges, with confidence and evidence |
 | Learn | `learn.html` | Editorial beginner paths, how to read the catalog, quality-flag legend, glossary |
 | About | `about.html` | What the catalog is, data model, snapshot counts, truth and provenance notes |
@@ -46,7 +46,7 @@ The build reads `catalog/export/` (or `site/fixtures/`) per the master plan sche
 
 - `works.json`, `editions.json`, `persons.json`, `lineage.json`, `versions.json`, `stats.json`
 - `works/<work_id>.json` — work + its `editions`, `versions`, `lineage`, `passages` (or `passages_index`) and `topics`
-- `topics.json` — accepted as `{ topics, topic_edges, topic_mentions }` or `{ topics, edges, mentions }`; per-topic `mentions` / `works` / `passages` arrays and a `works` map are also understood
+- `topics.json` — topics are book-level subject tags. Accepted as `{ topics, topic_edges, work_topics }` (where `work_topics` is `{ work_id: { topic_id: count } }`, `{ work_id: [{ topic_id, count }] }` or `[{ work_id, topic_id, count }]`) or `{ topics, edges, works }`; per-work `topics` arrays and legacy `topic_mentions` / per-topic `works` / `passages` arrays are rolled up to their work
 - Optional full-text files: `passages.json`, `passages.jsonl`, `passages/*.jsonl`, `passages/*.json`
 - Optional `topic_edges.json` / `topic_mentions.json`
 
@@ -63,7 +63,7 @@ Search is fully client-side:
 - `data/passages.js` — passages (loaded on first search)
 - `data/lineage.js` — lineage graph payload (lineage page only)
 
-Matching is case- and diacritic-insensitive (`ramayana` matches `Rāmāyaṇa`), supports quoted phrases, and searches titles, aliases, authors, publishers, descriptions, locations, passage text and translations. Typing a topic name or alias returns the topic page plus the works, editions and passages where it appears (via `topic_mentions`), ranked with direct text matches and marked with a `topic:` badge.
+Matching is case- and diacritic-insensitive (`ramayana` matches `Rāmāyaṇa`), supports quoted phrases, and searches titles, aliases, authors, publishers, descriptions, locations, passage text and translations. Typing a topic name or alias returns the topic page plus the works and editions tagged with it, ranked with direct text matches and marked with a `topic:` badge.
 
 ## Project layout
 
@@ -90,8 +90,10 @@ site/
 
 ## Design notes
 
+- Manuscript / printed-book aesthetic: aged parchment ground (CSS gradients and an inline SVG grain, no image files), ink-brown text, vermilion and maroon accents, serif typography throughout, small-caps letterpress labels, double-rule folio panels, ornamental lotus-rosette dividers (inline SVG), drop caps, Devanagari verse markers (`॥ १ ॥`) on reading-path steps, and a colophon footer.
+- Navigation reads as a manuscript index: centered Devanagari masthead, uppercase index links separated by `·`, and a plain text theme toggle ("Night" / "Day").
 - No frameworks, no external fonts, no network requests at runtime. System font stacks cover Devanagari (`Noto Serif/Sans Devanagari`, `Nirmala UI`, `Mangal`) and Latin.
-- Light and dark themes follow `prefers-color-scheme`; the header toggle stores the choice in `localStorage`.
+- Light and dark ("night reading") themes follow `prefers-color-scheme`; the header toggle stores the choice in `localStorage`.
 - Responsive down to 360 px; tables scroll horizontally on narrow screens.
 - All catalog values are HTML-escaped; external URLs are restricted to `http(s)`.
 - Build output is deterministic apart from `build-info.json` (`built_at`).

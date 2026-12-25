@@ -5,9 +5,56 @@
   var svg = document.getElementById("lineage-graph");
   var panel = document.getElementById("lineage-panel");
   if (!DATA || !svg || !panel) return;
-  var nodes = Array.isArray(DATA.nodes) ? DATA.nodes : [];
-  var edges = Array.isArray(DATA.edges) ? DATA.edges : [];
-  if (!nodes.length || !edges.length) return;
+  var allNodes = Array.isArray(DATA.nodes) ? DATA.nodes : [];
+  var allEdges = Array.isArray(DATA.edges) ? DATA.edges : [];
+  if (!allNodes.length || !allEdges.length) return;
+  var nodes = allNodes;
+  var edges = allEdges;
+  var MAX_GRAPH_NODES = 60;
+  if (allNodes.length > MAX_GRAPH_NODES) {
+    var perType = Math.floor(MAX_GRAPH_NODES / 2);
+    var byDegree = function (a, b) {
+      return (b.degree || 0) - (a.degree || 0) || String(a.label || "").localeCompare(String(b.label || ""));
+    };
+    var topWorks = allNodes
+      .filter(function (n) {
+        return n.type === "work";
+      })
+      .sort(byDegree)
+      .slice(0, perType);
+    var topPersons = allNodes
+      .filter(function (n) {
+        return n.type === "person";
+      })
+      .sort(byDegree)
+      .slice(0, MAX_GRAPH_NODES - topWorks.length);
+    nodes = topWorks.concat(topPersons);
+    var keep = new Set();
+    nodes.forEach(function (n) {
+      keep.add(n.key);
+    });
+    edges = allEdges.filter(function (e) {
+      return keep.has(e.from) && keep.has(e.to);
+    });
+    var note = document.getElementById("lineage-graph-note");
+    if (note) {
+      note.hidden = false;
+      note.textContent =
+        "Showing the " +
+        nodes.length +
+        " most connected nodes (" +
+        topWorks.length +
+        " works, " +
+        topPersons.length +
+        " persons) of " +
+        allNodes.length.toLocaleString("en-US") +
+        ", with " +
+        edges.length.toLocaleString("en-US") +
+        " edges between them. The list below covers all " +
+        allEdges.length.toLocaleString("en-US") +
+        " edges.";
+    }
+  }
 
   var searchInput = document.getElementById("lineage-search");
   var relSel = document.getElementById("lineage-relation");
@@ -85,8 +132,8 @@
       });
     });
     var iterations = n > 220 ? 110 : 260;
-    var kRep = 14000;
-    var springLen = 120;
+    var kRep = 14000 * (22 / Math.max(22, n));
+    var springLen = 120 * Math.sqrt(22 / Math.max(22, n));
     for (var it = 0; it < iterations; it++) {
       var cool = 1 - (it / iterations) * 0.85;
       for (var i = 0; i < n; i++) {
@@ -161,6 +208,22 @@
 
   var nodeEls = new Map();
   var showAllLabels = nodes.length <= 45;
+  var labelKeys = new Set();
+  if (showAllLabels) {
+    nodes.forEach(function (n) {
+      labelKeys.add(n.key);
+    });
+  } else {
+    nodes
+      .slice()
+      .sort(function (a, b) {
+        return (b.degree || 0) - (a.degree || 0);
+      })
+      .slice(0, 10)
+      .forEach(function (n) {
+        labelKeys.add(n.key);
+      });
+  }
   nodes.forEach(function (node) {
     var p = pos.get(node.key);
     var r = 6 + Math.min(node.degree || 0, 8) * 1.1;
@@ -178,7 +241,7 @@
     var labelText = node.label.length > 24 ? node.label.slice(0, 23) + "…" : node.label;
     var text = svgEl("text", { y: (r + 13).toFixed(1), "text-anchor": "middle" });
     text.textContent = labelText;
-    if (!showAllLabels && (node.degree || 0) < 3) text.style.display = "none";
+    if (!labelKeys.has(node.key)) text.style.display = "none";
     g.appendChild(text);
     g.addEventListener("click", function (ev) {
       ev.stopPropagation();
@@ -199,7 +262,7 @@
   });
 
   var selectedKey = null;
-  var DEFAULT_PANEL = '<p class="muted">Select a node in the graph to see its lineage links.</p>';
+  var DEFAULT_PANEL = '<p class="muted">Select a node to see its links.</p>';
 
   function renderPanel(node) {
     var html = "<h3>" + esc(node.label) + "</h3>";
@@ -265,7 +328,7 @@
       el.classList.toggle("is-selected", node.key === selectedKey);
       var textEl = el.querySelector("text");
       if (textEl) {
-        var show = showAllLabels || (node.degree || 0) >= 3 || (!!selectedKey && neighbors.has(node.key));
+        var show = labelKeys.has(node.key) || (!!selectedKey && neighbors.has(node.key));
         textEl.style.display = show ? "" : "none";
       }
     });

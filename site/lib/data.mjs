@@ -553,13 +553,73 @@ export function loadData({ siteDir, dataDir }) {
     if (e.evidence_edition_id) addTo(edgesByEdition, e.evidence_edition_id, e);
   }
 
-  // ---- Topic layer (topics.json + per-work topics array) ----
+  // ---- Topic layer (book-level subject tags) ----
+  // Topics are subject tags on works, not passage mentions. Accepted shapes:
+  //   topics.json { topics, topic_edges, work_topics } where work_topics is
+  //     { work_id: { topic_id: count } }, { work_id: [{ topic_id, count }] }
+  //     or [{ work_id, topic_id, count }]
+  //   per-work detail files: topics: [{ topic_id, count }] (or string ids)
+  //   legacy topic_mentions / topic.works / topic.passages arrays are rolled up
+  //     to their work so older exports still produce book-level tags.
   const passageById = new Map(passages.map((p) => [p.id, p]));
+  const editionByIdForTopics = new Map(editions.map((e) => [e.id, e]));
   const topicsJson = readJson(path.join(dir, "topics.json"), warnings);
   let rawTopics = [];
   const rawTopicEdges = [];
+  const rawWorkTags = [];
+  const rawEditionTags = [];
   const rawTopicMentions = [];
   const topicMentionCounts = {};
+  const addWorkTag = (workId, topicId, count) => {
+    const wid = toStr(workId);
+    const tid = toStr(topicId);
+    if (!wid || !tid) return;
+    const c = toNum(count);
+    rawWorkTags.push({ work_id: wid, topic_id: tid, count: c && c > 0 ? c : 1 });
+  };
+  const addWorkTagEntries = (workId, entries) => {
+    for (const entry of normalizeWorkTopicEntries(entries)) {
+      if (typeof entry === "string") addWorkTag(workId, entry, 1);
+      else if (entry && typeof entry === "object") {
+        const tid = toStr(entry.topic_id) || toStr(entry.id) || toStr(entry.topic);
+        if (tid) addWorkTag(workId, tid, entry.count ?? entry.mentions ?? entry.mention_count);
+      }
+    }
+  };
+  const addEditionTag = (editionId, topicId, count) => {
+    const eid = toStr(editionId);
+    const tid = toStr(topicId);
+    if (!eid || !tid) return;
+    const c = toNum(count);
+    rawEditionTags.push({ edition_id: eid, topic_id: tid, count: c && c > 0 ? c : 1 });
+  };
+  const addEditionTagEntries = (editionId, entries) => {
+    for (const entry of normalizeWorkTopicEntries(entries)) {
+      if (typeof entry === "string") addEditionTag(editionId, entry, 1);
+      else if (entry && typeof entry === "object") {
+        const tid = toStr(entry.topic_id) || toStr(entry.id) || toStr(entry.topic);
+        if (tid) addEditionTag(editionId, tid, entry.count ?? entry.mentions ?? entry.mention_count);
+      }
+    }
+  };
+  const addMentionAsWorkTag = (m) => {
+    if (!m || typeof m !== "object") return;
+    let wid = toStr(m.work_id) || toStr(m.work);
+    let eid = toStr(m.edition_id) || toStr(m.edition);
+    const pid = toStr(m.passage_id) || toStr(m.passage);
+    if (!wid && pid) {
+      const p = passageById.get(pid);
+      if (p) {
+        wid = p.work_id;
+        if (!eid) eid = p.edition_id;
+      }
+    }
+    if (!wid && eid) {
+      const e = editionByIdForTopics.get(eid);
+      if (e) wid = e.work_id;
+    }
+    if (wid) addWorkTag(wid, toStr(m.topic_id) || toStr(m.topic), m.count ?? m.mentions ?? m.mention_count);
+  };
   if (Array.isArray(topicsJson)) {
     rawTopics = topicsJson;
   } else if (topicsJson && typeof topicsJson === "object") {
@@ -567,7 +627,10 @@ export function loadData({ siteDir, dataDir }) {
     rawTopicEdges.push(...asArray(topicsJson.topic_edges ?? topicsJson.edges ?? []));
     rawTopicMentions.push(...asArray(topicsJson.topic_mentions ?? topicsJson.mentions ?? []));
     if (topicsJson.mention_counts && typeof topicsJson.mention_counts === "object") {
-      Object.assign(topicMentionCounts, topicsJson.mention_counts);
+      for (const [k, v] of Object.entries(topicsJson.mention_counts)) {
+        if (typeof v === "number") topicMentionCounts[k] = v;
+        else if (v && typeof v === "object" && v.count != null) topicMentionCounts[k] = v.count;
+      }
     }
     if (topicsJson.mentions && !Array.isArray(topicsJson.mentions) && typeof topicsJson.mentions === "object") {
       for (const [k, v] of Object.entries(topicsJson.mentions)) {
@@ -575,57 +638,64 @@ export function loadData({ siteDir, dataDir }) {
         else if (v && typeof v === "object" && typeof v.count === "number") topicMentionCounts[k] = v.count;
       }
     }
+    const wt = topicsJson.work_topics ?? topicsJson.workTopics;
+    if (Array.isArray(wt)) {
+      for (const entry of wt) {
+        if (!entry || typeof entry !== "object") continue;
+        addWorkTag(
+          toStr(entry.work_id) || toStr(entry.work),
+          toStr(entry.topic_id) || toStr(entry.topic),
+          entry.count ?? entry.mentions ?? entry.mention_count
+        );
+      }
+    } else if (wt && typeof wt === "object") {
+      for (const [wid, entries] of Object.entries(wt)) addWorkTagEntries(wid, entries);
+    }
+    const et = topicsJson.edition_topics ?? topicsJson.editionTopics;
+    if (Array.isArray(et)) {
+      for (const entry of et) {
+        if (!entry || typeof entry !== "object") continue;
+        addEditionTag(
+          toStr(entry.edition_id) || toStr(entry.edition),
+          toStr(entry.topic_id) || toStr(entry.topic),
+          entry.count ?? entry.mentions ?? entry.mention_count
+        );
+      }
+    } else if (et && typeof et === "object") {
+      for (const [eid, entries] of Object.entries(et)) addEditionTagEntries(eid, entries);
+    }
+    if (topicsJson.works && typeof topicsJson.works === "object" && !Array.isArray(topicsJson.works)) {
+      for (const [wid, entries] of Object.entries(topicsJson.works)) addWorkTagEntries(wid, entries);
+    }
     for (const t of rawTopics) {
       if (!t || typeof t !== "object") continue;
       const tid = toStr(t.id) || slugify(toStr(t.name) || "");
       if (!tid) continue;
-      if (Array.isArray(t.mentions)) {
-        for (const m of t.mentions) {
-          if (m && typeof m === "object") rawTopicMentions.push({ topic_id: tid, ...m });
-          else rawTopicMentions.push({ topic_id: tid, count: toNum(m) ?? 1 });
-        }
-      }
       if (Array.isArray(t.works)) {
         for (const w of t.works) {
-          if (typeof w === "string") rawTopicMentions.push({ topic_id: tid, work_id: w, count: 1 });
+          if (typeof w === "string") addWorkTag(w, tid, 1);
           else if (w && typeof w === "object") {
-            rawTopicMentions.push({
-              topic_id: tid,
-              work_id: toStr(w.work_id) || toStr(w.id),
-              count: toNum(w.count ?? w.mentions ?? w.mention_count) ?? 1,
-            });
+            addWorkTag(toStr(w.work_id) || toStr(w.id), tid, w.count ?? w.mentions ?? w.mention_count);
           }
+        }
+      }
+      if (Array.isArray(t.mentions)) {
+        for (const m of t.mentions) {
+          if (m && typeof m === "object") addMentionAsWorkTag({ topic_id: tid, ...m });
         }
       }
       if (Array.isArray(t.passages)) {
         for (const p of t.passages) {
-          if (typeof p === "string") rawTopicMentions.push({ topic_id: tid, passage_id: p, count: 1 });
-          else if (p && typeof p === "object") {
-            rawTopicMentions.push({
-              topic_id: tid,
-              passage_id: toStr(p.passage_id) || toStr(p.id),
-              work_id: toStr(p.work_id),
-              edition_id: toStr(p.edition_id),
-              count: toNum(p.count ?? p.mentions) ?? 1,
-            });
-          }
-        }
-      }
-    }
-    if (topicsJson.works && typeof topicsJson.works === "object" && !Array.isArray(topicsJson.works)) {
-      for (const [wid, entries] of Object.entries(topicsJson.works)) {
-        for (const entry of normalizeWorkTopicEntries(entries)) {
-          if (typeof entry === "string") rawTopicMentions.push({ topic_id: entry, work_id: wid, count: 1 });
-          else if (entry && typeof entry === "object") {
-            const tid = toStr(entry.topic_id) || toStr(entry.id) || toStr(entry.topic);
-            if (tid) rawTopicMentions.push({ topic_id: tid, work_id: wid, count: toNum(entry.count ?? entry.mentions ?? entry.mention_count) ?? 1 });
-          }
+          if (typeof p === "string") addMentionAsWorkTag({ topic_id: tid, passage_id: p });
+          else if (p && typeof p === "object") addMentionAsWorkTag({ topic_id: tid, ...p });
         }
       }
     }
   }
   rawTopicEdges.push(...asArray(readJson(path.join(dir, "topic_edges.json"), warnings)));
   rawTopicMentions.push(...asArray(readJson(path.join(dir, "topic_mentions.json"), warnings)));
+  for (const m of rawTopicMentions) addMentionAsWorkTag(m);
+  for (const t of detailWorkTopics) addWorkTag(t.work_id, t.topic_id, t.count);
 
   const topics = mergeBy(
     rawTopics.map((raw, i) => {
@@ -639,27 +709,25 @@ export function loadData({ siteDir, dataDir }) {
   const topicSlugById = makeSlugMap(topics, "topic");
   const topicEdges = mergeBy(rawTopicEdges.map(normTopicEdge), (e) => e.id).filter((e) => e.from_topic_id && e.to_topic_id);
 
-  const mentionMap = new Map();
-  for (const raw of rawTopicMentions) {
-    const m = normTopicMention(raw, mentionMap.size);
-    if (!m.topic_id) continue;
-    if (m.passage_id) {
-      const p = passageById.get(m.passage_id);
-      if (p) {
-        if (!m.work_id) m.work_id = p.work_id;
-        if (!m.edition_id) m.edition_id = p.edition_id;
-      }
-    }
-    const key = `${m.topic_id}|${m.passage_id || ""}|${m.edition_id || ""}|${m.work_id || ""}`;
-    const prev = mentionMap.get(key);
-    if (!prev) mentionMap.set(key, m);
-    else {
-      if (m.count > prev.count) prev.count = m.count;
-      if (m.method !== "unknown") prev.method = m.method;
-      if (m.confidence !== "unknown") prev.confidence = m.confidence;
-    }
+  // One tag per (topic, work), keeping the highest count.
+  const tagMap = new Map();
+  for (const raw of rawWorkTags) {
+    if (!raw.topic_id || !raw.work_id) continue;
+    const key = `${raw.topic_id}|${raw.work_id}`;
+    const prev = tagMap.get(key);
+    if (!prev) tagMap.set(key, { topic_id: raw.topic_id, work_id: raw.work_id, count: raw.count });
+    else if (raw.count > prev.count) prev.count = raw.count;
   }
-  const topicMentions = [...mentionMap.values()];
+  const topicMentions = [...tagMap.values()].map((m) => ({
+    id: `wt:${m.topic_id}|${m.work_id}`,
+    topic_id: m.topic_id,
+    passage_id: "",
+    edition_id: "",
+    work_id: m.work_id,
+    count: m.count > 0 ? m.count : 1,
+    method: "tag",
+    confidence: "unknown",
+  }));
 
   const topicEdgesByTopic = new Map();
   const mentionsByTopic = new Map();
@@ -673,71 +741,40 @@ export function loadData({ siteDir, dataDir }) {
   for (const m of topicMentions) {
     addTo(mentionsByTopic, m.topic_id, m);
     addTo(mentionsByWork, m.work_id, m);
-    addTo(mentionsByPassage, m.passage_id, m);
-    addTo(mentionsByEdition, m.edition_id, m);
   }
 
   const topicWorks = new Map();
   const topicEditions = new Map();
   const topicPassages = new Map();
+  const workTopicsByWork = new Map();
   const bump = (map, topicId, key, count) => {
     if (!topicId || !key) return;
     if (!map.has(topicId)) map.set(topicId, new Map());
     const inner = map.get(topicId);
     inner.set(key, Math.max(inner.get(key) || 0, count || 1));
   };
-  const addSum = (map, topicId, key, count) => {
-    if (!topicId || !key) return;
-    if (!map.has(topicId)) map.set(topicId, new Map());
-    const inner = map.get(topicId);
-    inner.set(key, (inner.get(key) || 0) + (count || 1));
-  };
-  const workSums = new Map();
-  const workDirect = new Map();
-  const editionSums = new Map();
-  const editionDirect = new Map();
   for (const m of topicMentions) {
-    if (m.passage_id) {
-      addSum(workSums, m.topic_id, m.work_id, m.count);
-      addSum(editionSums, m.topic_id, m.edition_id, m.count);
-      bump(topicPassages, m.topic_id, m.passage_id, m.count);
-    } else {
-      bump(workDirect, m.topic_id, m.work_id, m.count);
-      bump(editionDirect, m.topic_id, m.edition_id, m.count);
+    bump(topicWorks, m.topic_id, m.work_id, m.count);
+    if (!workTopicsByWork.has(m.work_id)) workTopicsByWork.set(m.work_id, new Map());
+    const inner = workTopicsByWork.get(m.work_id);
+    inner.set(m.topic_id, Math.max(inner.get(m.topic_id) || 0, m.count));
+  }
+  // Editions of a tagged work are editions of that topic.
+  for (const [tid, worksMap] of topicWorks) {
+    for (const [wid, count] of worksMap) {
+      for (const e of editionsByWork.get(wid) || []) bump(topicEditions, tid, e.id, count);
     }
   }
-  const mergeMax = (target, source) => {
-    for (const [tid, inner] of source) {
-      for (const [key, count] of inner) bump(target, tid, key, count);
-    }
-  };
-  mergeMax(topicWorks, workSums);
-  mergeMax(topicWorks, workDirect);
-  mergeMax(topicEditions, editionSums);
-  mergeMax(topicEditions, editionDirect);
-  const workTopicsByWork = new Map();
-  for (const { work_id, topic_id, count } of detailWorkTopics) {
-    if (!work_id || !topic_id) continue;
-    if (!workTopicsByWork.has(work_id)) workTopicsByWork.set(work_id, new Map());
-    const inner = workTopicsByWork.get(work_id);
-    inner.set(topic_id, Math.max(inner.get(topic_id) || 0, count || 1));
-    bump(topicWorks, topic_id, work_id, count);
-  }
-  for (const [workId, list] of mentionsByWork) {
-    if (!workTopicsByWork.has(workId)) workTopicsByWork.set(workId, new Map());
-    const inner = workTopicsByWork.get(workId);
-    const sums = new Map();
-    for (const m of list) sums.set(m.topic_id, (sums.get(m.topic_id) || 0) + m.count);
-    for (const [tid, sum] of sums) inner.set(tid, Math.max(inner.get(tid) || 0, sum));
-  }
+  for (const raw of rawEditionTags) bump(topicEditions, raw.topic_id, raw.edition_id, raw.count);
 
   for (const t of topics) {
     const explicit = (mentionsByTopic.get(t.id) || []).reduce((acc, m) => acc + m.count, 0);
     t.mention_total = explicit || t.mention_count || 0;
     t.work_total = topicWorks.get(t.id)?.size || 0;
     t.edition_total = topicEditions.get(t.id)?.size || 0;
-    t.passage_total = topicPassages.get(t.id)?.size || 0;
+    t.passage_total = 0;
   }
+
   const topicsByType = new Map();
   for (const t of topics) {
     if (!topicsByType.has(t.type)) topicsByType.set(t.type, []);

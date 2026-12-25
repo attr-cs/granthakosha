@@ -160,7 +160,7 @@ console.log(`  passages    : ${data.stats.passages}`);
 console.log(`  persons     : ${data.stats.persons}`);
 console.log(`  versions    : ${data.stats.versions}`);
 console.log(`  lineage     : ${data.stats.lineage_edges} edges`);
-console.log(`  topics      : ${data.stats.topics} (${data.stats.topic_edges} edges, ${data.stats.topic_mentions} mentions)`);
+console.log(`  topics      : ${data.stats.topics} (${data.stats.topic_edges} edges, ${data.stats.topic_mentions} work tags)`);
 console.log(`  pages       : ${pageCount}`);
 console.log(`  dist size   : ${mb(distBytes)} (${distBytes} bytes)`);
 if (data.warnings.length) {
