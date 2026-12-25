@@ -1,0 +1,13 @@
+{
+ "source": "valmikiramayan",
+ "generated_at": "2026-12-24T18:43:47Z",
+ "count": 534,
+ "expected": 534,
+ "missing": [],
+ "bytes": {
+  "items_jsonl": 651289,
+  "sargas_jsonl": 17768467,
+  "text_gz": 5948095
+ },
+ "notes": "Valmiki Ramayana, 6 kandas (Bala, Ayodhya, Aranya, Kishkindha, Sundara, Yuddha), one item per sarga with Sanskrit shloka, ITRANS, word-for-word, English translation and comments from valmikiramayan.net. The site has no Uttara Kanda."
+}

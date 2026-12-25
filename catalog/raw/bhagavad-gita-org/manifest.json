@@ -1,0 +1,12 @@
+{
+ "source": "bhagavad-gita-org",
+ "generated_at": "2026-12-25T04:08:38Z",
+ "count": 653,
+ "expected": 653,
+ "missing": [],
+ "bytes": {
+  "items_jsonl": 4713416,
+  "text_gz": 1369921
+ },
+ "notes": "bhagavad-gita.org verse pages linked from the 18 chapter pages (653 pages; the site does not host all 701 standard verses and combines some verses). Four Vaisnava sampradaya commentaries in text (Sridhara Swami, Madhvacarya, Ramanuja, Kesava Kasmiri); Sanskrit/transliteration/anvaya/translation are images (URLs recorded)."
+}

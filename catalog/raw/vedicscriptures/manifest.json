@@ -1,0 +1,21 @@
+{
+ "source": "vedicscriptures",
+ "generated_at": "2026-12-25T04:35:37Z",
+ "count": 29364,
+ "counts_by_collection": {
+  "bhagavad-gita": 701,
+  "upanishads": 8328,
+  "rigveda": 10552,
+  "yajurveda": 1975,
+  "samaveda": 1875,
+  "atharvaveda": 5933
+ },
+ "tasks": 10830,
+ "missing_tasks": [],
+ "missing_task_count": 0,
+ "bytes": {
+  "items_jsonl": 96815190,
+  "text_gz": 30058904
+ },
+ "notes": "Six Vedic Scriptures JSON collections: Bhagavad Gita (701 verses with commentaries/translations), 108 Upanishads (8,328 passages), Rigveda (10,552 mantras), Yajurveda Madhyandina (1,975), Samaveda Kauthuma (1,875), Atharvaveda Shaunaka (5,933). One item per verse/mantra/passage."
+}

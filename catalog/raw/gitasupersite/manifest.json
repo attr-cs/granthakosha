@@ -1,0 +1,13 @@
+{
+ "source": "gitasupersite",
+ "generated_at": "2026-12-25T04:04:22Z",
+ "count": 701,
+ "expected": 701,
+ "missing": [],
+ "bytes": {
+  "items_jsonl": 41172288,
+  "verses_jsonl": 39923411,
+  "text_gz": 8204868
+ },
+ "notes": "Bhagavad Gita 701 verses; each item = one verse with mool shloka + 27 attributed commentary/translation blocks from old.gitasupersite.in (legacy Gita Supersite, IIT Kanpur)."
+}
