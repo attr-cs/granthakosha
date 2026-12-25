@@ -35,7 +35,8 @@ You can also open `site/dist/index.html` directly in a browser (`file://`). All 
 | Person | `person/<slug>.html` | Dates, tradition, roles, bio, guru/shishya links, authored works and editions, lineage edges |
 | Browse | `browse.html`, `browse/<category>.html` | Taxonomy from the master plan (Veda, Vedanga, Upanishad, Itihasa, Purana, Smriti, Darshana, Tantra–Agama, Stotra, Kavya, Bhashya, Bhakti, Modern Study, Other) with subcategory sections |
 | Topics | `topics.html`, `topic/<slug>.html` | Browse topics by type; topic page with Devanagari/IAST/English names, type, description, broader/narrower/related topics, and the works and editions tagged with it |
-| Lineage explorer | `lineage.html` | Interactive graph + list of works and persons connected by commentary, translation, authorship, quotation and guru–shishya edges, with confidence and evidence |
+| Lineage explorer | `lineage.html` | Curated graph by default (canon lineage + high-confidence canonical links); optional extracted edges; junk person names hidden; searchable edge list covering all edges with confidence and evidence |
+| Genealogy | `genealogy.html` | Scriptural family tree: beings grouped top-down by generation, expandable tree, search any being, detail panel with parents, children, spouses, siblings, guru–shishya and incarnation relations with sources |
 | Learn | `learn.html` | Editorial beginner paths, how to read the catalog, quality-flag legend, glossary |
 | About | `about.html` | What the catalog is, data model, snapshot counts, truth and provenance notes |
 | 404 | `404.html` | Not-found page |
@@ -49,8 +50,13 @@ The build reads `catalog/export/` (or `site/fixtures/`) per the master plan sche
 - `topics.json` — topics are book-level subject tags. Accepted as `{ topics, topic_edges, work_topics }` (where `work_topics` is `{ work_id: { topic_id: count } }`, `{ work_id: [{ topic_id, count }] }` or `[{ work_id, topic_id, count }]`) or `{ topics, edges, works }`; per-work `topics` arrays and legacy `topic_mentions` / per-topic `works` / `passages` arrays are rolled up to their work
 - Optional full-text files: `passages.json`, `passages.jsonl`, `passages/*.jsonl`, `passages/*.json`
 - Optional `topic_edges.json` / `topic_mentions.json`
+- `genealogy.json` — `{ beings, relations, dynasties }` for the Genealogy explorer (`beings`: `id, name, name_sa, aliases[], type, description, generation?, source_urls[]`; `relations`: `from_id, to_id, relation, source, confidence`). Falls back to `site/fixtures/genealogy.json` (labeled sample fixture) until the export exists.
+
+Lineage edges are marked `curated` when they come from the canon lineage (`le-…` ids) or are high-confidence links between canonical works/persons; extracted edges are available behind the “Include extracted edges” toggle. Person names matching junk patterns (libraries, vidyapith, press, uploaders, “Not Available”, “Traditional”, URLs, emails, …) are never shown in the lineage explorer.
 
 The loader is tolerant of JSON-encoded array fields (`aliases`, `tradition`, `roles`, `guru_ids`, `shishya_ids`, `metadata_json`) and of missing fields. **Nothing is invented:** missing values render as `—` (with a tooltip), unresolved ids render as flagged plain text, and quality flags (`ok`, `broken`, `truncated`, `partial`, `low_ocr`, `unverified`, `unknown`) are shown as badges rather than hidden.
+
+Guessed `text_url` values matching the old archive.org `<id>/<id>_djvu.txt` pattern for `in.ernet.dli` / `in.gov` items are dropped at load time (those files 404 because the real file names differ); the build lists every dropped URL, records the count in `build-info.json`, and the site falls back to `source_url` ("Open on archive.org") as the primary link.
 
 When the build uses `site/fixtures/` instead of `catalog/export/`, every page carries a visible “Sample fixture data” banner and the footer says so.
 
@@ -77,13 +83,15 @@ site/
     taxonomy.mjs     # categories, subcategories, topic types
     html.mjs         # escaping, formatting, shared layout
     pages.mjs        # page renderers
+    genealogy.mjs    # genealogy loader + page renderer
     search.mjs       # client search + lineage + topic payload builders
     learn.mjs        # editorial Learn content
   assets/
     style.css        # light/dark responsive styles, Devanagari + Latin stacks
     app.js           # theme toggle
     search.js        # search page logic
-    lineage.js       # lineage graph + panel
+    lineage.js       # lineage graph + panel + searchable edge list
+    genealogy.js     # genealogy tree + search + detail panel
   fixtures/          # sample data matching the export schema (clearly labeled)
   dist/              # build output (gitignored)
 ```

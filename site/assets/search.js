@@ -458,8 +458,13 @@
     meta.push(qualityBadge(e.quality));
     meta.push(topicHitBadge(r));
     var links = ['<a href="' + e.url + '">Edition details →</a>'];
-    var readUrl = safeHttp(e.text_url) || safeHttp(e.source_url);
-    if (readUrl) links.push('<a href="' + escapeHtml(readUrl) + '" target="_blank" rel="noopener noreferrer">Read ↗</a>');
+    var srcUrl = safeHttp(e.source_url);
+    var textUrl = safeHttp(e.text_url);
+    if (srcUrl) {
+      var srcLabel = /(^|\.)archive\.org$/i.test((function () { try { return new URL(srcUrl).hostname; } catch (err) { return ""; } })()) ? "Open on archive.org" : "Source";
+      links.push('<a href="' + escapeHtml(srcUrl) + '" target="_blank" rel="noopener noreferrer">' + srcLabel + " ↗</a>");
+    }
+    if (textUrl && textUrl !== srcUrl) links.push('<a href="' + escapeHtml(textUrl) + '" target="_blank" rel="noopener noreferrer">Read text ↗</a>');
     if (safeHttp(e.download_url)) links.push('<a href="' + escapeHtml(e.download_url) + '" target="_blank" rel="noopener noreferrer">Download ↗</a>');
     return (
       '<article class="result-card">' +

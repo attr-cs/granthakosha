@@ -128,6 +128,22 @@ function editionLink(data, id, rel, label = null) {
   return `<span class="unresolved" title="Referenced id not found in the catalog">${esc(text)}</span>`;
 }
 
+function isArchiveOrg(url) {
+  const u = safeUrl(url);
+  if (!u) return false;
+  try {
+    return /(^|\.)archive\.org$/i.test(new URL(u).hostname);
+  } catch (e) {
+    return false;
+  }
+}
+
+function sourceLink(url, fallback = "Source") {
+  const u = safeUrl(url);
+  if (!u) return null;
+  return extLink(u, isArchiveOrg(u) ? "Open on archive.org" : fallback);
+}
+
 function topicHref(data, id, rel) {
   const slug = data.topicSlugById.get(id);
   return slug ? `${rel}topic/${slug}.html` : null;
@@ -509,8 +525,9 @@ export function renderWork(data, site, w) {
           .slice(0, 200)
           .map((e) => {
             const links = [`<a href="../edition/${data.editionSlugById.get(e.id)}.html">Details</a>`];
-            if (safeUrl(e.text_url)) links.push(extLink(e.text_url, "Read"));
-            if (safeUrl(e.source_url)) links.push(extLink(e.source_url, "Source"));
+            const src = sourceLink(e.source_url);
+            if (src) links.push(src);
+            if (safeUrl(e.text_url) && safeUrl(e.text_url) !== safeUrl(e.source_url)) links.push(extLink(e.text_url, "Read text"));
             if (safeUrl(e.download_url)) links.push(extLink(e.download_url, "Download"));
             return `<tr>
               <td><a href="../edition/${data.editionSlugById.get(e.id)}.html">${esc(e.title || e.id)}</a>
@@ -705,11 +722,17 @@ export function renderEdition(data, site, e) {
     <span aria-current="page">Edition</span>
   </nav>`;
 
-  const readUrl = safeUrl(e.text_url) || safeUrl(e.source_url);
+  const sourceUrl = safeUrl(e.source_url);
+  const textUrl = safeUrl(e.text_url);
+  const primaryAction = sourceUrl
+    ? extLink(sourceUrl, isArchiveOrg(sourceUrl) ? "Open on archive.org" : "Open source page", { cls: "btn" })
+    : textUrl
+      ? extLink(textUrl, "Read text", { cls: "btn" })
+      : `<span class="btn btn-disabled" title="No source URL recorded">Source — not recorded</span>`;
   const actions = `<div class="action-row">
-    ${readUrl ? extLink(readUrl, e.text_url ? "Read text" : "Open source page", { cls: "btn" }) : `<span class="btn btn-disabled" title="No read URL recorded">Read — not recorded</span>`}
+    ${primaryAction}
+    ${sourceUrl && textUrl && textUrl !== sourceUrl ? extLink(textUrl, "Read text", { cls: "btn btn-ghost" }) : ""}
     ${safeUrl(e.download_url) ? extLink(e.download_url, "Download", { cls: "btn btn-ghost" }) : `<span class="btn btn-ghost btn-disabled" title="No download URL recorded">Download — not recorded</span>`}
-    ${safeUrl(e.source_url) ? extLink(e.source_url, "Source record", { cls: "btn btn-ghost" }) : ""}
   </div>`;
 
   const head = `<header class="work-head">
@@ -742,7 +765,7 @@ export function renderEdition(data, site, e) {
       ${row("Source item ID", e.source_item_id ? `<code>${esc(e.source_item_id)}</code>` : unknown())}
       ${row("Source URL", safeUrl(e.source_url) ? extLink(e.source_url, e.source_url) : unknown())}
       ${row("Download URL", safeUrl(e.download_url) ? extLink(e.download_url, e.download_url) : unknown())}
-      ${row("Text URL", safeUrl(e.text_url) ? extLink(e.text_url, e.text_url) : unknown())}
+      ${row("Text URL", safeUrl(e.text_url) ? extLink(e.text_url, e.text_url) : e.text_url_dropped ? unknown("Guessed text URL dropped — file name not verified; use the source URL") : unknown())}
       ${row("File SHA-256", e.file_sha256 ? `<code class="hash">${esc(e.file_sha256)}</code>` : unknown())}
       ${row("File size", bytes(e.file_size))}
       ${row("License", fmt(e.license))}
@@ -1180,8 +1203,9 @@ export function renderTopicPage(data, site, t) {
           .slice(0, 100)
           .map(({ edition: e }) => {
             const links = [`<a href="../edition/${data.editionSlugById.get(e.id)}.html">Details</a>`];
-            const readUrl = safeUrl(e.text_url) || safeUrl(e.source_url);
-            if (readUrl) links.push(extLink(readUrl, "Read"));
+            const src = sourceLink(e.source_url);
+            if (src) links.push(src);
+            if (safeUrl(e.text_url) && safeUrl(e.text_url) !== safeUrl(e.source_url)) links.push(extLink(e.text_url, "Read text"));
             if (safeUrl(e.download_url)) links.push(extLink(e.download_url, "Download"));
             return `<tr>
               <td><a href="../edition/${data.editionSlugById.get(e.id)}.html">${esc(e.title || e.id)}</a><div class="small muted mono">${esc(e.id)}</div></td>
@@ -1218,6 +1242,8 @@ export function renderLineagePage(data, site, lineage) {
   const rel = "";
   const edges = lineage.edges;
   const nodes = lineage.nodes;
+  const curatedEdges = data.edges.filter((e) => e.curated && !e.junk);
+  const extractedCount = data.edges.filter((e) => !e.curated && !e.junk).length;
   const relationOptions = [...new Set(edges.map((e) => e.relation))]
     .sort((a, b) => {
       const ia = REL_ORDER.indexOf(a);
@@ -1233,13 +1259,11 @@ export function renderLineagePage(data, site, lineage) {
     return endpointLink(data, type, id, rel);
   };
 
-  const LIST_LIMIT = 100;
-  const listHtml = groupEdgesByRelation(data.edges)
+  const listHtml = groupEdgesByRelation(curatedEdges)
     .map(
       ([relation, list]) => `<div class="lineage-group">
       <h3>${esc(relLabel(relation))} <span class="count">${list.length.toLocaleString("en-US")}</span></h3>
       <ul class="edge-list">${list
-        .slice(0, LIST_LIMIT)
         .map((e) => {
           const meta = [confidenceBadge(e.confidence)];
           if (e.evidence_edition_id) meta.push(`<span class="small">Evidence: ${editionLink(data, e.evidence_edition_id, rel)}</span>`);
@@ -1251,7 +1275,6 @@ export function renderLineagePage(data, site, lineage) {
         </li>`;
         })
         .join("")}</ul>
-      ${list.length > LIST_LIMIT ? `<p class="small muted">Showing the first ${LIST_LIMIT} of ${list.length.toLocaleString("en-US")} edges. Use the graph filters above to narrow the view.</p>` : ""}
     </div>`
     )
     .join("");
@@ -1260,7 +1283,7 @@ export function renderLineagePage(data, site, lineage) {
 ${pageHead({
   kicker: "Lineage explorer",
   title: "Works, persons and their connections",
-  sub: `Commentary, translation, authorship, quotation and guru–shishya links recorded in the catalog. ${nodes.length} connected node${nodes.length === 1 ? "" : "s"}, ${edges.length} edge${edges.length === 1 ? "" : "s"}.`,
+  sub: `Commentary, translation, authorship, quotation and guru–shishya links recorded in the catalog. ${curatedEdges.length.toLocaleString("en-US")} curated edge${curatedEdges.length === 1 ? "" : "s"} shown by default; ${extractedCount.toLocaleString("en-US")} extracted edge${extractedCount === 1 ? "" : "s"} can be included from the toolbar.`,
 })}
 ${ornament("ornament--small")}
 ${
@@ -1273,14 +1296,15 @@ ${
     <select id="lineage-relation"><option value="">All relations</option>${relationOptions}</select>
   </label>
   <label class="filter-field">Type
-    <select id="lineage-type"><option value="">Works &amp; persons</option><option value="work">Works</option><option value="person">Persons</option></select>
+    <select id="lineage-type"><option value="">Works &amp; persons</option><option value="work">Works</option><option value="person">Persons</option><option value="translation">Translations</option></select>
   </label>
+  <label class="filter-check"><input type="checkbox" id="lineage-extracted"> Include extracted edges <span class="muted small">(${extractedCount.toLocaleString("en-US")})</span></label>
   <button type="button" id="lineage-reset" class="btn-ghost">Reset</button>
 </div>
 <div class="lineage-layout">
   <div class="lineage-graph-wrap">
     <svg id="lineage-graph" class="lineage-graph" viewBox="0 0 1000 640" role="img" aria-label="Lineage graph of works and persons"></svg>
-    <p class="graph-legend small muted"><span class="legend-dot legend-work"></span> Work <span class="legend-dot legend-person"></span> Person · click a node to inspect its links</p>
+    <p class="graph-legend small muted"><span class="legend-dot legend-work"></span> Work <span class="legend-dot legend-person"></span> Person <span class="legend-dot legend-other"></span> Translation · click a node to inspect its links</p>
     <p class="graph-note small muted" id="lineage-graph-note" hidden></p>
   </div>
   <aside id="lineage-panel" class="lineage-panel" aria-live="polite">
@@ -1288,8 +1312,22 @@ ${
   </aside>
 </div>
 <p class="small muted">${lineage.unconnected.works} work${lineage.unconnected.works === 1 ? "" : "s"} and ${lineage.unconnected.persons} person${lineage.unconnected.persons === 1 ? "" : "s"} in the catalog have no lineage edges recorded yet.</p>
-<details class="lineage-list-wrap"${edges.length <= 200 ? " open" : ""}>
-  <summary>Lineage edges (${edges.length.toLocaleString("en-US")})</summary>
+<section class="work-section" id="edges">
+  <div class="section-head"><h2>Lineage edges <span class="count" id="edge-count"></span></h2></div>
+  <p class="small muted" id="edge-note">Curated edges are canon lineage plus high-confidence links between canonical works and persons. Tick “Include extracted edges” to search all extracted links; names matching junk patterns (libraries, uploaders, “Not Available”, …) are never shown.</p>
+  <div class="edge-controls">
+    <label class="filter-field">Search edges
+      <input id="edge-search" type="search" placeholder="Search person, work, relation, evidence…" autocomplete="off">
+    </label>
+    <label class="filter-field">Relation
+      <select id="edge-relation"><option value="">All relations</option>${relationOptions}</select>
+    </label>
+  </div>
+  <div id="edge-list" class="edge-list-client"></div>
+  <button type="button" id="edge-more" class="btn-ghost" hidden>Show more</button>
+</section>
+<details class="lineage-list-wrap" id="lineage-static-list">
+  <summary>Curated lineage edges (${curatedEdges.length.toLocaleString("en-US")})</summary>
   ${listHtml}
 </details>`
     : emptyState("No lineage edges recorded yet", "Lineage edges connect works and persons through commentary, translation, authorship, quotation and guru–shishya relations. They appear here as the catalog records them with evidence.")

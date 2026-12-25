@@ -146,20 +146,42 @@ export function buildLineageData(data) {
     });
     return key;
   };
+  const ensureOther = (type, id) => {
+    const key = `${type}:${id}`;
+    if (nodeMap.has(key)) return key;
+    nodeMap.set(key, {
+      key,
+      type,
+      id,
+      label: id || type || "unknown",
+      sa: null,
+      sub: type === "translation" ? "translation" : type || "other",
+      url: null,
+    });
+    return key;
+  };
+  const ensureNode = (type, id) => {
+    if (type === "work") return ensureWork(id);
+    if (type === "person") return ensurePerson(id);
+    return ensureOther(type, id);
+  };
 
   const edges = [];
   for (const e of data.edges) {
-    if (e.from_type === "work") ensureWork(e.from_id);
-    else if (e.from_type === "person") ensurePerson(e.from_id);
-    if (e.to_type === "work") ensureWork(e.to_id);
-    else if (e.to_type === "person") ensurePerson(e.to_id);
+    if (e.junk) continue;
+    ensureNode(e.from_type, e.from_id);
+    ensureNode(e.to_type, e.to_id);
     const evEd = e.evidence_edition_id ? data.editionById.get(e.evidence_edition_id) : null;
     edges.push({
       id: e.id,
       from: `${e.from_type}:${e.from_id}`,
       to: `${e.to_type}:${e.to_id}`,
+      from_type: e.from_type,
+      to_type: e.to_type,
       relation: e.relation,
       confidence: e.confidence,
+      curated: !!e.curated,
+      origin: e.origin || (e.curated ? "canon" : "extracted"),
       evidence_quote: e.evidence_quote,
       evidence_edition_id: e.evidence_edition_id,
       evidence_edition_url: evEd ? `edition/${data.editionSlugById.get(evEd.id)}.html` : null,

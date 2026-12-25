@@ -158,6 +158,31 @@ function normWork(raw, index) {
   };
 }
 
+// Old exports guessed a djvu text URL as <archive-id>/<archive-id>_djvu.txt for
+// DLI/Government of India scans, but the real files are named differently, so
+// those links 404. Drop them and fall back to the archive.org details page.
+export function isGuessedTextUrl(textUrl, edition = {}) {
+  const u = toStr(textUrl);
+  if (!u) return false;
+  let parsed;
+  try {
+    parsed = new URL(u);
+  } catch (e) {
+    return false;
+  }
+  const m = parsed.pathname.match(/\/([^/]+)\/([^/]+)_djvu\.txt$/i);
+  if (!m) return false;
+  const folderId = decodeURIComponent(m[1]);
+  const fileId = decodeURIComponent(m[2]);
+  if (fileId !== folderId) {
+    const srcId = (toStr(edition.source_url).match(/archive\.org\/details\/([^/?#]+)/i) || [])[1] || "";
+    const itemId = toStr(edition.source_item_id) || toStr(edition.id).replace(/^ia:/, "");
+    if (!srcId && !itemId) return false;
+    if (fileId !== srcId && fileId !== itemId) return false;
+  }
+  return /^in\.(?:ernet\.dli|ernet|gov)/i.test(fileId);
+}
+
 function normEdition(raw, index) {
   const id =
     toStr(raw.id) ||
@@ -180,6 +205,7 @@ function normEdition(raw, index) {
     source_url: toStr(raw.source_url),
     download_url: toStr(raw.download_url),
     text_url: toStr(raw.text_url),
+    text_url_dropped: "",
     file_sha256: toStr(raw.file_sha256),
     file_size: toNum(raw.file_size),
     license: toStr(raw.license),
@@ -208,6 +234,36 @@ function normPerson(raw, index) {
     source_url: toStr(raw.source_url),
     raw,
   };
+}
+
+const JUNK_PERSON_RE =
+  /\b(library|libraries|vidyapith|vidyapeeth|press|not[- ]available|tradition|traditional|unknown|anonymous|various|digital[- ]library|archive|collection|uploader|uploaded|scanned|scanner|ocr|cdac|noida|publications?|publishers?|trust|society|institute|university|department|government|govt|ministry|editor|ed\.|translator|translation|compiler|compiled|commentary|commentator|author|authors?|n\/a|none|null|test|sample|vol\.?|volume|ttd|devasthanams?)\b/i;
+
+const JUNK_WORK_RE =
+  /\b(library|libraries|vidyapith|vidyapeeth|press|not[- ]available|unknown|anonymous|various|digital[- ]library|archive|collection|uploader|uploaded|scanned|scanner|ocr|cdac|noida|publications?|publishers?|trust|society|institute|university|department|government|govt|ministry|n\/a|none|null|test|sample)\b/i;
+
+function junkShape(s) {
+  if (!s) return true;
+  if (s.length > 80) return true;
+  if (/https?:\/\/|www\.|@|;/.test(s)) return true;
+  if (/^[\d\s.,-]+$/.test(s)) return true;
+  return false;
+}
+
+export function isJunkPersonName(name) {
+  const s = String(name == null ? "" : name).trim();
+  if (junkShape(s)) return true;
+  return JUNK_PERSON_RE.test(s);
+}
+
+export function isJunkWorkName(name) {
+  const s = String(name == null ? "" : name).trim();
+  if (junkShape(s)) return true;
+  return JUNK_WORK_RE.test(s);
+}
+
+export function isCanonEdge(e) {
+  return /^le-/.test(toStr(e && e.id));
 }
 
 function normEdge(raw, index) {
@@ -479,6 +535,19 @@ export function loadData({ siteDir, dataDir }) {
 
   const works = rawWorks.map(normWork);
   const editions = rawEditions.map(normEdition);
+  const droppedTextUrls = [];
+  for (const e of editions) {
+    if (e.text_url && isGuessedTextUrl(e.text_url, e)) {
+      droppedTextUrls.push({ edition_id: e.id, text_url: e.text_url, source_url: e.source_url });
+      e.text_url_dropped = e.text_url;
+      e.text_url = "";
+    }
+  }
+  if (droppedTextUrls.length) {
+    warnings.push(
+      `Dropped ${droppedTextUrls.length} guessed text_url value(s) matching the old archive.org <id>/<id>_djvu.txt pattern for in.ernet.dli / in.gov items; source_url is used instead.`
+    );
+  }
   const persons = rawPersons.map(normPerson);
   const edges = rawEdges.map(normEdge);
   const versions = rawVersions.map(normVersion);
@@ -490,6 +559,38 @@ export function loadData({ siteDir, dataDir }) {
   const workById = new Map(works.map((w) => [w.id, w]));
   const personById = new Map(persons.map((p) => [p.id, p]));
   const editionById = new Map(editions.map((e) => [e.id, e]));
+
+  // Lineage provenance: canon edges (le-...) are curated; extracted edges are
+  // curated only when high-confidence between canonical works/persons. Junk
+  // person names (libraries, uploaders, "Not Available", ...) are flagged so
+  // the lineage explorer never shows them.
+  const canonPersonIds = new Set();
+  for (const e of edges) {
+    if (isCanonEdge(e)) {
+      if (e.from_type === "person") canonPersonIds.add(e.from_id);
+      if (e.to_type === "person") canonPersonIds.add(e.to_id);
+    }
+  }
+  const canonicalEndpoint = (type, id) =>
+    type === "work" ? workById.get(id)?.status === "canonical" : type === "person" ? canonPersonIds.has(id) : false;
+  const junkEndpoint = (type, id) => {
+    if (!id || id === "null" || id === "unknown") return true;
+    if (type === "person") return isJunkPersonName(personById.get(id)?.name || id);
+    if (type === "work") {
+      const w = workById.get(id);
+      if (!w) return isJunkWorkName(id);
+      return isJunkWorkName(workTitle(w)) || isJunkWorkName(id);
+    }
+    if (type === "translation") return isJunkWorkName(id);
+    return false;
+  };
+  for (const e of edges) {
+    e.origin = isCanonEdge(e) ? "canon" : "extracted";
+    e.curated =
+      e.origin === "canon" ||
+      (e.confidence === "high" && canonicalEndpoint(e.from_type, e.from_id) && canonicalEndpoint(e.to_type, e.to_id));
+    e.junk = junkEndpoint(e.from_type, e.from_id) || junkEndpoint(e.to_type, e.to_id);
+  }
 
   // Fill passage work_id from its edition when the passage omitted it.
   for (const p of passages) {
@@ -821,6 +922,9 @@ export function loadData({ siteDir, dataDir }) {
     passages: passages.length,
     versions: versions.length,
     lineage_edges: edges.length,
+    lineage_curated: edges.filter((e) => e.curated && !e.junk).length,
+    lineage_extracted: edges.filter((e) => !e.curated && !e.junk).length,
+    lineage_junk: edges.filter((e) => e.junk).length,
     topics: topics.length,
     topic_edges: topicEdges.length,
     topic_mentions: topicMentions.length,
@@ -881,6 +985,7 @@ export function loadData({ siteDir, dataDir }) {
     topicPassages,
     workTopicsByWork,
     topicsByType,
+    droppedTextUrls,
     stats,
     warnings,
   };

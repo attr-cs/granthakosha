@@ -1986,6 +1986,338 @@ a.badge:hover {
   margin-bottom: 12px;
 }
 
+.legend-other {
+  background: var(--muted);
+}
+
+.lg-node.translation circle {
+  fill: var(--muted);
+}
+
+.filter-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.filter-check input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+
+.edge-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin: 12px 0 14px;
+}
+
+.edge-controls .filter-field {
+  min-width: 200px;
+}
+
+.edge-list-client {
+  margin: 8px 0 12px;
+}
+
+.edge-list-client .edge-list {
+  margin: 0;
+}
+
+#edge-more {
+  margin-top: 4px;
+}
+
+/* ---------------------------------------------------------------- Genealogy */
+
+.genealogy-stats {
+  text-align: center;
+  margin: 4px 0 14px;
+}
+
+.genealogy-controls {
+  max-width: 640px;
+  margin: 0 auto 12px;
+  position: relative;
+}
+
+.genealogy-search-field {
+  width: 100%;
+}
+
+.genealogy-results {
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.gen-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gen-results-list li {
+  border-top: 1px dotted var(--rule);
+}
+
+.gen-results-list li:first-child {
+  border-top: none;
+}
+
+.gen-result {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 7px 2px;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.gen-result:hover,
+.gen-result:focus-visible {
+  color: var(--accent);
+}
+
+.genealogy-dynasties {
+  justify-content: center;
+  margin: 0 0 18px;
+}
+
+.chip.is-active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.chip.is-active .chip-count {
+  color: var(--accent-ink);
+  border-color: rgba(248, 239, 221, 0.5);
+}
+
+.genealogy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.genealogy-tree-wrap {
+  min-width: 0;
+}
+
+.genealogy-tree-wrap .section-head {
+  margin-top: 0;
+}
+
+.section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.genealogy-tree {
+  margin-top: 8px;
+}
+
+.gen-section {
+  margin-bottom: 18px;
+}
+
+.gen-heading {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--rule);
+  letter-spacing: 0.02em;
+}
+
+.gen-roots,
+.gen-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gen-children {
+  margin-left: 14px;
+  padding-left: 12px;
+  border-left: 1px dotted var(--rule);
+}
+
+.gen-node {
+  margin: 2px 0;
+}
+
+.gen-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.gen-row:hover {
+  background: var(--surface-2);
+}
+
+.gen-row.is-selected {
+  background: var(--accent-soft);
+  outline: 1px solid var(--rule-strong);
+}
+
+.gen-toggle {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.gen-toggle:hover {
+  border-color: var(--rule);
+  background: var(--surface);
+}
+
+.gen-toggle-empty {
+  cursor: default;
+  visibility: hidden;
+}
+
+.gen-name {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--link);
+  cursor: pointer;
+  text-align: left;
+}
+
+.gen-name:hover {
+  text-decoration: underline;
+}
+
+.gen-sa {
+  font-family: var(--font-sa);
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.gen-gen {
+  letter-spacing: 0.04em;
+}
+
+.genealogy-panel {
+  padding: 16px 18px;
+  position: sticky;
+  top: 118px;
+  max-height: calc(100vh - 140px);
+  overflow: auto;
+  font-size: 0.9rem;
+}
+
+.genealogy-panel h3 {
+  margin: 0 0 2px;
+  font-size: 1.15rem;
+}
+
+.sa-title-sm {
+  font-family: var(--font-sa);
+  font-size: 1.05rem;
+  color: var(--accent);
+  margin: 0 0 4px;
+}
+
+.gen-desc {
+  margin: 8px 0;
+}
+
+.gen-rel-group {
+  margin-top: 12px;
+}
+
+.gen-rel-group h4 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule-soft);
+  padding-bottom: 3px;
+}
+
+.gen-rel-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gen-rel-item {
+  padding: 6px 0;
+  border-top: 1px dotted var(--rule);
+}
+
+.gen-rel-item:first-child {
+  border-top: none;
+}
+
+.gen-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--link);
+  cursor: pointer;
+}
+
+.gen-link:hover {
+  text-decoration: underline;
+}
+
+.gen-static-list {
+  margin: 6px 0 16px;
+  padding-left: 18px;
+}
+
+.gen-static-list li {
+  margin: 4px 0;
+}
+
 /* ---------------------------------------------------------------- Learn */
 
 .learn-path {
@@ -2192,10 +2524,12 @@ a.badge:hover {
 /* ---------------------------------------------------------------- Responsive */
 
 @media (max-width: 860px) {
-  .lineage-layout {
+  .lineage-layout,
+  .genealogy-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-  .lineage-panel {
+  .lineage-panel,
+  .genealogy-panel {
     position: static;
     max-height: none;
   }

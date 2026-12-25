@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { loadData } from "./lib/data.mjs";
 import { CATEGORIES } from "./lib/taxonomy.mjs";
 import { buildSearchIndex, buildLineageData, buildTopicsData } from "./lib/search.mjs";
+import { loadGenealogy, buildGenealogyData, renderGenealogyPage } from "./lib/genealogy.mjs";
 import { jsonForScript } from "./lib/html.mjs";
 import {
   renderHome,
@@ -39,6 +40,7 @@ for (let i = 0; i < args.length; i++) {
 
 const t0 = Date.now();
 const data = loadData({ siteDir, dataDir: dataDirArg });
+const genealogy = loadGenealogy({ exportDir: data.source.dir, siteDir, isFixtureSource: data.source.isFixture, warnings: data.warnings });
 const site = {
   isFixture: data.source.isFixture,
   label: data.source.label,
@@ -78,6 +80,7 @@ write("search.html", renderSearchPage(data, site));
 write("browse.html", renderBrowseIndex(data, site));
 write("topics.html", renderTopicsIndex(data, site));
 write("lineage.html", renderLineagePage(data, site, lineage));
+write("genealogy.html", renderGenealogyPage(genealogy, site));
 write("learn.html", renderLearnPage(data, site));
 write("about.html", renderAboutPage(data, site));
 write("404.html", renderNotFound(data, site));
@@ -114,6 +117,7 @@ write(
 write("data/passages.js", `window.GK_PASSAGES = ${jsonForScript(searchIndex.passages)};\n`);
 write("data/topics.js", `window.GK_TOPICS = ${jsonForScript(topicsData)};\n`);
 write("data/lineage.js", `window.GK_LINEAGE = ${jsonForScript(lineage)};\n`);
+write("data/genealogy.js", `window.GK_GENEALOGY = ${jsonForScript(buildGenealogyData(genealogy))};\n`);
 
 const buildInfo = {
   built_at: new Date().toISOString(),
@@ -134,6 +138,18 @@ const buildInfo = {
     categories: data.stats.categories,
   },
   pages: pageCount,
+  genealogy: {
+    source: genealogy.source.isFixture ? "site/fixtures" : "catalog/export",
+    is_fixture: genealogy.source.isFixture,
+    beings: genealogy.beings.length,
+    relations: genealogy.relations.length,
+    dynasties: genealogy.dynasties.length,
+    generations: genealogy.generations.length,
+  },
+  dropped_text_urls: {
+    count: data.droppedTextUrls.length,
+    items: data.droppedTextUrls,
+  },
   warnings: data.warnings,
 };
 write("build-info.json", JSON.stringify(buildInfo, null, 2) + "\n");
@@ -159,12 +175,17 @@ console.log(`  editions    : ${data.stats.editions}`);
 console.log(`  passages    : ${data.stats.passages}`);
 console.log(`  persons     : ${data.stats.persons}`);
 console.log(`  versions    : ${data.stats.versions}`);
-console.log(`  lineage     : ${data.stats.lineage_edges} edges`);
+console.log(`  lineage     : ${data.stats.lineage_edges} edges (${data.stats.lineage_curated} curated, ${data.stats.lineage_extracted} extracted, ${data.stats.lineage_junk} junk-name hidden)`);
 console.log(`  topics      : ${data.stats.topics} (${data.stats.topic_edges} edges, ${data.stats.topic_mentions} work tags)`);
+console.log(`  genealogy   : ${genealogy.beings.length} beings, ${genealogy.relations.length} relations (${genealogy.source.isFixture ? "SAMPLE FIXTURE" : "catalog/export"})`);
 console.log(`  pages       : ${pageCount}`);
 console.log(`  dist size   : ${mb(distBytes)} (${distBytes} bytes)`);
 if (data.warnings.length) {
   console.log(`  warnings    : ${data.warnings.length}`);
   for (const w of data.warnings.slice(0, 10)) console.log(`    - ${w}`);
+}
+if (data.droppedTextUrls.length) {
+  console.log(`  dropped text_url (guessed _djvu.txt, source_url used instead): ${data.droppedTextUrls.length}`);
+  for (const d of data.droppedTextUrls) console.log(`    - ${d.edition_id}: ${d.text_url}`);
 }
 console.log(`  output      : ${distDir}`);

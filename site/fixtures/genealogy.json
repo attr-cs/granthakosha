@@ -1,0 +1,2298 @@
+{
+  "generated_at": "2026-12-25",
+  "note": "Sample genealogy fixture for the Granthakosha site. Illustrative placeholders matching the export schema; not a complete or authoritative genealogy.",
+  "beings": [
+    {
+      "id": "brahma",
+      "name": "Brahma",
+      "name_sa": "ब्रह्मा",
+      "aliases": [
+        "Brahmā",
+        "Prajapati"
+      ],
+      "type": "deva",
+      "description": "Creator god; from him the Prajapatis and the first lineages proceed.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "vishnu",
+      "name": "Vishnu",
+      "name_sa": "विष्णु",
+      "aliases": [
+        "Viṣṇu",
+        "Narayana"
+      ],
+      "type": "deva",
+      "description": "Preserver god; source of the avatars, including Rama and Krishna.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "shiva",
+      "name": "Shiva",
+      "name_sa": "शिव",
+      "aliases": [
+        "Śiva",
+        "Mahesha",
+        "Rudra"
+      ],
+      "type": "deva",
+      "description": "Destroyer and great ascetic; father of Ganesha and Kartikeya.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "saraswati",
+      "name": "Saraswati",
+      "name_sa": "सरस्वती",
+      "aliases": [
+        "Sarasvatī"
+      ],
+      "type": "devi",
+      "description": "Goddess of speech, learning and the arts; consort of Brahma.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "lakshmi",
+      "name": "Lakshmi",
+      "name_sa": "लक्ष्मी",
+      "aliases": [
+        "Lakṣmī",
+        "Sri"
+      ],
+      "type": "devi",
+      "description": "Goddess of fortune and prosperity; consort of Vishnu.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "parvati",
+      "name": "Parvati",
+      "name_sa": "पार्वती",
+      "aliases": [
+        "Pārvatī",
+        "Uma",
+        "Gauri"
+      ],
+      "type": "devi",
+      "description": "Goddess and consort of Shiva; mother of Ganesha and Kartikeya.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "marichi",
+      "name": "Marichi",
+      "name_sa": "मरीचि",
+      "aliases": [
+        "Marīci"
+      ],
+      "type": "prajapati",
+      "description": "One of the Prajapatis created by Brahma; father of Kashyapa.",
+      "generation": 1,
+      "source_urls": []
+    },
+    {
+      "id": "atri",
+      "name": "Atri",
+      "name_sa": "अत्रि",
+      "aliases": [
+        "Atri"
+      ],
+      "type": "rishi",
+      "description": "Vedic rishi, one of the Prajapatis; father of Chandra.",
+      "generation": 1,
+      "source_urls": []
+    },
+    {
+      "id": "anasuya",
+      "name": "Anasuya",
+      "name_sa": "अनसूया",
+      "aliases": [
+        "Anasūyā"
+      ],
+      "type": "devi",
+      "description": "Wife of the rishi Atri and mother of Chandra.",
+      "generation": 1,
+      "source_urls": []
+    },
+    {
+      "id": "daksha",
+      "name": "Daksha",
+      "name_sa": "दक्ष",
+      "aliases": [
+        "Dakṣa"
+      ],
+      "type": "prajapati",
+      "description": "Prajapati whose daughters marry Kashyapa, Dharma and others.",
+      "generation": 1,
+      "source_urls": []
+    },
+    {
+      "id": "prasuti",
+      "name": "Prasuti",
+      "name_sa": "प्रसूति",
+      "aliases": [
+        "Prasūti"
+      ],
+      "type": "devi",
+      "description": "Wife of Daksha and mother of his daughters.",
+      "generation": 1,
+      "source_urls": []
+    },
+    {
+      "id": "pulastya",
+      "name": "Pulastya",
+      "name_sa": "पुलस्त्य",
+      "aliases": [
+        "Pulastya"
+      ],
+      "type": "rishi",
+      "description": "Prajapati and rishi; ancestor of the rakshasa line of Ravana.",
+      "generation": 1,
+      "source_urls": []
+    },
+    {
+      "id": "vasishta",
+      "name": "Vasishta",
+      "name_sa": "वसिष्ठ",
+      "aliases": [
+        "Vasiṣṭha"
+      ],
+      "type": "rishi",
+      "description": "Great rishi and family priest of the solar dynasty; guru of Rama.",
+      "generation": 1,
+      "source_urls": []
+    },
+    {
+      "id": "shukra",
+      "name": "Shukra",
+      "name_sa": "शुक्र",
+      "aliases": [
+        "Śukra",
+        "Ushanas"
+      ],
+      "type": "rishi",
+      "description": "Preceptor of the asuras; father of Devayani.",
+      "generation": 1,
+      "source_urls": []
+    },
+    {
+      "id": "brihaspati",
+      "name": "Brihaspati",
+      "name_sa": "बृहस्पति",
+      "aliases": [
+        "Bṛhaspati"
+      ],
+      "type": "deva",
+      "description": "Preceptor of the devas and guru of Indra.",
+      "generation": 1,
+      "source_urls": []
+    },
+    {
+      "id": "sandipani",
+      "name": "Sandipani",
+      "name_sa": "सान्दीपनि",
+      "aliases": [
+        "Sāndīpani"
+      ],
+      "type": "rishi",
+      "description": "Teacher of Krishna and Balarama at Ujjain.",
+      "generation": 9,
+      "source_urls": []
+    },
+    {
+      "id": "drona",
+      "name": "Drona",
+      "name_sa": "द्रोण",
+      "aliases": [
+        "Droṇa",
+        "Dronacharya"
+      ],
+      "type": "rishi",
+      "description": "Brahmin warrior and teacher of the Pandavas and Kauravas.",
+      "generation": 12,
+      "source_urls": []
+    },
+    {
+      "id": "vyasa",
+      "name": "Vyasa",
+      "name_sa": "व्यास",
+      "aliases": [
+        "Vyāsa",
+        "Vedavyasa",
+        "Krishna Dvaipayana"
+      ],
+      "type": "rishi",
+      "description": "Compiler of the Vedas and author of the Mahabharata; father of Dhritarashtra, Pandu and Vidura.",
+      "generation": 10,
+      "source_urls": []
+    },
+    {
+      "id": "kashyapa",
+      "name": "Kashyapa",
+      "name_sa": "कश्यप",
+      "aliases": [
+        "Kaśyapa",
+        "Maricha"
+      ],
+      "type": "rishi",
+      "description": "Prajapati and rishi; father of the devas, asuras, nagas and birds by Aditi, Diti, Kadru and Vinata.",
+      "generation": 2,
+      "source_urls": []
+    },
+    {
+      "id": "aditi",
+      "name": "Aditi",
+      "name_sa": "अदिति",
+      "aliases": [
+        "Aditi"
+      ],
+      "type": "devi",
+      "description": "Daughter of Daksha and mother of the Adityas, including Vivasvan and Indra.",
+      "generation": 2,
+      "source_urls": []
+    },
+    {
+      "id": "diti",
+      "name": "Diti",
+      "name_sa": "दिति",
+      "aliases": [
+        "Diti"
+      ],
+      "type": "devi",
+      "description": "Daughter of Daksha and mother of the asuras Hiranyakashipu and Hiranyaksha.",
+      "generation": 2,
+      "source_urls": []
+    },
+    {
+      "id": "kadru",
+      "name": "Kadru",
+      "name_sa": "कद्रू",
+      "aliases": [
+        "Kadrū"
+      ],
+      "type": "devi",
+      "description": "Daughter of Daksha and mother of the nagas, including Shesha.",
+      "generation": 2,
+      "source_urls": []
+    },
+    {
+      "id": "vinata",
+      "name": "Vinata",
+      "name_sa": "विनता",
+      "aliases": [
+        "Vinatā"
+      ],
+      "type": "devi",
+      "description": "Daughter of Daksha and mother of Garuda and Aruna.",
+      "generation": 2,
+      "source_urls": []
+    },
+    {
+      "id": "chandra",
+      "name": "Chandra",
+      "name_sa": "चन्द्र",
+      "aliases": [
+        "Chandra",
+        "Soma"
+      ],
+      "type": "deva",
+      "description": "Moon god, son of Atri and Anasuya; ancestor of the lunar dynasty.",
+      "generation": 2,
+      "source_urls": []
+    },
+    {
+      "id": "vivasvan",
+      "name": "Vivasvan",
+      "name_sa": "विवस्वान्",
+      "aliases": [
+        "Vivasvān",
+        "Surya",
+        "Sūrya"
+      ],
+      "type": "deva",
+      "description": "Sun god (Surya), son of Aditi; father of Manu, Yama and Yamuna.",
+      "generation": 3,
+      "source_urls": []
+    },
+    {
+      "id": "indra",
+      "name": "Indra",
+      "name_sa": "इन्द्र",
+      "aliases": [
+        "Indra"
+      ],
+      "type": "deva",
+      "description": "King of the devas, son of Aditi; wielder of the vajra.",
+      "generation": 3,
+      "source_urls": []
+    },
+    {
+      "id": "hiranyakashipu",
+      "name": "Hiranyakashipu",
+      "name_sa": "हिरण्यकशिपु",
+      "aliases": [
+        "Hiraṇyakaśipu"
+      ],
+      "type": "asura",
+      "description": "Asura king, son of Diti; slain by Narasimha.",
+      "generation": 3,
+      "source_urls": []
+    },
+    {
+      "id": "shesha",
+      "name": "Shesha",
+      "name_sa": "शेष",
+      "aliases": [
+        "Śeṣa",
+        "Ananta"
+      ],
+      "type": "naga",
+      "description": "Serpent king, son of Kadru; the couch of Vishnu.",
+      "generation": 3,
+      "source_urls": []
+    },
+    {
+      "id": "garuda",
+      "name": "Garuda",
+      "name_sa": "गरुड",
+      "aliases": [
+        "Garuḍa"
+      ],
+      "type": "other",
+      "description": "King of birds, son of Vinata; mount of Vishnu.",
+      "generation": 3,
+      "source_urls": []
+    },
+    {
+      "id": "budha",
+      "name": "Budha",
+      "name_sa": "बुध",
+      "aliases": [
+        "Budha"
+      ],
+      "type": "deva",
+      "description": "Son of Chandra; father of Pururavas and ancestor of the lunar dynasty.",
+      "generation": 3,
+      "source_urls": []
+    },
+    {
+      "id": "manu",
+      "name": "Manu",
+      "name_sa": "मनु",
+      "aliases": [
+        "Manu",
+        "Vaivasvata Manu"
+      ],
+      "type": "manu",
+      "description": "Vaivasvata Manu, son of Vivasvan; progenitor of the human solar and lunar dynasties.",
+      "generation": 4,
+      "source_urls": []
+    },
+    {
+      "id": "yama",
+      "name": "Yama",
+      "name_sa": "यम",
+      "aliases": [
+        "Yama",
+        "Dharmaraja"
+      ],
+      "type": "deva",
+      "description": "God of death and dharma, son of Vivasvan.",
+      "generation": 4,
+      "source_urls": []
+    },
+    {
+      "id": "yamuna",
+      "name": "Yamuna",
+      "name_sa": "यमुना",
+      "aliases": [
+        "Yamunā"
+      ],
+      "type": "devi",
+      "description": "River goddess, daughter of Vivasvan and sister of Yama.",
+      "generation": 4,
+      "source_urls": []
+    },
+    {
+      "id": "pururavas",
+      "name": "Pururavas",
+      "name_sa": "पुरूरवस्",
+      "aliases": [
+        "Purūravas"
+      ],
+      "type": "king",
+      "description": "First king of the lunar dynasty, son of Budha.",
+      "generation": 4,
+      "source_urls": []
+    },
+    {
+      "id": "ikshvaku",
+      "name": "Ikshvaku",
+      "name_sa": "इक्ष्वाकु",
+      "aliases": [
+        "Ikṣvāku"
+      ],
+      "type": "king",
+      "description": "Son of Manu and founder of the solar dynasty of Ayodhya.",
+      "generation": 5,
+      "source_urls": []
+    },
+    {
+      "id": "nahusha",
+      "name": "Nahusha",
+      "name_sa": "नहुष",
+      "aliases": [
+        "Nahuṣa"
+      ],
+      "type": "king",
+      "description": "Lunar dynasty king, father of Yayati.",
+      "generation": 6,
+      "source_urls": []
+    },
+    {
+      "id": "raghu",
+      "name": "Raghu",
+      "name_sa": "रघु",
+      "aliases": [
+        "Raghu"
+      ],
+      "type": "king",
+      "description": "Solar dynasty king after whom the Raghu lineage is named.",
+      "generation": 6,
+      "source_urls": []
+    },
+    {
+      "id": "aja",
+      "name": "Aja",
+      "name_sa": "अज",
+      "aliases": [
+        "Aja"
+      ],
+      "type": "king",
+      "description": "Solar dynasty king, son of Raghu and father of Dasharatha.",
+      "generation": 7,
+      "source_urls": []
+    },
+    {
+      "id": "yayati",
+      "name": "Yayati",
+      "name_sa": "ययाति",
+      "aliases": [
+        "Yayāti"
+      ],
+      "type": "king",
+      "description": "Lunar dynasty king, son of Nahusha; father of Puru and Yadu.",
+      "generation": 7,
+      "source_urls": []
+    },
+    {
+      "id": "dasharatha",
+      "name": "Dasharatha",
+      "name_sa": "दशरथ",
+      "aliases": [
+        "Daśaratha"
+      ],
+      "type": "king",
+      "description": "King of Ayodhya, son of Aja and father of Rama, Bharata, Lakshmana and Shatrughna.",
+      "generation": 8,
+      "source_urls": []
+    },
+    {
+      "id": "puru",
+      "name": "Puru",
+      "name_sa": "पुरु",
+      "aliases": [
+        "Puru"
+      ],
+      "type": "king",
+      "description": "Son of Yayati; ancestor of the Kuru and Bharata lines.",
+      "generation": 8,
+      "source_urls": []
+    },
+    {
+      "id": "yadu",
+      "name": "Yadu",
+      "name_sa": "यदु",
+      "aliases": [
+        "Yadu"
+      ],
+      "type": "king",
+      "description": "Son of Yayati; ancestor of the Yadava line of Krishna.",
+      "generation": 8,
+      "source_urls": []
+    },
+    {
+      "id": "rama",
+      "name": "Rama",
+      "name_sa": "राम",
+      "aliases": [
+        "Rāma",
+        "Ramachandra"
+      ],
+      "type": "avatar",
+      "description": "Seventh avatar of Vishnu, prince of Ayodhya and hero of the Ramayana.",
+      "generation": 9,
+      "source_urls": []
+    },
+    {
+      "id": "bharata",
+      "name": "Bharata",
+      "name_sa": "भरत",
+      "aliases": [
+        "Bharata"
+      ],
+      "type": "king",
+      "description": "Son of Dasharatha and brother of Rama.",
+      "generation": 9,
+      "source_urls": []
+    },
+    {
+      "id": "lakshmana",
+      "name": "Lakshmana",
+      "name_sa": "लक्ष्मण",
+      "aliases": [
+        "Lakṣmaṇa"
+      ],
+      "type": "king",
+      "description": "Son of Dasharatha and constant companion of Rama.",
+      "generation": 9,
+      "source_urls": []
+    },
+    {
+      "id": "shatrughna",
+      "name": "Shatrughna",
+      "name_sa": "शत्रुघ्न",
+      "aliases": [
+        "Śatrughna"
+      ],
+      "type": "king",
+      "description": "Son of Dasharatha and twin brother of Lakshmana.",
+      "generation": 9,
+      "source_urls": []
+    },
+    {
+      "id": "sita",
+      "name": "Sita",
+      "name_sa": "सीता",
+      "aliases": [
+        "Sītā",
+        "Janaki"
+      ],
+      "type": "devi",
+      "description": "Wife of Rama, princess of Mithila and heroine of the Ramayana.",
+      "generation": 9,
+      "source_urls": []
+    },
+    {
+      "id": "vasudeva",
+      "name": "Vasudeva",
+      "name_sa": "वसुदेव",
+      "aliases": [
+        "Vasudeva",
+        "Anakadundubhi"
+      ],
+      "type": "king",
+      "description": "Yadava king, father of Krishna, Balarama and Subhadra.",
+      "generation": 9,
+      "source_urls": []
+    },
+    {
+      "id": "devaki",
+      "name": "Devaki",
+      "name_sa": "देवकी",
+      "aliases": [
+        "Devakī"
+      ],
+      "type": "human",
+      "description": "Wife of Vasudeva and mother of Krishna and Balarama.",
+      "generation": 9,
+      "source_urls": []
+    },
+    {
+      "id": "rohini",
+      "name": "Rohini",
+      "name_sa": "रोहिणी",
+      "aliases": [
+        "Rohiṇī"
+      ],
+      "type": "human",
+      "description": "Wife of Vasudeva and mother of Subhadra.",
+      "generation": 9,
+      "source_urls": []
+    },
+    {
+      "id": "shantanu",
+      "name": "Shantanu",
+      "name_sa": "शन्तनु",
+      "aliases": [
+        "Śāntanu"
+      ],
+      "type": "king",
+      "description": "Kuru king of Hastinapura, father of Bhishma and Vichitravirya.",
+      "generation": 10,
+      "source_urls": []
+    },
+    {
+      "id": "lava",
+      "name": "Lava",
+      "name_sa": "लव",
+      "aliases": [
+        "Lava"
+      ],
+      "type": "king",
+      "description": "Son of Rama and Sita; ancestor of the Lava lineage.",
+      "generation": 10,
+      "source_urls": []
+    },
+    {
+      "id": "kusha",
+      "name": "Kusha",
+      "name_sa": "कुश",
+      "aliases": [
+        "Kuśa"
+      ],
+      "type": "king",
+      "description": "Son of Rama and Sita, ancestor of the Kusha lineage.",
+      "generation": 10,
+      "source_urls": []
+    },
+    {
+      "id": "krishna",
+      "name": "Krishna",
+      "name_sa": "कृष्ण",
+      "aliases": [
+        "Kṛṣṇa",
+        "Govinda",
+        "Vasudeva"
+      ],
+      "type": "avatar",
+      "description": "Eighth avatar of Vishnu, Yadava prince and teacher of the Bhagavad Gita.",
+      "generation": 10,
+      "source_urls": []
+    },
+    {
+      "id": "balarama",
+      "name": "Balarama",
+      "name_sa": "बलराम",
+      "aliases": [
+        "Balarāma",
+        "Sankarshana"
+      ],
+      "type": "avatar",
+      "description": "Elder brother of Krishna, son of Vasudeva and Devaki.",
+      "generation": 10,
+      "source_urls": []
+    },
+    {
+      "id": "subhadra",
+      "name": "Subhadra",
+      "name_sa": "सुभद्रा",
+      "aliases": [
+        "Subhadrā"
+      ],
+      "type": "devi",
+      "description": "Sister of Krishna and Balarama, wife of Arjuna and mother of Abhimanyu.",
+      "generation": 10,
+      "source_urls": []
+    },
+    {
+      "id": "rukmini",
+      "name": "Rukmini",
+      "name_sa": "रुक्मिणी",
+      "aliases": [
+        "Rukmiṇī"
+      ],
+      "type": "devi",
+      "description": "Princess of Vidarbha and principal queen of Krishna.",
+      "generation": 10,
+      "source_urls": []
+    },
+    {
+      "id": "bhishma",
+      "name": "Bhishma",
+      "name_sa": "भीष्म",
+      "aliases": [
+        "Bhīṣma",
+        "Devavrata"
+      ],
+      "type": "king",
+      "description": "Son of Shantanu, grandsire of the Kuru line and teacher of the princes.",
+      "generation": 11,
+      "source_urls": []
+    },
+    {
+      "id": "vichitravirya",
+      "name": "Vichitravirya",
+      "name_sa": "विचित्रवीर्य",
+      "aliases": [
+        "Vicitravīrya"
+      ],
+      "type": "king",
+      "description": "Son of Shantanu and king of Hastinapura.",
+      "generation": 11,
+      "source_urls": []
+    },
+    {
+      "id": "ambika",
+      "name": "Ambika",
+      "name_sa": "अम्बिका",
+      "aliases": [
+        "Ambikā"
+      ],
+      "type": "human",
+      "description": "Wife of Vichitravirya and mother of Dhritarashtra.",
+      "generation": 11,
+      "source_urls": []
+    },
+    {
+      "id": "ambalika",
+      "name": "Ambalika",
+      "name_sa": "अम्बालिका",
+      "aliases": [
+        "Ambālikā"
+      ],
+      "type": "human",
+      "description": "Wife of Vichitravirya and mother of Pandu.",
+      "generation": 11,
+      "source_urls": []
+    },
+    {
+      "id": "pradyumna",
+      "name": "Pradyumna",
+      "name_sa": "प्रद्युम्न",
+      "aliases": [
+        "Pradyumna"
+      ],
+      "type": "king",
+      "description": "Son of Krishna and Rukmini.",
+      "generation": 11,
+      "source_urls": []
+    },
+    {
+      "id": "dhritarashtra",
+      "name": "Dhritarashtra",
+      "name_sa": "धृतराष्ट्र",
+      "aliases": [
+        "Dhṛtarāṣṭra"
+      ],
+      "type": "king",
+      "description": "Blind king of Hastinapura, father of the Kauravas.",
+      "generation": 12,
+      "source_urls": []
+    },
+    {
+      "id": "pandu",
+      "name": "Pandu",
+      "name_sa": "पाण्डु",
+      "aliases": [
+        "Pāṇḍu"
+      ],
+      "type": "king",
+      "description": "King of Hastinapura and father of the Pandavas.",
+      "generation": 12,
+      "source_urls": []
+    },
+    {
+      "id": "vidura",
+      "name": "Vidura",
+      "name_sa": "विदुर",
+      "aliases": [
+        "Vidura"
+      ],
+      "type": "human",
+      "description": "Son of Vyasa, half-brother of Dhritarashtra and Pandu, and counsellor of Hastinapura.",
+      "generation": 12,
+      "source_urls": []
+    },
+    {
+      "id": "gandhari",
+      "name": "Gandhari",
+      "name_sa": "गान्धारी",
+      "aliases": [
+        "Gāndhārī"
+      ],
+      "type": "human",
+      "description": "Wife of Dhritarashtra and mother of the Kauravas.",
+      "generation": 12,
+      "source_urls": []
+    },
+    {
+      "id": "kunti",
+      "name": "Kunti",
+      "name_sa": "कुन्ती",
+      "aliases": [
+        "Kuntī",
+        "Pritha"
+      ],
+      "type": "human",
+      "description": "Wife of Pandu and mother of Yudhishthira, Bhima, Arjuna and Karna.",
+      "generation": 12,
+      "source_urls": []
+    },
+    {
+      "id": "madri",
+      "name": "Madri",
+      "name_sa": "माद्री",
+      "aliases": [
+        "Mādrī"
+      ],
+      "type": "human",
+      "description": "Second wife of Pandu and mother of Nakula and Sahadeva.",
+      "generation": 12,
+      "source_urls": []
+    },
+    {
+      "id": "duryodhana",
+      "name": "Duryodhana",
+      "name_sa": "दुर्योधन",
+      "aliases": [
+        "Duryodhana",
+        "Suyodhana"
+      ],
+      "type": "king",
+      "description": "Eldest son of Dhritarashtra and leader of the Kauravas.",
+      "generation": 13,
+      "source_urls": []
+    },
+    {
+      "id": "yudhishthira",
+      "name": "Yudhishthira",
+      "name_sa": "युधिष्ठिर",
+      "aliases": [
+        "Yudhiṣṭhira",
+        "Dharmaraja"
+      ],
+      "type": "king",
+      "description": "Eldest Pandava, son of Kunti and Dharma; king of Indraprastha.",
+      "generation": 13,
+      "source_urls": []
+    },
+    {
+      "id": "bhima",
+      "name": "Bhima",
+      "name_sa": "भीम",
+      "aliases": [
+        "Bhīma"
+      ],
+      "type": "king",
+      "description": "Second Pandava, son of Kunti and Vayu.",
+      "generation": 13,
+      "source_urls": []
+    },
+    {
+      "id": "arjuna",
+      "name": "Arjuna",
+      "name_sa": "अर्जुन",
+      "aliases": [
+        "Arjuna",
+        "Partha",
+        "Dhananjaya"
+      ],
+      "type": "king",
+      "description": "Third Pandava, son of Kunti and Indra; disciple of Krishna in the Bhagavad Gita.",
+      "generation": 13,
+      "source_urls": []
+    },
+    {
+      "id": "nakula",
+      "name": "Nakula",
+      "name_sa": "नकुल",
+      "aliases": [
+        "Nakula"
+      ],
+      "type": "king",
+      "description": "Fourth Pandava, son of Madri and the Ashvins.",
+      "generation": 13,
+      "source_urls": []
+    },
+    {
+      "id": "sahadeva",
+      "name": "Sahadeva",
+      "name_sa": "सहदेव",
+      "aliases": [
+        "Sahadeva"
+      ],
+      "type": "king",
+      "description": "Fifth Pandava, son of Madri and the Ashvins.",
+      "generation": 13,
+      "source_urls": []
+    },
+    {
+      "id": "karna",
+      "name": "Karna",
+      "name_sa": "कर्ण",
+      "aliases": [
+        "Karṇa",
+        "Vasusena"
+      ],
+      "type": "king",
+      "description": "Son of Kunti and Surya, raised by Adhiratha; ally of the Kauravas.",
+      "generation": 13,
+      "source_urls": []
+    },
+    {
+      "id": "draupadi",
+      "name": "Draupadi",
+      "name_sa": "द्रौपदी",
+      "aliases": [
+        "Draupadī",
+        "Panchali"
+      ],
+      "type": "human",
+      "description": "Daughter of Drupada and wife of the five Pandavas.",
+      "generation": 13,
+      "source_urls": []
+    },
+    {
+      "id": "abhimanyu",
+      "name": "Abhimanyu",
+      "name_sa": "अभिमन्यु",
+      "aliases": [
+        "Abhimanyu"
+      ],
+      "type": "king",
+      "description": "Son of Arjuna and Subhadra; father of Parikshit.",
+      "generation": 14,
+      "source_urls": []
+    },
+    {
+      "id": "parikshit",
+      "name": "Parikshit",
+      "name_sa": "परीक्षित्",
+      "aliases": [
+        "Parīkṣit"
+      ],
+      "type": "king",
+      "description": "Son of Abhimanyu and successor of the Pandavas at Hastinapura.",
+      "generation": 15,
+      "source_urls": []
+    },
+    {
+      "id": "janamejaya",
+      "name": "Janamejaya",
+      "name_sa": "जनमेजय",
+      "aliases": [
+        "Janamejaya"
+      ],
+      "type": "king",
+      "description": "Son of Parikshit, for whom the Mahabharata was recited.",
+      "generation": 16,
+      "source_urls": []
+    },
+    {
+      "id": "vishrava",
+      "name": "Vishrava",
+      "name_sa": "विश्रवस्",
+      "aliases": [
+        "Viśravas"
+      ],
+      "type": "rishi",
+      "description": "Son of Pulastya and father of Ravana, Kumbhakarna and Vibhishana.",
+      "generation": 2,
+      "source_urls": []
+    },
+    {
+      "id": "kaikasi",
+      "name": "Kaikasi",
+      "name_sa": "कैकसी",
+      "aliases": [
+        "Kaikasī"
+      ],
+      "type": "rakshasa",
+      "description": "Rakshasa woman, wife of Vishrava and mother of Ravana.",
+      "generation": 2,
+      "source_urls": []
+    },
+    {
+      "id": "ravana",
+      "name": "Ravana",
+      "name_sa": "रावण",
+      "aliases": [
+        "Rāvaṇa",
+        "Dashagriva"
+      ],
+      "type": "rakshasa",
+      "description": "Ten-headed king of Lanka and antagonist of the Ramayana.",
+      "generation": 3,
+      "source_urls": []
+    },
+    {
+      "id": "mandodari",
+      "name": "Mandodari",
+      "name_sa": "मन्दोदरी",
+      "aliases": [
+        "Mandodarī"
+      ],
+      "type": "rakshasa",
+      "description": "Queen of Lanka and wife of Ravana.",
+      "generation": 3,
+      "source_urls": []
+    },
+    {
+      "id": "indrajit",
+      "name": "Indrajit",
+      "name_sa": "इन्द्रजित्",
+      "aliases": [
+        "Indrajit",
+        "Meghanada"
+      ],
+      "type": "rakshasa",
+      "description": "Son of Ravana and Mandodari, also called Meghanada.",
+      "generation": 4,
+      "source_urls": []
+    },
+    {
+      "id": "shuka",
+      "name": "Shuka",
+      "name_sa": "शुक",
+      "aliases": [
+        "Śuka"
+      ],
+      "type": "rishi",
+      "description": "Son of Vyasa and narrator of the Bhagavata Purana.",
+      "generation": 11,
+      "source_urls": []
+    },
+    {
+      "id": "jaimini",
+      "name": "Jaimini",
+      "name_sa": "जैमिनि",
+      "aliases": [
+        "Jaimini"
+      ],
+      "type": "rishi",
+      "description": "Disciple of Vyasa and author of the Mimamsa Sutras.",
+      "generation": 11,
+      "source_urls": []
+    },
+    {
+      "id": "devayani",
+      "name": "Devayani",
+      "name_sa": "देवयानी",
+      "aliases": [
+        "Devayānī"
+      ],
+      "type": "devi",
+      "description": "Daughter of Shukra and wife of Yayati.",
+      "generation": 2,
+      "source_urls": []
+    },
+    {
+      "id": "narasimha",
+      "name": "Narasimha",
+      "name_sa": "नरसिंह",
+      "aliases": [
+        "Narasiṃha"
+      ],
+      "type": "avatar",
+      "description": "Man-lion avatar of Vishnu who slays Hiranyakashipu.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "vamana",
+      "name": "Vamana",
+      "name_sa": "वामन",
+      "aliases": [
+        "Vāmana"
+      ],
+      "type": "avatar",
+      "description": "Dwarf avatar of Vishnu who covers the three worlds in three steps.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "parashurama",
+      "name": "Parashurama",
+      "name_sa": "परशुराम",
+      "aliases": [
+        "Paraśurāma"
+      ],
+      "type": "avatar",
+      "description": "Warrior avatar of Vishnu, guru of Karna and Bhishma.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "matsya",
+      "name": "Matsya",
+      "name_sa": "मत्स्य",
+      "aliases": [
+        "Matsya"
+      ],
+      "type": "avatar",
+      "description": "Fish avatar of Vishnu who saves Manu from the flood.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "kurma",
+      "name": "Kurma",
+      "name_sa": "कूर्म",
+      "aliases": [
+        "Kūrma"
+      ],
+      "type": "avatar",
+      "description": "Tortoise avatar of Vishnu who supports the churning of the ocean.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "varaha",
+      "name": "Varaha",
+      "name_sa": "वराह",
+      "aliases": [
+        "Varāha"
+      ],
+      "type": "avatar",
+      "description": "Boar avatar of Vishnu who lifts the earth.",
+      "generation": 0,
+      "source_urls": []
+    },
+    {
+      "id": "ganesha",
+      "name": "Ganesha",
+      "name_sa": "गणेश",
+      "aliases": [
+        "Gaṇeśa",
+        "Ganapati"
+      ],
+      "type": "deva",
+      "description": "Elephant-headed god of beginnings and remover of obstacles, son of Parvati.",
+      "generation": 1,
+      "source_urls": []
+    },
+    {
+      "id": "kartikeya",
+      "name": "Kartikeya",
+      "name_sa": "कार्तिकेय",
+      "aliases": [
+        "Kārttikeya",
+        "Skanda",
+        "Murugan"
+      ],
+      "type": "deva",
+      "description": "War god and commander of the devas, son of Shiva and Parvati.",
+      "generation": 1,
+      "source_urls": []
+    }
+  ],
+  "relations": [
+    {
+      "from_id": "brahma",
+      "to_id": "saraswati",
+      "relation": "spouse_of",
+      "source": "Bhagavata Purana 3.12; Brahma Purana",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vishnu",
+      "to_id": "lakshmi",
+      "relation": "spouse_of",
+      "source": "Vishnu Purana 1.8; Bhagavata Purana 8.8",
+      "confidence": "high"
+    },
+    {
+      "from_id": "shiva",
+      "to_id": "parvati",
+      "relation": "spouse_of",
+      "source": "Shiva Purana 2.2; Kalidasa, Kumarasambhava",
+      "confidence": "high"
+    },
+    {
+      "from_id": "brahma",
+      "to_id": "marichi",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 3.12.22",
+      "confidence": "high"
+    },
+    {
+      "from_id": "brahma",
+      "to_id": "atri",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 3.12.22",
+      "confidence": "high"
+    },
+    {
+      "from_id": "brahma",
+      "to_id": "daksha",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 3.12.22; Vishnu Purana 1.7",
+      "confidence": "high"
+    },
+    {
+      "from_id": "brahma",
+      "to_id": "pulastya",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 3.12.22; Ramayana, Uttara Kanda 1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "brahma",
+      "to_id": "vasishta",
+      "relation": "father_of",
+      "source": "Vishnu Purana 1.7; Bhagavata Purana 3.12",
+      "confidence": "medium"
+    },
+    {
+      "from_id": "daksha",
+      "to_id": "prasuti",
+      "relation": "spouse_of",
+      "source": "Vishnu Purana 1.7; Bhagavata Purana 4.1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "daksha",
+      "to_id": "aditi",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 4.1.13; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "prasuti",
+      "to_id": "aditi",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 4.1.13; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "daksha",
+      "to_id": "diti",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 4.1.14; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "prasuti",
+      "to_id": "diti",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 4.1.14; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "daksha",
+      "to_id": "kadru",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 4.1.14; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "prasuti",
+      "to_id": "kadru",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 4.1.14; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "daksha",
+      "to_id": "vinata",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 4.1.14; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "prasuti",
+      "to_id": "vinata",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 4.1.14; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "marichi",
+      "to_id": "kashyapa",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 3.12.22; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kashyapa",
+      "to_id": "aditi",
+      "relation": "spouse_of",
+      "source": "Bhagavata Purana 4.1; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kashyapa",
+      "to_id": "diti",
+      "relation": "spouse_of",
+      "source": "Bhagavata Purana 4.1; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kashyapa",
+      "to_id": "kadru",
+      "relation": "spouse_of",
+      "source": "Bhagavata Purana 4.1; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kashyapa",
+      "to_id": "vinata",
+      "relation": "spouse_of",
+      "source": "Bhagavata Purana 4.1; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kashyapa",
+      "to_id": "vivasvan",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 6.6.38; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "aditi",
+      "to_id": "vivasvan",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 6.6.38; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kashyapa",
+      "to_id": "indra",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 6.6.1; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "aditi",
+      "to_id": "indra",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 6.6.1; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kashyapa",
+      "to_id": "hiranyakashipu",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 7.2; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "diti",
+      "to_id": "hiranyakashipu",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 7.2; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kashyapa",
+      "to_id": "shesha",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 5.25; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kadru",
+      "to_id": "shesha",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 5.25; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kashyapa",
+      "to_id": "garuda",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 6.6.21; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vinata",
+      "to_id": "garuda",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 6.6.21; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "atri",
+      "to_id": "anasuya",
+      "relation": "spouse_of",
+      "source": "Bhagavata Purana 4.1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "atri",
+      "to_id": "chandra",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 4.1.15; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "anasuya",
+      "to_id": "chandra",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 4.1.15; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "chandra",
+      "to_id": "budha",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 9.1.35; Vishnu Purana 4.6",
+      "confidence": "high"
+    },
+    {
+      "from_id": "budha",
+      "to_id": "pururavas",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 9.1.35; Vishnu Purana 4.6",
+      "confidence": "high"
+    },
+    {
+      "from_id": "pururavas",
+      "to_id": "nahusha",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 9.1; Vishnu Purana 4.10",
+      "confidence": "high"
+    },
+    {
+      "from_id": "nahusha",
+      "to_id": "yayati",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 9.18; Vishnu Purana 4.10",
+      "confidence": "high"
+    },
+    {
+      "from_id": "yayati",
+      "to_id": "puru",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 9.18.33; Vishnu Purana 4.10",
+      "confidence": "high"
+    },
+    {
+      "from_id": "yayati",
+      "to_id": "yadu",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 9.23.27; Vishnu Purana 4.11",
+      "confidence": "high"
+    },
+    {
+      "from_id": "yayati",
+      "to_id": "devayani",
+      "relation": "spouse_of",
+      "source": "Bhagavata Purana 9.18; Vishnu Purana 4.10",
+      "confidence": "high"
+    },
+    {
+      "from_id": "shukra",
+      "to_id": "devayani",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 9.18.1; Vishnu Purana 4.10",
+      "confidence": "high"
+    },
+    {
+      "from_id": "yadu",
+      "to_id": "vasudeva",
+      "relation": "descended_from",
+      "source": "Bhagavata Purana 9.23-24; Vishnu Purana 4.14",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vasudeva",
+      "to_id": "devaki",
+      "relation": "spouse_of",
+      "source": "Bhagavata Purana 10.1; Vishnu Purana 5.1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vasudeva",
+      "to_id": "rohini",
+      "relation": "spouse_of",
+      "source": "Bhagavata Purana 10.1; Vishnu Purana 5.1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vasudeva",
+      "to_id": "krishna",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 10.3; Vishnu Purana 5.3",
+      "confidence": "high"
+    },
+    {
+      "from_id": "devaki",
+      "to_id": "krishna",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 10.3; Vishnu Purana 5.3",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vasudeva",
+      "to_id": "balarama",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 10.2; Vishnu Purana 5.1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "devaki",
+      "to_id": "balarama",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 10.2; Vishnu Purana 5.1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vasudeva",
+      "to_id": "subhadra",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 10.61; Mahabharata, Adi Parva",
+      "confidence": "high"
+    },
+    {
+      "from_id": "rohini",
+      "to_id": "subhadra",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 10.61; Mahabharata, Adi Parva",
+      "confidence": "medium"
+    },
+    {
+      "from_id": "krishna",
+      "to_id": "rukmini",
+      "relation": "spouse_of",
+      "source": "Bhagavata Purana 10.52-54; Vishnu Purana 5.26",
+      "confidence": "high"
+    },
+    {
+      "from_id": "krishna",
+      "to_id": "pradyumna",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 10.55; Vishnu Purana 5.32",
+      "confidence": "high"
+    },
+    {
+      "from_id": "rukmini",
+      "to_id": "pradyumna",
+      "relation": "mother_of",
+      "source": "Bhagavata Purana 10.55; Vishnu Purana 5.32",
+      "confidence": "high"
+    },
+    {
+      "from_id": "krishna",
+      "to_id": "balarama",
+      "relation": "sibling_of",
+      "source": "Bhagavata Purana 10.2; Vishnu Purana 5.1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "krishna",
+      "to_id": "subhadra",
+      "relation": "sibling_of",
+      "source": "Bhagavata Purana 10.61; Mahabharata, Adi Parva",
+      "confidence": "high"
+    },
+    {
+      "from_id": "krishna",
+      "to_id": "vishnu",
+      "relation": "incarnation_of",
+      "source": "Bhagavad Gita 4.7-8; Bhagavata Purana 1.3.28",
+      "confidence": "high"
+    },
+    {
+      "from_id": "balarama",
+      "to_id": "vishnu",
+      "relation": "incarnation_of",
+      "source": "Bhagavata Purana 10.2; Vishnu Purana 5.1",
+      "confidence": "medium"
+    },
+    {
+      "from_id": "vivasvan",
+      "to_id": "manu",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 8.13; Vishnu Purana 3.1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vivasvan",
+      "to_id": "yama",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 6.6.38; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vivasvan",
+      "to_id": "yamuna",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 6.6.38; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "manu",
+      "to_id": "ikshvaku",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 9.6; Vishnu Purana 4.1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "ikshvaku",
+      "to_id": "raghu",
+      "relation": "descended_from",
+      "source": "Ramayana, Bala Kanda 1; Vishnu Purana 4.1-2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "raghu",
+      "to_id": "aja",
+      "relation": "father_of",
+      "source": "Ramayana, Bala Kanda 1; Vishnu Purana 4.2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "aja",
+      "to_id": "dasharatha",
+      "relation": "father_of",
+      "source": "Ramayana, Bala Kanda 1; Vishnu Purana 4.2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "dasharatha",
+      "to_id": "rama",
+      "relation": "father_of",
+      "source": "Ramayana, Bala Kanda 1.1; Vishnu Purana 4.2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "dasharatha",
+      "to_id": "bharata",
+      "relation": "father_of",
+      "source": "Ramayana, Bala Kanda 1.1; Vishnu Purana 4.2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "dasharatha",
+      "to_id": "lakshmana",
+      "relation": "father_of",
+      "source": "Ramayana, Bala Kanda 1.1; Vishnu Purana 4.2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "dasharatha",
+      "to_id": "shatrughna",
+      "relation": "father_of",
+      "source": "Ramayana, Bala Kanda 1.1; Vishnu Purana 4.2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "rama",
+      "to_id": "sita",
+      "relation": "spouse_of",
+      "source": "Ramayana, Bala Kanda 73; Vishnu Purana 4.2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "rama",
+      "to_id": "lava",
+      "relation": "father_of",
+      "source": "Ramayana, Uttara Kanda 66; Vishnu Purana 4.2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "sita",
+      "to_id": "lava",
+      "relation": "mother_of",
+      "source": "Ramayana, Uttara Kanda 66; Vishnu Purana 4.2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "rama",
+      "to_id": "kusha",
+      "relation": "father_of",
+      "source": "Ramayana, Uttara Kanda 66; Vishnu Purana 4.2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "sita",
+      "to_id": "kusha",
+      "relation": "mother_of",
+      "source": "Ramayana, Uttara Kanda 66; Vishnu Purana 4.2",
+      "confidence": "high"
+    },
+    {
+      "from_id": "rama",
+      "to_id": "bharata",
+      "relation": "sibling_of",
+      "source": "Ramayana, Bala Kanda 1.1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "rama",
+      "to_id": "lakshmana",
+      "relation": "sibling_of",
+      "source": "Ramayana, Bala Kanda 1.1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "rama",
+      "to_id": "shatrughna",
+      "relation": "sibling_of",
+      "source": "Ramayana, Bala Kanda 1.1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "rama",
+      "to_id": "vishnu",
+      "relation": "incarnation_of",
+      "source": "Ramayana, Bala Kanda 1; Bhagavata Purana 1.3.22",
+      "confidence": "high"
+    },
+    {
+      "from_id": "puru",
+      "to_id": "shantanu",
+      "relation": "descended_from",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "shantanu",
+      "to_id": "bhishma",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "shantanu",
+      "to_id": "vichitravirya",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vichitravirya",
+      "to_id": "ambika",
+      "relation": "spouse_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vichitravirya",
+      "to_id": "ambalika",
+      "relation": "spouse_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vyasa",
+      "to_id": "dhritarashtra",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "ambika",
+      "to_id": "dhritarashtra",
+      "relation": "mother_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vyasa",
+      "to_id": "pandu",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "ambalika",
+      "to_id": "pandu",
+      "relation": "mother_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vyasa",
+      "to_id": "vidura",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "dhritarashtra",
+      "to_id": "gandhari",
+      "relation": "spouse_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "dhritarashtra",
+      "to_id": "duryodhana",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "gandhari",
+      "to_id": "duryodhana",
+      "relation": "mother_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "pandu",
+      "to_id": "kunti",
+      "relation": "spouse_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "pandu",
+      "to_id": "madri",
+      "relation": "spouse_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "pandu",
+      "to_id": "yudhishthira",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "medium"
+    },
+    {
+      "from_id": "kunti",
+      "to_id": "yudhishthira",
+      "relation": "mother_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "pandu",
+      "to_id": "bhima",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "medium"
+    },
+    {
+      "from_id": "kunti",
+      "to_id": "bhima",
+      "relation": "mother_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "pandu",
+      "to_id": "arjuna",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "medium"
+    },
+    {
+      "from_id": "kunti",
+      "to_id": "arjuna",
+      "relation": "mother_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "pandu",
+      "to_id": "nakula",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "medium"
+    },
+    {
+      "from_id": "madri",
+      "to_id": "nakula",
+      "relation": "mother_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "pandu",
+      "to_id": "sahadeva",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "medium"
+    },
+    {
+      "from_id": "madri",
+      "to_id": "sahadeva",
+      "relation": "mother_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kunti",
+      "to_id": "karna",
+      "relation": "mother_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vivasvan",
+      "to_id": "karna",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "arjuna",
+      "to_id": "draupadi",
+      "relation": "spouse_of",
+      "source": "Mahabharata, Adi Parva 1; Vishnu Purana 4.19",
+      "confidence": "high"
+    },
+    {
+      "from_id": "arjuna",
+      "to_id": "subhadra",
+      "relation": "spouse_of",
+      "source": "Mahabharata, Adi Parva 1; Bhagavata Purana 10.61",
+      "confidence": "high"
+    },
+    {
+      "from_id": "arjuna",
+      "to_id": "abhimanyu",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Bhagavata Purana 10.61",
+      "confidence": "high"
+    },
+    {
+      "from_id": "subhadra",
+      "to_id": "abhimanyu",
+      "relation": "mother_of",
+      "source": "Mahabharata, Adi Parva 1; Bhagavata Purana 10.61",
+      "confidence": "high"
+    },
+    {
+      "from_id": "abhimanyu",
+      "to_id": "parikshit",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Bhagavata Purana 1.4",
+      "confidence": "high"
+    },
+    {
+      "from_id": "parikshit",
+      "to_id": "janamejaya",
+      "relation": "father_of",
+      "source": "Mahabharata, Adi Parva 1; Bhagavata Purana 1.4",
+      "confidence": "high"
+    },
+    {
+      "from_id": "yudhishthira",
+      "to_id": "bhima",
+      "relation": "sibling_of",
+      "source": "Mahabharata, Adi Parva 1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "yudhishthira",
+      "to_id": "arjuna",
+      "relation": "sibling_of",
+      "source": "Mahabharata, Adi Parva 1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "bhima",
+      "to_id": "arjuna",
+      "relation": "sibling_of",
+      "source": "Mahabharata, Adi Parva 1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "nakula",
+      "to_id": "sahadeva",
+      "relation": "sibling_of",
+      "source": "Mahabharata, Adi Parva 1",
+      "confidence": "high"
+    },
+    {
+      "from_id": "pulastya",
+      "to_id": "vishrava",
+      "relation": "father_of",
+      "source": "Ramayana, Uttara Kanda 1; Vishnu Purana 4.6",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vishrava",
+      "to_id": "kaikasi",
+      "relation": "spouse_of",
+      "source": "Ramayana, Uttara Kanda 1; Vishnu Purana 4.6",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vishrava",
+      "to_id": "ravana",
+      "relation": "father_of",
+      "source": "Ramayana, Uttara Kanda 1; Vishnu Purana 4.6",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kaikasi",
+      "to_id": "ravana",
+      "relation": "mother_of",
+      "source": "Ramayana, Uttara Kanda 1; Vishnu Purana 4.6",
+      "confidence": "high"
+    },
+    {
+      "from_id": "ravana",
+      "to_id": "mandodari",
+      "relation": "spouse_of",
+      "source": "Ramayana, Uttara Kanda 1; Vishnu Purana 4.6",
+      "confidence": "high"
+    },
+    {
+      "from_id": "ravana",
+      "to_id": "indrajit",
+      "relation": "father_of",
+      "source": "Ramayana, Uttara Kanda 1; Vishnu Purana 4.6",
+      "confidence": "high"
+    },
+    {
+      "from_id": "mandodari",
+      "to_id": "indrajit",
+      "relation": "mother_of",
+      "source": "Ramayana, Uttara Kanda 1; Vishnu Purana 4.6",
+      "confidence": "high"
+    },
+    {
+      "from_id": "narasimha",
+      "to_id": "vishnu",
+      "relation": "incarnation_of",
+      "source": "Bhagavata Purana 1.3.18; 7.8",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vamana",
+      "to_id": "vishnu",
+      "relation": "incarnation_of",
+      "source": "Bhagavata Purana 1.3.19; 8.15-22",
+      "confidence": "high"
+    },
+    {
+      "from_id": "parashurama",
+      "to_id": "vishnu",
+      "relation": "incarnation_of",
+      "source": "Bhagavata Purana 1.3.20; 9.15-16",
+      "confidence": "high"
+    },
+    {
+      "from_id": "matsya",
+      "to_id": "vishnu",
+      "relation": "incarnation_of",
+      "source": "Bhagavata Purana 1.3.15; 8.24",
+      "confidence": "high"
+    },
+    {
+      "from_id": "kurma",
+      "to_id": "vishnu",
+      "relation": "incarnation_of",
+      "source": "Bhagavata Purana 1.3.16; 8.7",
+      "confidence": "high"
+    },
+    {
+      "from_id": "varaha",
+      "to_id": "vishnu",
+      "relation": "incarnation_of",
+      "source": "Bhagavata Purana 1.3.7; 3.13",
+      "confidence": "high"
+    },
+    {
+      "from_id": "shiva",
+      "to_id": "ganesha",
+      "relation": "father_of",
+      "source": "Shiva Purana 2.4; Ganesha Purana",
+      "confidence": "medium"
+    },
+    {
+      "from_id": "parvati",
+      "to_id": "ganesha",
+      "relation": "mother_of",
+      "source": "Shiva Purana 2.4; Ganesha Purana",
+      "confidence": "high"
+    },
+    {
+      "from_id": "shiva",
+      "to_id": "kartikeya",
+      "relation": "father_of",
+      "source": "Shiva Purana 2.4; Ramayana, Bala Kanda 37",
+      "confidence": "high"
+    },
+    {
+      "from_id": "parvati",
+      "to_id": "kartikeya",
+      "relation": "mother_of",
+      "source": "Shiva Purana 2.4; Ramayana, Bala Kanda 37",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vyasa",
+      "to_id": "shuka",
+      "relation": "father_of",
+      "source": "Bhagavata Purana 1.2; Mahabharata, Adi Parva",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vyasa",
+      "to_id": "shuka",
+      "relation": "guru_of",
+      "source": "Bhagavata Purana 1.2; Mahabharata, Adi Parva",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vyasa",
+      "to_id": "jaimini",
+      "relation": "guru_of",
+      "source": "Mahabharata, Adi Parva 1; Mimamsa Sutra",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vasishta",
+      "to_id": "rama",
+      "relation": "guru_of",
+      "source": "Ramayana, Bala Kanda 18-22",
+      "confidence": "high"
+    },
+    {
+      "from_id": "vasishta",
+      "to_id": "lakshmana",
+      "relation": "guru_of",
+      "source": "Ramayana, Bala Kanda 18-22",
+      "confidence": "medium"
+    },
+    {
+      "from_id": "drona",
+      "to_id": "arjuna",
+      "relation": "guru_of",
+      "source": "Mahabharata, Adi Parva 122-135; Drona Parva",
+      "confidence": "high"
+    },
+    {
+      "from_id": "drona",
+      "to_id": "yudhishthira",
+      "relation": "guru_of",
+      "source": "Mahabharata, Adi Parva 122-135",
+      "confidence": "medium"
+    },
+    {
+      "from_id": "sandipani",
+      "to_id": "krishna",
+      "relation": "guru_of",
+      "source": "Bhagavata Purana 10.45; Vishnu Purana 5.21",
+      "confidence": "high"
+    },
+    {
+      "from_id": "sandipani",
+      "to_id": "balarama",
+      "relation": "guru_of",
+      "source": "Bhagavata Purana 10.45; Vishnu Purana 5.21",
+      "confidence": "high"
+    },
+    {
+      "from_id": "brihaspati",
+      "to_id": "indra",
+      "relation": "guru_of",
+      "source": "Bhagavata Purana 6.7; Vishnu Purana 1.15",
+      "confidence": "high"
+    },
+    {
+      "from_id": "parashurama",
+      "to_id": "karna",
+      "relation": "guru_of",
+      "source": "Mahabharata, Udyoga Parva; Shanti Parva",
+      "confidence": "high"
+    },
+    {
+      "from_id": "parashurama",
+      "to_id": "bhishma",
+      "relation": "guru_of",
+      "source": "Mahabharata, Udyoga Parva; Shanti Parva",
+      "confidence": "medium"
+    }
+  ],
+  "dynasties": [
+    {
+      "id": "trimurti",
+      "name": "Trimurti and consorts",
+      "beings": [
+        "brahma",
+        "vishnu",
+        "shiva",
+        "saraswati",
+        "lakshmi",
+        "parvati"
+      ]
+    },
+    {
+      "id": "surya-vamsha",
+      "name": "Surya Vamsha (solar dynasty)",
+      "beings": [
+        "vivasvan",
+        "manu",
+        "ikshvaku",
+        "raghu",
+        "aja",
+        "dasharatha",
+        "rama",
+        "lava",
+        "kusha"
+      ]
+    },
+    {
+      "id": "chandra-vamsha",
+      "name": "Chandra Vamsha (lunar dynasty)",
+      "beings": [
+        "chandra",
+        "budha",
+        "pururavas",
+        "nahusha",
+        "yayati",
+        "puru",
+        "yadu",
+        "vasudeva",
+        "krishna"
+      ]
+    },
+    {
+      "id": "kuru",
+      "name": "Kuru, Pandavas and Kauravas",
+      "beings": [
+        "shantanu",
+        "bhishma",
+        "vichitravirya",
+        "vyasa",
+        "dhritarashtra",
+        "pandu",
+        "vidura",
+        "gandhari",
+        "kunti",
+        "madri",
+        "duryodhana",
+        "yudhishthira",
+        "bhima",
+        "arjuna",
+        "nakula",
+        "sahadeva",
+        "karna",
+        "draupadi",
+        "abhimanyu",
+        "parikshit",
+        "janamejaya"
+      ]
+    },
+    {
+      "id": "rakshasa",
+      "name": "Rakshasa line of Lanka",
+      "beings": [
+        "pulastya",
+        "vishrava",
+        "kaikasi",
+        "ravana",
+        "mandodari",
+        "indrajit"
+      ]
+    },
+    {
+      "id": "avatars",
+      "name": "Avatars of Vishnu",
+      "beings": [
+        "matsya",
+        "kurma",
+        "varaha",
+        "narasimha",
+        "vamana",
+        "parashurama",
+        "rama",
+        "krishna",
+        "balarama"
+      ]
+    }
+  ]
+}

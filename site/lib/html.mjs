@@ -127,6 +127,7 @@ const NAV = [
   { id: "topics", label: "Topics", href: "topics.html" },
   { id: "search", label: "Search", href: "search.html" },
   { id: "lineage", label: "Lineage", href: "lineage.html" },
+  { id: "genealogy", label: "Genealogy", href: "genealogy.html" },
   { id: "learn", label: "Learn", href: "learn.html" },
   { id: "about", label: "About", href: "about.html" },
 ];
@@ -180,7 +181,7 @@ ${body}
       <p class="footer-brand"><span lang="sa">॥ ग्रन्थकोश ॥</span> · Granthakosha</p>
       <p>A catalogue of Hindu and Vedic texts: works, editions, persons, lineage, versions and topics.</p>
       <p>Data: ${esc(site.label)}${snapshot} · Fields not recorded in the catalog are shown as <span class="unknown" title="Not recorded in the catalog">—</span>.</p>
-      <p><a href="${rel}about.html">About &amp; data</a> · <a href="${rel}learn.html">Learn</a> · <a href="${rel}search.html">Search</a> · <a href="${rel}browse.html">Browse</a> · <a href="${rel}topics.html">Topics</a></p>
+      <p><a href="${rel}about.html">About &amp; data</a> · <a href="${rel}learn.html">Learn</a> · <a href="${rel}search.html">Search</a> · <a href="${rel}browse.html">Browse</a> · <a href="${rel}topics.html">Topics</a> · <a href="${rel}lineage.html">Lineage</a> · <a href="${rel}genealogy.html">Genealogy</a></p>
     </div>
   </footer>
   <script src="${rel}assets/app.js" defer></script>
