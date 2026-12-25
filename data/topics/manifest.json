@@ -1,0 +1,26 @@
+{
+ "generated_at": "2026-12-25T05:36:03Z",
+ "elapsed_sec": 62.3,
+ "topics": 2964,
+ "canon_topics": 327,
+ "taxonomy_topics": 2637,
+ "work_topics": 49700,
+ "works_total": 20819,
+ "works_with_topics": 14776,
+ "works_3_to_10": 8570,
+ "works_without_topics": 6043,
+ "edges": 9280,
+ "bytes": {
+  "data_topics": 17800280,
+  "pipeline_topics": 1061583,
+  "project_root": 6708138282
+ },
+ "files": {
+  "topics": "data/topics/topics.jsonl",
+  "work_topics": "data/topics/work_topics.jsonl",
+  "edges": "data/topics/topic_edges.jsonl",
+  "taxonomy": "data/topics/subject_taxonomy.yaml",
+  "summary": "data/topics/summary.md",
+  "readme": "data/topics/README.md"
+ }
+}

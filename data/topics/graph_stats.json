@@ -1,0 +1,415 @@
+{
+ "generated_at": "2026-12-25T05:26:40Z",
+ "topics": 2964,
+ "edges": 9280,
+ "by_relation": {
+  "related": 3477,
+  "broader": 2897,
+  "narrower": 2897,
+  "part_of": 9
+ },
+ "by_source": {
+  "parent": 5260,
+  "cooccurrence": 3166,
+  "canon": 854
+ },
+ "by_confidence": {
+  "medium": 6935,
+  "low": 1228,
+  "high": 1117
+ },
+ "canon_edges_loaded": 854,
+ "canon_edges_used": 854,
+ "parent_edges_added": 5260,
+ "part_of_edges_added": 0,
+ "cooccurrence_pairs_total": 10868,
+ "cooccurrence_pairs_ge_threshold": 3408,
+ "cooccurrence_edges_added": 3166,
+ "cooccurrence_skipped_parent_child": 179,
+ "min_cooc_threshold": 3,
+ "top_out_degree": [
+  {
+   "topic_id": "mythology",
+   "degree": 311,
+   "name": "Mythology"
+  },
+  {
+   "topic_id": "philosophy",
+   "degree": 243,
+   "name": "Philosophy"
+  },
+  {
+   "topic_id": "scriptures",
+   "degree": 228,
+   "name": "Scriptures and Textual Corpora"
+  },
+  {
+   "topic_id": "modern-study",
+   "degree": 227,
+   "name": "Modern Study and Scholarship"
+  },
+  {
+   "topic_id": "hinduism",
+   "degree": 217,
+   "name": "Hinduism"
+  },
+  {
+   "topic_id": "bhashya",
+   "degree": 199,
+   "name": "Bhashya"
+  },
+  {
+   "topic_id": "medicine",
+   "degree": 156,
+   "name": "Medicine"
+  },
+  {
+   "topic_id": "ritual",
+   "degree": 151,
+   "name": "Ritual"
+  },
+  {
+   "topic_id": "mantra",
+   "degree": 130,
+   "name": "Mantra"
+  },
+  {
+   "topic_id": "yoga",
+   "degree": 126,
+   "name": "Yoga"
+  },
+  {
+   "topic_id": "society",
+   "degree": 105,
+   "name": "Society, Law, Polity and Economics"
+  },
+  {
+   "topic_id": "pilgrimage",
+   "degree": 103,
+   "name": "Pilgrimage"
+  },
+  {
+   "topic_id": "tantra",
+   "degree": 97,
+   "name": "Tantra"
+  },
+  {
+   "topic_id": "astrology",
+   "degree": 93,
+   "name": "Astrology"
+  },
+  {
+   "topic_id": "temple",
+   "degree": 91,
+   "name": "Temple"
+  },
+  {
+   "topic_id": "music",
+   "degree": 86,
+   "name": "Music"
+  },
+  {
+   "topic_id": "devi",
+   "degree": 85,
+   "name": "Devi"
+  },
+  {
+   "topic_id": "festivals",
+   "degree": 85,
+   "name": "Festivals"
+  },
+  {
+   "topic_id": "literature",
+   "degree": 84,
+   "name": "Literature and Literary Studies"
+  },
+  {
+   "topic_id": "bhakti",
+   "degree": 75,
+   "name": "Bhakti"
+  },
+  {
+   "topic_id": "drama",
+   "degree": 66,
+   "name": "Drama"
+  },
+  {
+   "topic_id": "history",
+   "degree": 62,
+   "name": "History"
+  },
+  {
+   "topic_id": "jainism",
+   "degree": 61,
+   "name": "Jainism"
+  },
+  {
+   "topic_id": "krishna",
+   "degree": 58,
+   "name": "Krishna"
+  },
+  {
+   "topic_id": "poetics",
+   "degree": 54,
+   "name": "Poetics"
+  }
+ ],
+ "top_in_degree": [
+  {
+   "topic_id": "mythology",
+   "degree": 309,
+   "name": "Mythology"
+  },
+  {
+   "topic_id": "philosophy",
+   "degree": 301,
+   "name": "Philosophy"
+  },
+  {
+   "topic_id": "scriptures",
+   "degree": 233,
+   "name": "Scriptures and Textual Corpora"
+  },
+  {
+   "topic_id": "modern-study",
+   "degree": 228,
+   "name": "Modern Study and Scholarship"
+  },
+  {
+   "topic_id": "ritual",
+   "degree": 166,
+   "name": "Ritual"
+  },
+  {
+   "topic_id": "medicine",
+   "degree": 150,
+   "name": "Medicine"
+  },
+  {
+   "topic_id": "yoga",
+   "degree": 148,
+   "name": "Yoga"
+  },
+  {
+   "topic_id": "mantra",
+   "degree": 129,
+   "name": "Mantra"
+  },
+  {
+   "topic_id": "vedic-studies",
+   "degree": 125,
+   "name": "Vedic studies"
+  },
+  {
+   "topic_id": "stotra",
+   "degree": 115,
+   "name": "Stotra"
+  },
+  {
+   "topic_id": "vedanta",
+   "degree": 114,
+   "name": "Vedanta"
+  },
+  {
+   "topic_id": "tantra",
+   "degree": 107,
+   "name": "Tantra"
+  },
+  {
+   "topic_id": "society",
+   "degree": 107,
+   "name": "Society, Law, Polity and Economics"
+  },
+  {
+   "topic_id": "pilgrimage",
+   "degree": 107,
+   "name": "Pilgrimage"
+  },
+  {
+   "topic_id": "temple",
+   "degree": 102,
+   "name": "Temple"
+  },
+  {
+   "topic_id": "bhashya",
+   "degree": 99,
+   "name": "Bhashya"
+  },
+  {
+   "topic_id": "veda-corpus",
+   "degree": 99,
+   "name": "Veda Corpus"
+  },
+  {
+   "topic_id": "hinduism",
+   "degree": 94,
+   "name": "Hinduism"
+  },
+  {
+   "topic_id": "music",
+   "degree": 74,
+   "name": "Music"
+  },
+  {
+   "topic_id": "festivals",
+   "degree": 71,
+   "name": "Festivals"
+  },
+  {
+   "topic_id": "poetics",
+   "degree": 70,
+   "name": "Poetics"
+  },
+  {
+   "topic_id": "astrology",
+   "degree": 65,
+   "name": "Astrology"
+  },
+  {
+   "topic_id": "literature",
+   "degree": 65,
+   "name": "Literature and Literary Studies"
+  },
+  {
+   "topic_id": "shiva-mythology",
+   "degree": 56,
+   "name": "Shiva (Mythology)"
+  },
+  {
+   "topic_id": "logic",
+   "degree": 55,
+   "name": "Logic"
+  }
+ ],
+ "top_total_degree": [
+  {
+   "topic_id": "philosophy",
+   "degree": 403,
+   "name": "Philosophy"
+  },
+  {
+   "topic_id": "mythology",
+   "degree": 362,
+   "name": "Mythology"
+  },
+  {
+   "topic_id": "hinduism",
+   "degree": 311,
+   "name": "Hinduism"
+  },
+  {
+   "topic_id": "scriptures",
+   "degree": 235,
+   "name": "Scriptures and Textual Corpora"
+  },
+  {
+   "topic_id": "modern-study",
+   "degree": 228,
+   "name": "Modern Study and Scholarship"
+  },
+  {
+   "topic_id": "bhashya",
+   "degree": 209,
+   "name": "Bhashya"
+  },
+  {
+   "topic_id": "mantra",
+   "degree": 203,
+   "name": "Mantra"
+  },
+  {
+   "topic_id": "ritual",
+   "degree": 190,
+   "name": "Ritual"
+  },
+  {
+   "topic_id": "medicine",
+   "degree": 164,
+   "name": "Medicine"
+  },
+  {
+   "topic_id": "yoga",
+   "degree": 159,
+   "name": "Yoga"
+  },
+  {
+   "topic_id": "vedic-studies",
+   "degree": 129,
+   "name": "Vedic studies"
+  },
+  {
+   "topic_id": "literature",
+   "degree": 129,
+   "name": "Literature and Literary Studies"
+  },
+  {
+   "topic_id": "pilgrimage",
+   "degree": 127,
+   "name": "Pilgrimage"
+  },
+  {
+   "topic_id": "stotra",
+   "degree": 126,
+   "name": "Stotra"
+  },
+  {
+   "topic_id": "vedanta",
+   "degree": 122,
+   "name": "Vedanta"
+  },
+  {
+   "topic_id": "tantra",
+   "degree": 114,
+   "name": "Tantra"
+  },
+  {
+   "topic_id": "temple",
+   "degree": 110,
+   "name": "Temple"
+  },
+  {
+   "topic_id": "society",
+   "degree": 108,
+   "name": "Society, Law, Polity and Economics"
+  },
+  {
+   "topic_id": "veda-corpus",
+   "degree": 107,
+   "name": "Veda Corpus"
+  },
+  {
+   "topic_id": "devi",
+   "degree": 105,
+   "name": "Devi"
+  },
+  {
+   "topic_id": "music",
+   "degree": 102,
+   "name": "Music"
+  },
+  {
+   "topic_id": "astrology",
+   "degree": 96,
+   "name": "Astrology"
+  },
+  {
+   "topic_id": "krishna",
+   "degree": 91,
+   "name": "Krishna"
+  },
+  {
+   "topic_id": "festivals",
+   "degree": 89,
+   "name": "Festivals"
+  },
+  {
+   "topic_id": "poetics",
+   "degree": 85,
+   "name": "Poetics"
+  }
+ ],
+ "components": 1,
+ "largest_component": 2964,
+ "isolated_topics": 0,
+ "elapsed_sec": 2.27
+}

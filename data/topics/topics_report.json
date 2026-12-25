@@ -1,0 +1,281 @@
+{
+ "generated_at": "2026-12-25T05:25:52Z",
+ "topics": 2964,
+ "by_type": {
+  "concept": 1857,
+  "text": 508,
+  "ritual": 182,
+  "place": 157,
+  "mantra": 68,
+  "festival": 67,
+  "deity": 47,
+  "term": 32,
+  "person": 27,
+  "school": 19
+ },
+ "by_status": {
+  "canonical": 327,
+  "provisional": 2637
+ },
+ "by_source": {
+  "canon": 327,
+  "taxonomy": 2637
+ },
+ "aliases_total": 11099,
+ "aliases_devanagari": 2042,
+ "with_parent": 2897,
+ "part_of_links": 9,
+ "canon": {
+  "canon_count": 327,
+  "taxonomy_count": 2637,
+  "taxonomy_added": 2637,
+  "taxonomy_skipped_id": 0,
+  "taxonomy_skipped_alias": 0
+ },
+ "dropped_ambiguous_aliases": [
+  {
+   "key": "lat:sacrifice",
+   "topics": [
+    "vedic-ritual",
+    "yajna"
+   ],
+   "aliases": [
+    "sacrifice"
+   ]
+  },
+  {
+   "key": "lat:devotional love",
+   "topics": [
+    "bhakti",
+    "prema"
+   ],
+   "aliases": [
+    "devotional love"
+   ]
+  },
+  {
+   "key": "lat:devotionallove",
+   "topics": [
+    "bhakti",
+    "prema"
+   ],
+   "aliases": [
+    "devotional love"
+   ]
+  },
+  {
+   "key": "lat:rasasastra",
+   "topics": [
+    "alchemy",
+    "rasashastra"
+   ],
+   "aliases": [
+    "Rasaśāstra"
+   ]
+  },
+  {
+   "key": "lat:indian alchemy",
+   "topics": [
+    "alchemy",
+    "rasashastra"
+   ],
+   "aliases": [
+    "Indian alchemy"
+   ]
+  },
+  {
+   "key": "lat:indianalchemy",
+   "topics": [
+    "alchemy",
+    "rasashastra"
+   ],
+   "aliases": [
+    "Indian alchemy"
+   ]
+  },
+  {
+   "key": "lat:vastushastra",
+   "topics": [
+    "architecture",
+    "vastu"
+   ],
+   "aliases": [
+    "Vastu Shastra"
+   ]
+  },
+  {
+   "key": "lat:dharmasastra",
+   "topics": [
+    "dharma-shastra",
+    "law"
+   ],
+   "aliases": [
+    "Dharmaśāstra"
+   ]
+  },
+  {
+   "key": "lat:arthasastra",
+   "topics": [
+    "arthashastra",
+    "politics"
+   ],
+   "aliases": [
+    "Arthaśāstra"
+   ]
+  },
+  {
+   "key": "lat:kama",
+   "topics": [
+    "erotics",
+    "love"
+   ],
+   "aliases": [
+    "Kama",
+    "Kāma"
+   ]
+  },
+  {
+   "key": "lat:pakasastra",
+   "topics": [
+    "cooking",
+    "pakashastra"
+   ],
+   "aliases": [
+    "Pākaśāstra"
+   ]
+  },
+  {
+   "key": "lat:culinary science",
+   "topics": [
+    "cooking",
+    "pakashastra"
+   ],
+   "aliases": [
+    "culinary science"
+   ]
+  },
+  {
+   "key": "lat:culinaryscience",
+   "topics": [
+    "cooking",
+    "pakashastra"
+   ],
+   "aliases": [
+    "culinary science"
+   ]
+  },
+  {
+   "key": "lat:krsi",
+   "topics": [
+    "agriculture",
+    "krishi"
+   ],
+   "aliases": [
+    "Kṛṣi"
+   ]
+  },
+  {
+   "key": "lat:pasuvaidya",
+   "topics": [
+    "pashuvaidya",
+    "veterinary"
+   ],
+   "aliases": [
+    "Paśuvaidya"
+   ]
+  },
+  {
+   "key": "lat:ratnasastra",
+   "topics": [
+    "gemology",
+    "ratnashastra"
+   ],
+   "aliases": [
+    "Ratnaśāstra"
+   ]
+  },
+  {
+   "key": "lat:chiromancy",
+   "topics": [
+    "palm-reading",
+    "palmistry"
+   ],
+   "aliases": [
+    "chiromancy"
+   ]
+  },
+  {
+   "key": "lat:worship",
+   "topics": [
+    "puja",
+    "ritual"
+   ],
+   "aliases": [
+    "worship"
+   ]
+  },
+  {
+   "key": "lat:funeral rites",
+   "topics": [
+    "antyeshti",
+    "death"
+   ],
+   "aliases": [
+    "funeral rites"
+   ]
+  },
+  {
+   "key": "lat:funeralrites",
+   "topics": [
+    "antyeshti",
+    "death"
+   ],
+   "aliases": [
+    "funeral rites"
+   ]
+  },
+  {
+   "key": "lat:renunciation",
+   "topics": [
+    "asceticism",
+    "sannyasa"
+   ],
+   "aliases": [
+    "renunciation"
+   ]
+  },
+  {
+   "key": "lat:shaiva agamas",
+   "topics": [
+    "agamas",
+    "shaiva-tantra"
+   ],
+   "aliases": [
+    "Shaiva Agamas"
+   ]
+  },
+  {
+   "key": "lat:shaivaagamas",
+   "topics": [
+    "agamas",
+    "shaiva-tantra"
+   ],
+   "aliases": [
+    "Shaiva Agamas"
+   ]
+  },
+  {
+   "key": "lat:coins",
+   "topics": [
+    "coinage",
+    "numismatics"
+   ],
+   "aliases": [
+    "coins"
+   ]
+  }
+ ],
+ "resolved_ambiguous_aliases": 70,
+ "lat_index_keys": 15015,
+ "dev_alias_patterns": 466
+}

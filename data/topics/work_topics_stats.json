@@ -1,0 +1,1942 @@
+{
+ "generated_at": "2026-12-25T05:26:37Z",
+ "works_total": 20819,
+ "works_with_topics": 14776,
+ "works_without_topics": 6043,
+ "works_3_to_10": 8570,
+ "works_lt3": 6206,
+ "works_gt10": 0,
+ "works_canonical_with_topics": 585,
+ "works_provisional_with_topics": 14191,
+ "canon_rows_used": 2429,
+ "canon_rows_capped": 3,
+ "canon_supplemented": 5,
+ "rows": 49700,
+ "distinct_topics_used": 961,
+ "by_method": {
+  "ia-subject": 25534,
+  "title-rule": 10503,
+  "expansion": 5467,
+  "keyword-rule": 4394,
+  "canon-curated": 2301,
+  "category-rule": 1373,
+  "canon-rule": 128
+ },
+ "by_confidence": {
+  "high": 35983,
+  "medium": 13217,
+  "low": 500
+ },
+ "top_topics": [
+  {
+   "topic_id": "hinduism",
+   "works": 5199,
+   "name": "Hinduism"
+  },
+  {
+   "topic_id": "philosophy",
+   "works": 4560,
+   "name": "Philosophy"
+  },
+  {
+   "topic_id": "mantra",
+   "works": 2069,
+   "name": "Mantra"
+  },
+  {
+   "topic_id": "jainism",
+   "works": 1426,
+   "name": "Jainism"
+  },
+  {
+   "topic_id": "vedic-studies",
+   "works": 1357,
+   "name": "Vedic studies"
+  },
+  {
+   "topic_id": "vedanta",
+   "works": 1274,
+   "name": "Vedanta"
+  },
+  {
+   "topic_id": "devi",
+   "works": 1252,
+   "name": "Devi"
+  },
+  {
+   "topic_id": "literature",
+   "works": 1118,
+   "name": "Literature and Literary Studies"
+  },
+  {
+   "topic_id": "veda-corpus",
+   "works": 1106,
+   "name": "Veda Corpus"
+  },
+  {
+   "topic_id": "krishna",
+   "works": 1097,
+   "name": "Krishna"
+  },
+  {
+   "topic_id": "mythology",
+   "works": 1076,
+   "name": "Mythology"
+  },
+  {
+   "topic_id": "bhashya",
+   "works": 856,
+   "name": "Bhashya"
+  },
+  {
+   "topic_id": "bhakti",
+   "works": 741,
+   "name": "Bhakti"
+  },
+  {
+   "topic_id": "stotra",
+   "works": 663,
+   "name": "Stotra"
+  },
+  {
+   "topic_id": "mahabharata",
+   "works": 608,
+   "name": "Mahabharata"
+  },
+  {
+   "topic_id": "kavya",
+   "works": 580,
+   "name": "Kavya"
+  },
+  {
+   "topic_id": "language",
+   "works": 566,
+   "name": "Language"
+  },
+  {
+   "topic_id": "history",
+   "works": 562,
+   "name": "History"
+  },
+  {
+   "topic_id": "shiva-mythology",
+   "works": 546,
+   "name": "Shiva (Mythology)"
+  },
+  {
+   "topic_id": "rama",
+   "works": 505,
+   "name": "Rama"
+  },
+  {
+   "topic_id": "poetics",
+   "works": 488,
+   "name": "Poetics"
+  },
+  {
+   "topic_id": "poetry",
+   "works": 445,
+   "name": "Poetry"
+  },
+  {
+   "topic_id": "deities",
+   "works": 433,
+   "name": "Deities"
+  },
+  {
+   "topic_id": "vishnu-mythology",
+   "works": 409,
+   "name": "Vishnu (Mythology)"
+  },
+  {
+   "topic_id": "ramayana",
+   "works": 395,
+   "name": "Ramayana"
+  },
+  {
+   "topic_id": "karma-yoga",
+   "works": 388,
+   "name": "Karma Yoga"
+  },
+  {
+   "topic_id": "bhagavad-gita",
+   "works": 386,
+   "name": "Bhagavad Gita"
+  },
+  {
+   "topic_id": "sanskrit",
+   "works": 385,
+   "name": "Sanskrit"
+  },
+  {
+   "topic_id": "sita-mythology",
+   "works": 382,
+   "name": "Sita (Mythology)"
+  },
+  {
+   "topic_id": "linguistics",
+   "works": 370,
+   "name": "Linguistics"
+  },
+  {
+   "topic_id": "bhakti-yoga",
+   "works": 369,
+   "name": "Bhakti Yoga"
+  },
+  {
+   "topic_id": "jnana-yoga",
+   "works": 369,
+   "name": "Jnana Yoga"
+  },
+  {
+   "topic_id": "mahavidya",
+   "works": 328,
+   "name": "Mahavidya"
+  },
+  {
+   "topic_id": "purana",
+   "works": 297,
+   "name": "Purana"
+  },
+  {
+   "topic_id": "vedic-ritual",
+   "works": 286,
+   "name": "Vedic ritual"
+  },
+  {
+   "topic_id": "upanishad",
+   "works": 282,
+   "name": "Upanishad"
+  },
+  {
+   "topic_id": "politics",
+   "works": 277,
+   "name": "Politics"
+  },
+  {
+   "topic_id": "hindi-literature",
+   "works": 275,
+   "name": "Hindi Literature"
+  },
+  {
+   "topic_id": "dharma",
+   "works": 263,
+   "name": "Dharma"
+  },
+  {
+   "topic_id": "ritual",
+   "works": 263,
+   "name": "Ritual"
+  }
+ ],
+ "top_topics_canonical": [
+  {
+   "topic_id": "vedanta",
+   "works": 183
+  },
+  {
+   "topic_id": "vedic-studies",
+   "works": 174
+  },
+  {
+   "topic_id": "philosophy",
+   "works": 141
+  },
+  {
+   "topic_id": "bhakti",
+   "works": 94
+  },
+  {
+   "topic_id": "shaivism",
+   "works": 93
+  },
+  {
+   "topic_id": "mythology",
+   "works": 76
+  },
+  {
+   "topic_id": "tantra",
+   "works": 74
+  },
+  {
+   "topic_id": "mantra",
+   "works": 62
+  },
+  {
+   "topic_id": "moksha",
+   "works": 60
+  },
+  {
+   "topic_id": "vaishnavism",
+   "works": 59
+  },
+  {
+   "topic_id": "ritual",
+   "works": 57
+  },
+  {
+   "topic_id": "vedic-ritual",
+   "works": 52
+  },
+  {
+   "topic_id": "advaita",
+   "works": 47
+  },
+  {
+   "topic_id": "purana",
+   "works": 43
+  },
+  {
+   "topic_id": "agamas",
+   "works": 42
+  },
+  {
+   "topic_id": "dharma",
+   "works": 40
+  },
+  {
+   "topic_id": "krishna",
+   "works": 37
+  },
+  {
+   "topic_id": "poetics",
+   "works": 35
+  },
+  {
+   "topic_id": "shaiva-tantra",
+   "works": 34
+  },
+  {
+   "topic_id": "mahabharata",
+   "works": 33
+  }
+ ],
+ "top_topics_provisional": [
+  {
+   "topic_id": "hinduism",
+   "works": 5199
+  },
+  {
+   "topic_id": "philosophy",
+   "works": 4419
+  },
+  {
+   "topic_id": "mantra",
+   "works": 2007
+  },
+  {
+   "topic_id": "jainism",
+   "works": 1426
+  },
+  {
+   "topic_id": "devi",
+   "works": 1238
+  },
+  {
+   "topic_id": "vedic-studies",
+   "works": 1183
+  },
+  {
+   "topic_id": "literature",
+   "works": 1118
+  },
+  {
+   "topic_id": "veda-corpus",
+   "works": 1106
+  },
+  {
+   "topic_id": "vedanta",
+   "works": 1091
+  },
+  {
+   "topic_id": "krishna",
+   "works": 1060
+  },
+  {
+   "topic_id": "mythology",
+   "works": 1000
+  },
+  {
+   "topic_id": "bhashya",
+   "works": 852
+  },
+  {
+   "topic_id": "stotra",
+   "works": 663
+  },
+  {
+   "topic_id": "bhakti",
+   "works": 647
+  },
+  {
+   "topic_id": "mahabharata",
+   "works": 575
+  },
+  {
+   "topic_id": "language",
+   "works": 566
+  },
+  {
+   "topic_id": "history",
+   "works": 554
+  },
+  {
+   "topic_id": "kavya",
+   "works": 551
+  },
+  {
+   "topic_id": "shiva-mythology",
+   "works": 546
+  },
+  {
+   "topic_id": "rama",
+   "works": 489
+  },
+  {
+   "topic_id": "poetics",
+   "works": 453
+  },
+  {
+   "topic_id": "poetry",
+   "works": 445
+  },
+  {
+   "topic_id": "deities",
+   "works": 433
+  },
+  {
+   "topic_id": "vishnu-mythology",
+   "works": 409
+  },
+  {
+   "topic_id": "karma-yoga",
+   "works": 388
+  },
+  {
+   "topic_id": "bhagavad-gita",
+   "works": 386
+  },
+  {
+   "topic_id": "sanskrit",
+   "works": 385
+  },
+  {
+   "topic_id": "ramayana",
+   "works": 383
+  },
+  {
+   "topic_id": "sita-mythology",
+   "works": 382
+  },
+  {
+   "topic_id": "linguistics",
+   "works": 370
+  }
+ ],
+ "zero_by_category": {
+  "other": 6043
+ },
+ "spot_checks": {
+  "adhyatma-upanishad | Adhyatma Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "advayataraka-upanishad | Advayataraka Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "yoga",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "meditation",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "agni-purana | Agni Purana": [
+   {
+    "topic_id": "astrology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "medicine",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "architecture",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "grammar",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "poetics",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "law",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "politics",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "iconography",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "aitareya-upanishad | Aitareya Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "philosophy",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "rigveda",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "aitareya-upanishad-bhashya-shankara | Aitareya Upanishad Bhashya (Shankara)": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "philosophy",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "advaita",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "akshamalika-upanishad | Akshamalika Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mantra",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "asceticism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "akshi-upanishad | Akshi Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "amritabindu-upanishad | Amritabindu Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "yoga",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "meditation",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "amritanada-upanishad | Amritanada Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "yoga",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "meditation",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "annapurna-stotra | Annapurna Stotra": [
+   {
+    "topic_id": "bhakti",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "smartism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mantra",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "devi",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "annapurna-upanishad | Annapurna Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shaktism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "devi",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "aruneya-upanishad | Aruneya Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "asceticism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "sannyasa",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "atharvashikha-upanishad | Atharvashikha Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shaivism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mantra",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "atharvashiras-upanishad | Atharvashiras Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shaivism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mantra",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "atma-upanishad | Atma Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "atmabodha-upanishad | Atmabodha Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "avadhuta-upanishad | Avadhuta Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "asceticism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "sannyasa",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "avyakta-upanishad | Avyakta Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "samkhya",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bahvricha-upanishad | Bahvricha Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "rigveda",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bhagavad-gita | Bhagavad Gita": [
+   {
+    "topic_id": "dharma",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "philosophy",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "yoga",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "karma",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "bhakti",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "krishna",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahabharata",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bhagavad-gita-bhashya-madhva | Bhagavad Gita Bhashya (Madhva)": [
+   {
+    "topic_id": "philosophy",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "bhakti",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vaishnavism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "krishna",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahabharata",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bhagavad-gita-bhashya-ramanuja | Bhagavad Gita Bhashya (Ramanuja)": [
+   {
+    "topic_id": "philosophy",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "bhakti",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vaishnavism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "sri-vaishnavism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "krishna",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahabharata",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bhagavad-gita-bhashya-shankara | Bhagavad Gita Bhashya (Shankara)": [
+   {
+    "topic_id": "philosophy",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "bhakti",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "advaita",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "krishna",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahabharata",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bhagavata-purana | Bhagavata Purana": [
+   {
+    "topic_id": "bhakti",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vaishnavism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "krishna",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "bhagavata-purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bhargava-purana | Bhargava Purana": [
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "upapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bhasmajabala-upanishad | Bhasmajabala Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shaivism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "ritual",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bhattikavya | Bhattikavya": [
+   {
+    "topic_id": "grammar",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "poetics",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "kavya",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahakavya",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "ramayana",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bhavana-upanishad | Bhavana Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bhavishya-purana | Bhavishya Purana": [
+   {
+    "topic_id": "law",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "omens",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "ritual",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "history",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "bhikshuka-upanishad | Bhikshuka Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "asceticism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "sannyasa",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "brahma-purana | Brahma Purana": [
+   {
+    "topic_id": "pilgrimage",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "geography",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "brahma-upanishad | Brahma Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "asceticism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "sannyasa",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "brahmanda-purana | Brahmanda Purana": [
+   {
+    "topic_id": "shaktism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "cosmology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "geography",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "brahmavaivarta-purana | Brahmavaivarta Purana": [
+   {
+    "topic_id": "bhakti",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vaishnavism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "krishna",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "radha-krishna",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "brahmavidya-upanishad | Brahmavidya Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "brahmayamala-tantra | Brahmayamala Tantra": [
+   {
+    "topic_id": "tantra",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shaktism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mantra",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shakta-tantra",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "brihadaranyaka-upanishad | Brihadaranyaka Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "philosophy",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "ritual",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "yajurveda",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "brihadaranyaka-upanishad-bhashya-shankara | Brihadaranyaka Upanishad Bhashya (Shankara)": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "philosophy",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "advaita",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "brihaddharma-purana | Brihaddharma Purana": [
+   {
+    "topic_id": "dharma",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "upapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "brihajjabala-upanishad | Brihajjabala Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shaivism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "chandi-purana | Chandi Purana": [
+   {
+    "topic_id": "shaktism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "devi",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "upapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "chandogya-upanishad | Chandogya Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "philosophy",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "samaveda",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "chandogya-upanishad-bhashya-shankara | Chandogya Upanishad Bhashya (Shankara)": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "philosophy",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "advaita",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "dakshinamurti-stotra | Dakshinamurti Stotra": [
+   {
+    "topic_id": "philosophy",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "bhakti",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shaivism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "advaita",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "dakshinamurti-upanishad | Dakshinamurti Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shaivism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "advaita",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "darshana-upanishad | Darshana Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "yoga",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "dattatreya-upanishad | Dattatreya Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "asceticism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "devi-bhagavata-purana | Devi Bhagavata Purana": [
+   {
+    "topic_id": "tantra",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shaktism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "devi",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "upapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "devi-upanishad | Devi Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shaktism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "devi",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "dhyanabindu-upanishad | Dhyanabindu Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "yoga",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "meditation",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "om",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "ekakshara-upanishad | Ekakshara Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "om",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "ekamra-purana | Ekamra Purana": [
+   {
+    "topic_id": "pilgrimage",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "tirtha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "upapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "ganapati-upanishad | Ganapati Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "smartism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mantra",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "ganesha",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "ganesha-purana | Ganesha Purana": [
+   {
+    "topic_id": "smartism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "ganesha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "upapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "garbha-upanishad | Garbha Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "moksha",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "garuda-purana | Garuda Purana": [
+   {
+    "topic_id": "vaishnavism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "ritual",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mythology",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "purana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "death",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "naraka",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mahapuranas",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "garuda-upanishad | Garuda Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vaishnavism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "mantra",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "gopala-tapani-upanishad | Gopala Tapani Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "bhakti",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vaishnavism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "krishna",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "hamsa-upanishad | Hamsa Upanishad": [
+   {
+    "topic_id": "vedic-studies",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "asceticism",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "vedanta",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ],
+  "hatha-yoga-pradipika | Hatha Yoga Pradipika": [
+   {
+    "topic_id": "yoga",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "kundalini",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "chakras",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "hatha-yoga",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "prana",
+    "confidence": "high",
+    "method": "canon-curated"
+   },
+   {
+    "topic_id": "shatkarma",
+    "confidence": "high",
+    "method": "canon-curated"
+   }
+  ]
+ },
+ "elapsed_sec": 44.69
+}

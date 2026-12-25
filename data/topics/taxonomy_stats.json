@@ -1,0 +1,461 @@
+{
+ "generated_at": "2026-12-25T05:25:43Z",
+ "canon_topics": 327,
+ "taxonomy_topics": 2637,
+ "by_type": {
+  "concept": 1616,
+  "text": 489,
+  "ritual": 158,
+  "place": 152,
+  "mantra": 63,
+  "festival": 61,
+  "deity": 41,
+  "term": 32,
+  "person": 25
+ },
+ "by_kind": {
+  "curated": 1622,
+  "domain": 6,
+  "base": 2,
+  "text-base": 10,
+  "place-base": 33,
+  "derived": 964
+ },
+ "by_domain": {
+  "texts": 362,
+  "deities": 234,
+  "mythology": 205,
+  "places": 154,
+  "medicine": 137,
+  "philosophy": 131,
+  "scriptures": 125,
+  "society": 105,
+  "yoga": 102,
+  "sciences": 86,
+  "tantra": 81,
+  "schools": 75,
+  "ritual": 71,
+  "festivals": 70,
+  "astrology": 54,
+  "music": 48,
+  "modern-study": 48,
+  "rituals": 48,
+  "cooking": 47,
+  "alchemy": 45,
+  "logic": 35,
+  "grammar": 34,
+  "samudrika": 32,
+  "poetics": 32,
+  "agriculture": 29,
+  "dance": 28,
+  "drama": 28,
+  "mathematics": 28,
+  "vastu": 27,
+  "weather": 25,
+  "academic-subjects": 22,
+  "literature": 21,
+  "astronomy": 18,
+  "divination": 16,
+  "gemology": 16,
+  "metallurgy": 11,
+  "related-traditions": 7
+ },
+ "with_parent": 2630,
+ "with_devanagari": 1673,
+ "aliases_total": 9792,
+ "aliases_devanagari": 1706,
+ "skipped": {
+  "skipped_id": 189,
+  "skipped_alias": 272,
+  "added": 2637,
+  "added:curated": 1622,
+  "dropped_secondary_alias": 162,
+  "added:domain": 6,
+  "added:base": 2,
+  "added:text-base": 10,
+  "added:place-base": 33,
+  "added:derived": 964
+ },
+ "skipped_samples": [
+  {
+   "id": "dreams",
+   "reason": "id",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "swapna-shastra",
+   "name": "Swapna Shastra",
+   "reason": "primary_alias",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "dream-interpretation",
+   "reason": "id",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "subconsciousness",
+   "reason": "id",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "sleep",
+   "reason": "id",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "states-of-consciousness",
+   "reason": "id",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "dreamless-sleep",
+   "name": "Dreamless Sleep",
+   "reason": "primary_alias",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "divination",
+   "reason": "id",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "omens",
+   "reason": "id",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "augury",
+   "reason": "id",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "bird-omens",
+   "reason": "id",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "palmistry",
+   "reason": "id",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "physiognomy",
+   "reason": "id",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "daivajna",
+   "name": "Daivajna",
+   "reason": "primary_alias",
+   "domain": "divination",
+   "kind": "curated"
+  },
+  {
+   "id": "horoscopy",
+   "reason": "id",
+   "domain": "astrology",
+   "kind": "curated"
+  },
+  {
+   "id": "electional-astrology",
+   "name": "Muhurta",
+   "reason": "primary_alias",
+   "domain": "astrology",
+   "kind": "curated"
+  },
+  {
+   "id": "raja-yoga",
+   "reason": "id",
+   "domain": "astrology",
+   "kind": "curated"
+  },
+  {
+   "id": "panchanga",
+   "reason": "id",
+   "domain": "astrology",
+   "kind": "curated"
+  },
+  {
+   "id": "muhurta",
+   "reason": "id",
+   "domain": "astrology",
+   "kind": "curated"
+  },
+  {
+   "id": "nakshatra",
+   "reason": "id",
+   "domain": "astrology",
+   "kind": "curated"
+  },
+  {
+   "id": "hastarekha",
+   "name": "Hastarekha",
+   "reason": "primary_alias",
+   "domain": "samudrika",
+   "kind": "curated"
+  },
+  {
+   "id": "voice",
+   "name": "Voice",
+   "reason": "primary_alias",
+   "domain": "samudrika",
+   "kind": "curated"
+  },
+  {
+   "id": "raja-yoga",
+   "reason": "id",
+   "domain": "yoga",
+   "kind": "curated"
+  },
+  {
+   "id": "hatha-yoga",
+   "reason": "id",
+   "domain": "yoga",
+   "kind": "curated"
+  },
+  {
+   "id": "karma-yoga",
+   "reason": "id",
+   "domain": "yoga",
+   "kind": "curated"
+  },
+  {
+   "id": "bhakti-yoga",
+   "reason": "id",
+   "domain": "yoga",
+   "kind": "curated"
+  },
+  {
+   "id": "jnana-yoga",
+   "reason": "id",
+   "domain": "yoga",
+   "kind": "curated"
+  },
+  {
+   "id": "dharana",
+   "reason": "id",
+   "domain": "yoga",
+   "kind": "curated"
+  },
+  {
+   "id": "dhyana",
+   "reason": "id",
+   "domain": "yoga",
+   "kind": "curated"
+  },
+  {
+   "id": "samadhi",
+   "reason": "id",
+   "domain": "yoga",
+   "kind": "curated"
+  },
+  {
+   "id": "shatkarma",
+   "reason": "id",
+   "domain": "yoga",
+   "kind": "curated"
+  },
+  {
+   "id": "agama",
+   "name": "Agama",
+   "reason": "primary_alias",
+   "domain": "tantra",
+   "kind": "curated"
+  },
+  {
+   "id": "kaula",
+   "reason": "id",
+   "domain": "tantra",
+   "kind": "curated"
+  },
+  {
+   "id": "vamachara",
+   "reason": "id",
+   "domain": "tantra",
+   "kind": "curated"
+  },
+  {
+   "id": "kali",
+   "reason": "id",
+   "domain": "tantra",
+   "kind": "curated"
+  },
+  {
+   "id": "shakti-peetha",
+   "reason": "id",
+   "domain": "tantra",
+   "kind": "curated"
+  },
+  {
+   "id": "mudra-tantra",
+   "name": "Mudra (Tantra)",
+   "reason": "primary_alias",
+   "domain": "tantra",
+   "kind": "curated"
+  },
+  {
+   "id": "sri-yantra",
+   "name": "Sri Yantra",
+   "reason": "primary_alias",
+   "domain": "tantra",
+   "kind": "curated"
+  },
+  {
+   "id": "yantra",
+   "reason": "id",
+   "domain": "tantra",
+   "kind": "curated"
+  },
+  {
+   "id": "bija-mantra",
+   "reason": "id",
+   "domain": "tantra",
+   "kind": "curated"
+  },
+  {
+   "id": "natha",
+   "name": "Natha",
+   "reason": "primary_alias",
+   "domain": "tantra",
+   "kind": "curated"
+  },
+  {
+   "id": "asana-offering",
+   "name": "Asana Offering",
+   "reason": "primary_alias",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "naivedya",
+   "name": "Naivedya",
+   "reason": "primary_alias",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "agnihotra",
+   "reason": "id",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "jyotishtoma",
+   "name": "Jyotishtoma",
+   "reason": "primary_alias",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "garbhadhana",
+   "reason": "id",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "namakarana",
+   "reason": "id",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "vivaha",
+   "reason": "id",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "antyeshti",
+   "reason": "id",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "pinda-dana",
+   "name": "Pinda Dana",
+   "reason": "primary_alias",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "tarpan",
+   "name": "Tarpan",
+   "reason": "primary_alias",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "homa",
+   "reason": "id",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "diya",
+   "name": "Diya",
+   "reason": "primary_alias",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "bhajan",
+   "name": "Bhajan",
+   "reason": "primary_alias",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "kirtan",
+   "name": "Kirtan",
+   "reason": "primary_alias",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "japa",
+   "name": "Japa",
+   "reason": "primary_alias",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "abhisheka",
+   "reason": "id",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "puja",
+   "reason": "id",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "yajna",
+   "reason": "id",
+   "domain": "ritual",
+   "kind": "curated"
+  },
+  {
+   "id": "diwali",
+   "reason": "id",
+   "domain": "festivals",
+   "kind": "curated"
+  }
+ ],
+ "elapsed_sec": 5.87
+}
