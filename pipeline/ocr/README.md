@@ -68,7 +68,7 @@ Built 2026-12-25 from Internet Archive (advancedsearch + metadata API; 80 ids al
 | 5 | `low_ocr` (eng) | 4 | e.g. Gita Press Chalisa with 5–10 KB `_djvu.txt` |
 | 6 | `image_only` (other languages) | 147 | mar, tam, pan, … |
 
-Raw IA metadata for every queued item: `catalog/ocr/meta/<id>.json.gz` (324 files, 1.7 MB).
+Raw IA metadata for every queued item: `catalog/ocr/meta/<id>.json.gz` (324 files, 663 KB).
 
 ## 4. Pilot results (20 PDFs, one at a time, PDFs deleted after processing)
 
@@ -135,6 +135,6 @@ Mix: 12 `low_ocr` + 4 `image_only` san/hin + 2 `broken_candidate` + 2 `image_onl
 
 ## 6. Disk
 
-- `catalog/ocr/`: **3.0 MB** (text 1.06 MB gz, meta 1.7 MB, queue 254 KB, results/logs).
+- `catalog/ocr/`: **2.0 MB** (text 1.06 MB gz, meta 663 KB, queue 254 KB, results 43 KB, logs 7 KB).
 - Peak during pilot: one PDF at a time (max 52 MB) + page images, deleted after each item — well under the 3 GB OCR budget.
-- Tesseract tools live outside the project in `~/.capy/work/ocr-tools` (~110 MB).
+- Tesseract tools live outside the project in `~/.capy/work/ocr-tools` (327 MB incl. installer + tessdata_best).
