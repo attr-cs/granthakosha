@@ -74,9 +74,10 @@ def build_leaf_plan() -> list[tuple[str, str, str]]:
                 leaves.append((f"{base}::in.ernet.dli.2015.3{d2}", base, f"{JAIGYAN} AND identifier:in.ernet.dli.2015.3{d2}*"))
         else:
             leaves.append((f"{base}::in.ernet.dli.2015.{d}", base, q))
-    # 2) other in.* identifiers (excluding in.ernet* and gazettes)
-    for ch in ALNUM:
-        leaves.append((f"{base}::in.{ch}", base, f"{JAIGYAN} AND identifier:in* AND NOT identifier:in.ernet* AND identifier:in.{ch}*"))
+    # 2) in.gov.* (government gazettes / tribal reports / IGNCA docs) are excluded as
+    #    out-of-scope government documents, like in.gazette*. Note: queries combining
+    #    `identifier:in* AND NOT identifier:in.ernet*` with a prefix take ~30 min/request
+    #    on IA's search backend, so they are not used.
     # 3) dli.* identifiers
     for ch in ALNUM:
         leaves.append((f"{base}::dli.{ch}", base, f"{JAIGYAN} AND identifier:dli.{ch}*"))
@@ -126,6 +127,8 @@ def scrape_page(q: str, cursor: str | None, count: int = PAGE_SIZE) -> dict:
 
 
 def to_contract_item(it: dict, query: str, ts: str) -> dict | None:
+    if not isinstance(it, dict):
+        return None
     ident = it.get("identifier")
     if not ident:
         return None
@@ -208,6 +211,16 @@ def main() -> int:
                 time.sleep(min(2 * fails, 8))
                 continue
             fails = 0
+            if not isinstance(d, dict):
+                with lock:
+                    leaf["errors"] = leaf.get("errors", 0) + 1
+                    save_state()
+                log(f"ERROR {key}: unexpected response type {type(d).__name__}")
+                fails += 1
+                if fails >= 6:
+                    return
+                time.sleep(2)
+                continue
             items = d.get("items") or []
             cursor = d.get("cursor")
             if leaf.get("total") is None and d.get("total") is not None:
@@ -222,7 +235,22 @@ def main() -> int:
                 if recs:
                     append_jsonl(OUT_PATH, recs)
                 leaf["items"] = leaf.get("items", 0) + len(recs)
-                leaf["cursor"] = cursor
+                seen = leaf.setdefault("seen_cursors", [])
+                if cursor and cursor in seen:
+                    # cursor cycle (IA sometimes loops after a stale resume) -> stop leaf
+                    leaf["done"] = True
+                    leaf["finished_at"] = now_iso()
+                    leaf["cursor"] = None
+                else:
+                    leaf["cursor"] = cursor
+                    if cursor:
+                        seen.append(cursor)
+                        if len(seen) > 60:
+                            del seen[:20]
+                total = leaf.get("total")
+                if total and leaf["items"] >= total:
+                    leaf["done"] = True
+                    leaf["finished_at"] = now_iso()
                 if not cursor or not items:
                     leaf["done"] = True
                     leaf["finished_at"] = now_iso()
@@ -236,6 +264,8 @@ def main() -> int:
                     rate = new_items[0] / max(time.time() - t0, 1)
                     done_n = sum(1 for l in leaves.values() if l.get("done"))
                     log(f"progress: {total:,} items ({new_items[0]:,} new, {rate:.0f}/s, {done_n}/{len(leaves)} leaves) — {key}")
+            if leaf.get("done"):
+                return
 
     for pass_no in (1, 2):
         pending = [k for k, l in leaves.items() if not l.get("done")]

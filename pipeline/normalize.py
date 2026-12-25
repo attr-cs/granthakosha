@@ -411,7 +411,7 @@ def norm_ia_item(item: dict) -> dict:
     etype = guess_type(title, "internet_archive")
     if etype == "unknown" and commentator:
         etype = "commentary"
-    rel = relevance_score(title, subject, desc, langs, colls)
+    rel = relevance_score(title, subject, desc[:600], langs, colls)
     cat, sub = classify(title + " " + subject, "") if rel >= 3 else ("unclassified", None)
     if rel >= 3 and cat == "other":
         cat = "other"
@@ -433,7 +433,9 @@ def norm_ia_item(item: dict) -> dict:
         "source_item_id": ident,
         "source_url": item.get("source_url") or f"https://archive.org/details/{ident}",
         "download_url": item.get("download_url") or f"https://archive.org/download/{ident}",
-        "text_url": f"https://archive.org/download/{ident}/{ident}_djvu.txt",
+        # Never guess the OCR filename: DLI items often use a different *_djvu.txt name.
+        # fetch_text.py sets text_url only when the real file is confirmed via the metadata API.
+        "text_url": None,
         "file_sha256": None,
         "file_size": raw.get("item_size") if isinstance(raw.get("item_size"), int) else None,
         "license": item.get("license") or first(raw.get("licenseurl")),
@@ -619,8 +621,10 @@ def main() -> int:
         n += len(batch)
         return n
 
-    # IA harvest
-    ia_path = RAW / "ia" / "items.jsonl"
+    # IA harvest (prefer deduplicated raw if present)
+    ia_path = RAW / "ia" / "items_dedup.jsonl"
+    if not ia_path.exists():
+        ia_path = RAW / "ia" / "items.jsonl"
     if ia_path.exists() and (not only or "internet_archive" in only):
         n = ingest_stream("internet_archive", ia_path, norm_ia_item)
         counts["internet_archive"] = n

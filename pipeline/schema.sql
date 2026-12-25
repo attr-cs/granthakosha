@@ -146,6 +146,31 @@ CREATE TABLE IF NOT EXISTS topic_edges (
 CREATE INDEX IF NOT EXISTS idx_topic_edges_from ON topic_edges(from_topic_id);
 CREATE INDEX IF NOT EXISTS idx_topic_edges_to ON topic_edges(to_topic_id);
 
+-- Topics are book-level subject tags (updated 2026-12-24): work_topics for grouped
+-- works, edition_topics for items not yet grouped. (topic_mentions is legacy passage-level
+-- and is no longer populated or exported.)
+CREATE TABLE IF NOT EXISTS work_topics (
+  id TEXT PRIMARY KEY,
+  work_id TEXT,
+  topic_id TEXT,
+  confidence TEXT,
+  method TEXT,                  -- seed | extracted | curated
+  evidence TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_work_topics_work ON work_topics(work_id);
+CREATE INDEX IF NOT EXISTS idx_work_topics_topic ON work_topics(topic_id);
+
+CREATE TABLE IF NOT EXISTS edition_topics (
+  id TEXT PRIMARY KEY,
+  edition_id TEXT,
+  topic_id TEXT,
+  confidence TEXT,
+  method TEXT,
+  evidence TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_edition_topics_edition ON edition_topics(edition_id);
+CREATE INDEX IF NOT EXISTS idx_edition_topics_topic ON edition_topics(topic_id);
+
 CREATE TABLE IF NOT EXISTS topic_mentions (
   id TEXT PRIMARY KEY,
   topic_id TEXT,
@@ -153,13 +178,11 @@ CREATE TABLE IF NOT EXISTS topic_mentions (
   edition_id TEXT,
   work_id TEXT,
   count INTEGER DEFAULT 1,
-  method TEXT,                  -- seed | extracted | curated
+  method TEXT,
   confidence TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_tm_topic ON topic_mentions(topic_id);
 CREATE INDEX IF NOT EXISTS idx_tm_work ON topic_mentions(work_id);
-CREATE INDEX IF NOT EXISTS idx_tm_passage ON topic_mentions(passage_id);
-CREATE INDEX IF NOT EXISTS idx_tm_edition ON topic_mentions(edition_id);
 
 CREATE TABLE IF NOT EXISTS sources (
   id TEXT PRIMARY KEY,

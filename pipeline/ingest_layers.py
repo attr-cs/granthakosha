@@ -154,10 +154,16 @@ def main() -> int:
     )
     conn.commit()
 
-    # 3) topic mentions
-    n_mentions = 0
-    p = ROOT / "data" / "topics" / "topic_mentions.jsonl"
-    if p.exists():
+    # 3) book-level topic tags: work_topics.jsonl + edition_topics.jsonl
+    conn.execute("DELETE FROM work_topics")
+    conn.execute("DELETE FROM edition_topics")
+    conn.commit()
+
+    def load_topic_tags(fname: str, table: str, key_col: str) -> int:
+        p = ROOT / "data" / "topics" / fname
+        if not p.exists():
+            return 0
+        n = 0
         batch = []
         for line in p.open("r", encoding="utf-8", errors="replace"):
             line = line.strip()
@@ -167,40 +173,41 @@ def main() -> int:
                 m = json.loads(line)
             except Exception:
                 continue
-            tid = m.get("topic_id")
-            if not tid or tid not in topics:
+            tid = m.get("topic_id") or m.get("topic")
+            key = m.get(key_col) or (m.get("work_id") if key_col == "work_id" else m.get("edition_id"))
+            if not tid or tid not in topics or not key:
                 continue
-            pid = m.get("passage_id")
-            eid = m.get("edition_id")
-            wid = m.get("work_id")
-            mid = str(m.get("id") or f"tm:{tid}|{pid or ''}|{eid or ''}|{wid or ''}")
-            batch.append((
-                mid, tid, pid, eid, wid, int(m.get("count") or 1), m.get("method") or "extracted",
-                m.get("confidence") or "medium",
-            ))
+            ev = m.get("evidence")
+            if ev is not None and not isinstance(ev, str):
+                ev = json.dumps(ev, ensure_ascii=False, separators=(",", ":"))
+            mid = str(m.get("id") or f"{table}:{key}|{tid}")
+            batch.append((mid, str(key), str(tid), m.get("confidence") or "medium", m.get("method") or "extracted", ev))
             if len(batch) >= 5000:
                 conn.executemany(
-                    """INSERT OR REPLACE INTO topic_mentions(id, topic_id, passage_id, edition_id, work_id, count, method, confidence)
-                       VALUES (?,?,?,?,?,?,?,?)""",
+                    f"INSERT OR REPLACE INTO {table}(id, {key_col}, topic_id, confidence, method, evidence) VALUES (?,?,?,?,?,?)",
                     batch,
                 )
-                n_mentions += len(batch)
+                n += len(batch)
                 batch = []
         if batch:
             conn.executemany(
-                """INSERT OR REPLACE INTO topic_mentions(id, topic_id, passage_id, edition_id, work_id, count, method, confidence)
-                   VALUES (?,?,?,?,?,?,?,?)""",
+                f"INSERT OR REPLACE INTO {table}(id, {key_col}, topic_id, confidence, method, evidence) VALUES (?,?,?,?,?,?)",
                 batch,
             )
-            n_mentions += len(batch)
+            n += len(batch)
         conn.commit()
+        return n
+
+    n_work_topics = load_topic_tags("work_topics.jsonl", "work_topics", "work_id")
+    n_edition_topics = load_topic_tags("edition_topics.jsonl", "edition_topics", "edition_id")
 
     stats = {
         "at": now_iso(),
         "topics": conn.execute("SELECT COUNT(*) c FROM topics").fetchone()["c"],
         "topics_canonical": conn.execute("SELECT COUNT(*) c FROM topics WHERE status='canonical'").fetchone()["c"],
         "topic_edges": conn.execute("SELECT COUNT(*) c FROM topic_edges").fetchone()["c"],
-        "topic_mentions": conn.execute("SELECT COUNT(*) c FROM topic_mentions").fetchone()["c"],
+        "work_topics": conn.execute("SELECT COUNT(*) c FROM work_topics").fetchone()["c"],
+        "edition_topics": conn.execute("SELECT COUNT(*) c FROM edition_topics").fetchone()["c"],
     }
     print("ingest_layers:", json.dumps(stats))
     conn.close()

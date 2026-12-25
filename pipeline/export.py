@@ -3,7 +3,7 @@
 
 Files:
   works.json, editions.json, persons.json, lineage.json, versions.json, stats.json
-  topics.json (object: topics + topic_edges + topic_mentions + mention_counts)
+  topics.json (object: topics + topic_edges + work_topics/edition_topics + mention_counts)
   works/<work_id>.json (work + editions + versions + lineage + persons + passages index + topics)
   passages.jsonl (selected searchable passages for exported works)
   full/*.jsonl.gz (complete catalog dump, every row in the DB)
@@ -25,7 +25,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import CATALOG, EXPORT, get_db, now_iso, save_json  # noqa: E402
+from common import CATALOG, EXPORT, ROOT, get_db, now_iso, save_json  # noqa: E402
 
 CORE_PATTERNS = [
     ("bhagavad-gita", ["bhagavad gita", "bhagavadgita", "bhagavad-gita", "bhagwad gita", "srimad bhagavad gita", "gita"]),
@@ -253,6 +253,7 @@ def main() -> int:
     print(f"selected passages: {len(selected_passages):,} across {len(passages_by_work):,} works ({time.time()-t0:.0f}s)", flush=True)
 
     # ---------- Persons ----------
+    canon_person_ids = {r["id"] for r in conn.execute("SELECT id FROM persons")}
     person_ids = set()
     for w in selected_works:
         if works_all[w].get("author_id"):
@@ -260,14 +261,27 @@ def main() -> int:
     for e in selected_editions.values():
         if e.get("author_id"):
             person_ids.add(e["author_id"])
-    # all canon persons
-    for r in conn.execute("SELECT id FROM persons"):
-        person_ids.add(r["id"])
-    persons = []
-    for r in conn.execute("SELECT * FROM persons"):
-        if r["id"] in person_ids:
-            persons.append(person_row(dict(r)))
-    print(f"persons: {len(persons):,}", flush=True)
+    # canon persons + persons referenced by exported works/editions (cap for site build)
+    all_persons = {r["id"]: dict(r) for r in conn.execute("SELECT * FROM persons")}
+    # add persons referenced by canon lineage edges touching exported works
+    for r in conn.execute("SELECT from_type, from_id, to_type, to_id FROM lineage_edges"):
+        if r["from_type"] == "person" and r["to_type"] == "work" and r["to_id"] in selected_works:
+            person_ids.add(r["from_id"])
+        if r["to_type"] == "person" and r["from_type"] == "work" and r["from_id"] in selected_works:
+            person_ids.add(r["to_id"])
+    person_ids |= canon_person_ids
+    # rank: canon persons first, then persons with works/editions, then name
+    work_authors = {works_all[w].get("author_id") for w in selected_works if works_all[w].get("author_id")}
+    ed_authors = {e.get("author_id") for e in selected_editions.values() if e.get("author_id")}
+    ranked_pids = sorted(
+        [p for p in person_ids if p in all_persons],
+        key=lambda p: (0 if p in canon_person_ids else 1, 0 if (p in work_authors or p in ed_authors) else 1, all_persons[p]["name"] or p),
+    )
+    max_persons = 4000
+    ranked_pids = ranked_pids[:max_persons]
+    person_ids = set(ranked_pids)
+    persons = [person_row(all_persons[p]) for p in ranked_pids]
+    print(f"persons: {len(persons):,} (candidates {len(all_persons):,})", flush=True)
 
     # ---------- Lineage ----------
     lineage = []
@@ -309,38 +323,39 @@ def main() -> int:
         d = dict(r)
         if d["from_topic_id"] in topic_ids and d["to_topic_id"] in topic_ids:
             topic_edges.append(d)
-    # mention counts (all DB mentions) + mentions for exported works
-    mention_counts = {}
-    for r in conn.execute("SELECT topic_id, SUM(count) s, COUNT(*) n FROM topic_mentions GROUP BY topic_id"):
-        mention_counts[r["topic_id"]] = {"count": r["s"] or 0, "rows": r["n"]}
-    total_mentions = conn.execute("SELECT COUNT(*) c FROM topic_mentions").fetchone()["c"]
-    topic_mentions = []
+    # Book-level topic tags: work_topics (grouped works) + edition_topics (ungrouped items).
+    # topics.json keeps a work-level `topic_mentions` array for site-loader compatibility.
+    work_topic_rows = []
     work_topics: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
-    if total_mentions <= 80000:
-        for r in conn.execute("SELECT * FROM topic_mentions"):
-            d = dict(r)
-            if d["topic_id"] not in topic_ids:
-                continue
-            topic_mentions.append(d)
-            if d["work_id"]:
-                work_topics[d["work_id"]][d["topic_id"]] += d["count"] or 1
-    else:
-        # aggregate to work level for exported works + keep passage-level for selected passages
-        for r in conn.execute(
-            """SELECT topic_id, work_id, edition_id, SUM(count) count FROM topic_mentions
-               WHERE work_id IS NOT NULL GROUP BY topic_id, work_id, edition_id"""
-        ):
-            d = dict(r)
-            if d["topic_id"] not in topic_ids:
-                continue
-            if d["work_id"] in selected_works:
-                topic_mentions.append({
-                    "id": f"tm:{d['topic_id']}|{d['work_id']}|{d['edition_id'] or ''}", "topic_id": d["topic_id"],
-                    "passage_id": None, "edition_id": d["edition_id"], "work_id": d["work_id"],
-                    "count": d["count"], "method": "extracted", "confidence": "medium",
-                })
-                work_topics[d["work_id"]][d["topic_id"]] += d["count"] or 1
-    print(f"topics: {len(topics):,}, edges: {len(topic_edges):,}, mentions exported: {len(topic_mentions):,} (db total {total_mentions:,})", flush=True)
+    for r in conn.execute("SELECT work_id, topic_id, confidence, method, evidence FROM work_topics"):
+        d = dict(r)
+        if d["topic_id"] not in topic_ids or not d["work_id"]:
+            continue
+        work_topics[d["work_id"]][d["topic_id"]] += 1
+        if d["work_id"] in selected_works:
+            work_topic_rows.append({
+                "id": f"wt:{d['work_id']}|{d['topic_id']}", "topic_id": d["topic_id"], "work_id": d["work_id"],
+                "count": 1, "method": d["method"] or "extracted", "confidence": d["confidence"] or "medium",
+                "evidence": d["evidence"],
+            })
+    edition_topic_rows = []
+    for r in conn.execute("SELECT edition_id, topic_id, confidence, method, evidence FROM edition_topics"):
+        d = dict(r)
+        if d["topic_id"] in topic_ids and d["edition_id"] in selected_editions:
+            edition_topic_rows.append({
+                "id": f"et:{d['edition_id']}|{d['topic_id']}", "topic_id": d["topic_id"],
+                "edition_id": d["edition_id"], "method": d["method"] or "extracted",
+                "confidence": d["confidence"] or "medium", "evidence": d["evidence"],
+            })
+    mention_counts = {}
+    for tid, inner in work_topics.items():
+        mention_counts[tid] = {"count": sum(inner.values()), "works": len(inner)}
+    for r in conn.execute("SELECT topic_id, COUNT(*) c FROM edition_topics GROUP BY topic_id"):
+        if r["topic_id"] in mention_counts:
+            mention_counts[r["topic_id"]]["editions"] = r["c"]
+        else:
+            mention_counts[r["topic_id"]] = {"count": r["c"], "works": 0, "editions": r["c"]}
+    print(f"topics: {len(topics):,}, edges: {len(topic_edges):,}, work_topics exported: {len(work_topic_rows):,}, edition_topics exported: {len(edition_topic_rows):,}", flush=True)
 
     # ---------- Write top-level files ----------
     works_out = [work_row(works_all[wid]) for wid in selected_works]
@@ -354,7 +369,9 @@ def main() -> int:
         "generated_at": now_iso(),
         "topics": topics,
         "topic_edges": topic_edges,
-        "topic_mentions": topic_mentions,
+        "topic_mentions": work_topic_rows,
+        "work_topics": work_topic_rows,
+        "edition_topics": edition_topic_rows,
         "mention_counts": mention_counts,
     })
     with (EXPORT / "passages.jsonl").open("w", encoding="utf-8", newline="\n") as f:
@@ -414,7 +431,8 @@ def main() -> int:
         full_counts["versions"] = gzip_jsonl(full_dir / "versions.jsonl.gz", (dict(r) for r in conn.execute("SELECT * FROM versions")))
         full_counts["topics"] = gzip_jsonl(full_dir / "topics.jsonl.gz", (dict(r) for r in conn.execute("SELECT * FROM topics")))
         full_counts["topic_edges"] = gzip_jsonl(full_dir / "topic_edges.jsonl.gz", (dict(r) for r in conn.execute("SELECT * FROM topic_edges")))
-        full_counts["topic_mentions"] = gzip_jsonl(full_dir / "topic_mentions.jsonl.gz", (dict(r) for r in conn.execute("SELECT * FROM topic_mentions")))
+        full_counts["work_topics"] = gzip_jsonl(full_dir / "work_topics.jsonl.gz", (dict(r) for r in conn.execute("SELECT * FROM work_topics")))
+        full_counts["edition_topics"] = gzip_jsonl(full_dir / "edition_topics.jsonl.gz", (dict(r) for r in conn.execute("SELECT * FROM edition_topics")))
         full_counts["passages"] = gzip_jsonl(full_dir / "passages.jsonl.gz", (dict(r) for r in conn.execute("SELECT * FROM passages")))
         print(f"full dump: {full_counts} ({time.time()-t0:.0f}s)", flush=True)
 
@@ -435,7 +453,8 @@ def main() -> int:
         "passages": count("SELECT COUNT(*) FROM passages"),
         "topics": count("SELECT COUNT(*) FROM topics"),
         "topic_edges": count("SELECT COUNT(*) FROM topic_edges"),
-        "topic_mentions": count("SELECT COUNT(*) FROM topic_mentions"),
+        "work_topics": count("SELECT COUNT(*) FROM work_topics"),
+        "edition_topics": count("SELECT COUNT(*) FROM edition_topics"),
         "sources": count("SELECT COUNT(*) FROM sources"),
         "quality": {r[0]: r[1] for r in conn.execute("SELECT quality, COUNT(*) FROM editions GROUP BY quality")},
         "categories": {r[0]: r[1] for r in conn.execute("SELECT category, COUNT(*) FROM works GROUP BY category")},
@@ -446,7 +465,7 @@ def main() -> int:
         "export_scope": {
             "works": len(works_out), "editions": len(editions_out), "persons": len(persons),
             "lineage_edges": len(lineage), "versions": len(versions), "passages": len(selected_passages),
-            "topics": len(topics), "topic_edges": len(topic_edges), "topic_mentions": len(topic_mentions),
+            "topics": len(topics), "topic_edges": len(topic_edges), "work_topics": len(work_topic_rows), "edition_topics": len(edition_topic_rows),
             "note": "Top-level JSON files are the curated site catalog (canonical works + top provisional works by core-corpus score, deduplicated). The complete catalog is in full/*.jsonl.gz and catalog/granthakosha.db.",
         },
         "db": db_stats,
@@ -454,9 +473,55 @@ def main() -> int:
         "sources": [dict(r) for r in conn.execute("SELECT * FROM sources ORDER BY id")],
     }
     write_json(EXPORT / "stats.json", stats)
+
+    # ---------- Scriptural genealogy (optional sibling output) ----------
+    gen_dir = ROOT / "data" / "genealogy" / "merged"
+    if gen_dir.is_dir():
+        def read_jsonl_file(p: Path) -> list:
+            out = []
+            if p.exists():
+                for line in p.open("r", encoding="utf-8", errors="replace"):
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        out.append(json.loads(line))
+                    except Exception:
+                        continue
+            return out
+        dynasties = []
+        for name in ("dynasties.yaml", "dynasties.yml", "dynasties.json"):
+            dp = gen_dir / name
+            if dp.exists():
+                try:
+                    if name.endswith(".json"):
+                        d = json.loads(dp.read_text(encoding="utf-8"))
+                    else:
+                        import yaml  # type: ignore
+                        d = yaml.safe_load(dp.read_text(encoding="utf-8"))
+                    if isinstance(d, list):
+                        dynasties = d
+                    elif isinstance(d, dict):
+                        for k in ("dynasties", "items"):
+                            if isinstance(d.get(k), list):
+                                dynasties = d[k]
+                                break
+                        else:
+                            dynasties = [dict(v, id=k) if isinstance(v, dict) else {"id": k, "value": v} for k, v in d.items()]
+                except Exception as e:  # noqa: BLE001
+                    print(f"  WARN genealogy dynasties: {e}")
+                break
+        gen = {
+            "generated_at": now_iso(),
+            "beings": read_jsonl_file(gen_dir / "beings.jsonl"),
+            "relations": read_jsonl_file(gen_dir / "relations.jsonl"),
+            "dynasties": dynasties,
+        }
+        write_json(EXPORT / "genealogy.json", gen)
+        print(f"genealogy: {len(gen['beings'])} beings, {len(gen['relations'])} relations, {len(gen['dynasties'])} dynasties", flush=True)
     print("export done:", json.dumps({"works": len(works_out), "editions": len(editions_out), "persons": len(persons),
                                       "lineage": len(lineage), "versions": len(versions), "passages": len(selected_passages),
-                                      "topics": len(topics), "topic_edges": len(topic_edges), "topic_mentions": len(topic_mentions)}))
+                                      "topics": len(topics), "topic_edges": len(topic_edges), "work_topics": len(work_topic_rows), "edition_topics": len(edition_topic_rows)}))
     conn.close()
     return 0
 

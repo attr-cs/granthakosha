@@ -77,7 +77,8 @@ def check_text(data: bytes, expected_pages: int | None, source: str) -> tuple[st
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--batch", type=int, default=5000)
+    ap.add_argument("--batch", type=int, default=20000)
+    ap.add_argument("--only-unknown", action="store_true", help="only validate editions still at quality='unknown'")
     args = ap.parse_args()
     t0 = time.time()
     conn = get_db()
@@ -90,10 +91,11 @@ def main() -> int:
     quality_counts = Counter()
     updates = []
     n = 0
+    where = "WHERE e.quality = 'unknown'" if args.only_unknown else ""
     cur = conn.execute(
-        """SELECT e.id, e.title, e.source, e.pages, e.year, e.file_size, e.metadata_json, e.quality,
+        f"""SELECT e.id, e.title, e.source, e.pages, e.year, e.file_size, e.metadata_json, e.quality,
                   n.text_path, n.language_guess
-           FROM editions e LEFT JOIN norm_meta n ON n.edition_id = e.id"""
+           FROM editions e LEFT JOIN norm_meta n ON n.edition_id = e.id {where}"""
     )
     for r in cur:
         eid = r["id"]

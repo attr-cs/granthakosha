@@ -324,6 +324,8 @@ def main() -> int:
                 gz_path = IA_TEXT_DIR / f"{safe_name(r['source_item_id'])}.txt.gz"
                 gzip_write(gz_path, data)
                 insert_passages(conn, eid, r["work_id"], lang, rows)
+                if url:
+                    conn.execute("UPDATE editions SET text_url=? WHERE id=?", (url, eid))
                 conn.execute(
                     """INSERT OR REPLACE INTO text_files(edition_id, path, bytes_gz, bytes_raw, pages, sha256, fetched_at, status, notes)
                        VALUES (?,?,?,?,?,?,?,?,?)""",

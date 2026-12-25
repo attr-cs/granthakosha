@@ -182,6 +182,24 @@ def load_canon(conn) -> tuple[dict, dict]:
 # Persons registry
 # ---------------------------------------------------------------------------
 
+ORG_RE = re.compile(
+    r"\b(press|society|institute|university|department|government|committee|board|academy|library|museum|"
+    r"office|limited|ltd|publishing|publications?|books?|book depot|sahitya|parishad|samiti|sabha|trust|"
+    r"mission|ashram|math|mutt|temple|college|school|association|council|bureau|survey|ministry|division|"
+    r"branch|series|editors?|compiler|publisher|anonymous|unknown|various|editor|author|translator|director|"
+    r"superintendent|manager|secretary|proprietor|arranged|compiled|translated|edited|introduction|foreword|"
+    r"preface|notes|commentary|illustrated|volume|vol\.?|part|no\.?\s*\d|bros|brothers|company|co\.?|sons|"
+    r"depot|house|works|agency|agents|booksellers?|stationers?|printers?|lithograph|photograph|"
+    r"madras|bombay|calcutta|delhi|india|indian|bengal|punjab|madras presidency)\b",
+    re.I,
+)
+GENERIC_NAMES = {
+    "various", "unknown", "anonymous", "editor", "author", "translator", "compiler", "publisher",
+    "editors", "authors", "translators", "compilers", "none", "na", "n a", "not known", "unidentified",
+    "sanskrit", "hindi", "english", "india", "indian", "government", "central government", "state government",
+}
+
+
 class Persons:
     def __init__(self, conn):
         self.conn = conn
@@ -198,10 +216,25 @@ class Persons:
         if not name:
             return None
         name = clean_text(name)
-        if len(name) < 2:
-            return None
         key = compact(name)
         pid = self.cache.get(key)
+        if pid:
+            if role:
+                self.rows[pid]["roles"].add(role)
+            return pid
+        if len(name) < 3 or len(name) > 70:
+            return None
+        if not re.search(r"[A-Za-z\u0900-\u097f]", name):
+            return None
+        if re.search(r"\d", name):
+            return None
+        low = name.lower().strip(" .,:;-")
+        if low in GENERIC_NAMES:
+            return None
+        if ORG_RE.search(name):
+            return None
+        if len(low.split()) > 6:
+            return None
         if not pid:
             pid = slugify(name, 60)
             base = pid
@@ -443,13 +476,17 @@ def main() -> int:
     flush_group(group)
     print(f"grouped {n_rows:,} relevant editions into {len(prov_works):,} provisional works in {time.time()-t0:.0f}s", flush=True)
 
-    # ---- Fuzzy merge of provisional works (conservative) ----
+    # ---- Fuzzy merge of provisional works (conservative, blocked by type + people) ----
     merged = 0
-    by_block: dict[str, list[dict]] = defaultdict(list)
+    by_block: dict[tuple, list[dict]] = defaultdict(list)
     for pw in prov_works.values():
         ck = compact(pw["_base"])
         if len(ck) >= 5:
-            by_block[ck[:3]].append(pw)
+            key = (
+                ck[:3], pw["_type"], compact(pw["_author"] or ""),
+                compact(pw["_commentator"] or ""), compact(pw["_translator"] or ""),
+            )
+            by_block[key].append(pw)
     parent_map: dict[str, str] = {}
 
     def find_root(wid: str) -> str:
@@ -461,31 +498,35 @@ def main() -> int:
         if len(block) < 2:
             continue
         block.sort(key=lambda w: (-w["_count"], w["id"]))
-        for i in range(len(block)):
-            a = block[i]
+        # 1) exact compact base duplicates (O(n))
+        exact: dict[str, dict] = {}
+        for w in block:
+            ck = compact(w["_base"])
+            if ck in exact:
+                parent_map[w["id"]] = exact[ck]["id"]
+                exact[ck]["_count"] += w["_count"]
+                if w["title_en"] and w["title_en"] not in exact[ck]["aliases"] and len(exact[ck]["aliases"]) < 12:
+                    exact[ck]["aliases"].append(w["title_en"])
+                merged += 1
+            else:
+                exact[ck] = w
+        reps = [w for w in block if w["id"] not in parent_map]
+        if len(reps) > 300:
+            continue  # too large for pairwise fuzzy; exact merges only
+        # 2) near-identical base titles (ratio >= 0.93, length diff <= 3)
+        for i in range(len(reps)):
+            a = reps[i]
             if a["id"] in parent_map:
                 continue
             ca = compact(a["_base"])
-            for j in range(i + 1, len(block)):
-                b = block[j]
+            for j in range(i + 1, len(reps)):
+                b = reps[j]
                 if b["id"] in parent_map:
                     continue
-                if a["_type"] != b["_type"]:
-                    continue
-                if a["_commentator"] and b["_commentator"] and compact(a["_commentator"]) != compact(b["_commentator"]):
-                    continue
-                if a["_translator"] and b["_translator"] and compact(a["_translator"]) != compact(b["_translator"]):
-                    continue
-                if a["_author"] and b["_author"] and compact(a["_author"]) != compact(b["_author"]):
-                    continue
                 cb = compact(b["_base"])
-                if ca == cb:
-                    ratio = 1.0
-                else:
-                    if abs(len(ca) - len(cb)) > 3:
-                        continue
-                    ratio = difflib.SequenceMatcher(None, ca, cb).ratio()
-                if ratio >= 0.93:
+                if abs(len(ca) - len(cb)) > 3 or ca[0] != cb[0]:
+                    continue
+                if difflib.SequenceMatcher(None, ca, cb).ratio() >= 0.93:
                     parent_map[b["id"]] = a["id"]
                     a["_count"] += b["_count"]
                     if b["title_en"] and b["title_en"] not in a["aliases"] and len(a["aliases"]) < 12:
@@ -600,6 +641,8 @@ def main() -> int:
             try:
                 e = json.loads(line)
             except Exception:
+                continue
+            if str(e.get("person_quality") or "").lower() in ("junk", "low", "rejected", "bad", "invalid"):
                 continue
             eid = str(e.get("id") or f"ext:{short_hash(json.dumps(e, sort_keys=True), 12)}")
             rows.append((
