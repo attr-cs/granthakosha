@@ -1,0 +1,138 @@
+{
+ "source_pdf": "C:\\Users\\dhruv\\.capy\\work\\ocr-tools\\test\\t.pdf",
+ "source_bytes": 3485046,
+ "tested_at": "2026-12-25T04:22:29Z",
+ "cases": [
+  {
+   "case": "truncated_50pct",
+   "expect": "truncated",
+   "status": "truncated",
+   "detected": true,
+   "known_limitation": false,
+   "is_repaired": true,
+   "notes": [
+    "missing %%EOF marker in last 2048 bytes (truncated or half-cut)",
+    "xref damaged: PyMuPDF had to repair the file",
+    "pypdf strict parse failed: PdfReadError: EOF marker not found"
+   ]
+  },
+  {
+   "case": "truncated_90pct",
+   "expect": "truncated",
+   "status": "truncated",
+   "detected": true,
+   "known_limitation": false,
+   "is_repaired": true,
+   "notes": [
+    "missing %%EOF marker in last 2048 bytes (truncated or half-cut)",
+    "xref damaged: PyMuPDF had to repair the file",
+    "pypdf strict parse failed: PdfReadError: EOF marker not found"
+   ]
+  },
+  {
+   "case": "missing_eof",
+   "expect": "truncated",
+   "status": "truncated",
+   "detected": true,
+   "known_limitation": false,
+   "is_repaired": false,
+   "notes": [
+    "missing %%EOF marker in last 2048 bytes (truncated or half-cut)",
+    "pypdf strict parse failed: PdfReadError: EOF marker not found"
+   ]
+  },
+  {
+   "case": "corrupt_middle_4kb",
+   "expect": "ok",
+   "status": "ok",
+   "detected": true,
+   "known_limitation": true,
+   "is_repaired": false,
+   "notes": []
+  },
+  {
+   "case": "corrupt_xref_tail",
+   "expect": "truncated|corrupt|ok",
+   "status": "ok",
+   "detected": true,
+   "known_limitation": false,
+   "is_repaired": true,
+   "notes": [
+    "xref damaged: PyMuPDF had to repair the file",
+    "pypdf strict parse failed: PdfReadError: startxref not found",
+    "status ok with repair warning"
+   ]
+  },
+  {
+   "case": "html_404_page",
+   "expect": "corrupt",
+   "status": "corrupt",
+   "detected": true,
+   "known_limitation": false,
+   "is_repaired": false,
+   "notes": [
+    "missing %PDF- header (not a PDF or corrupt download)",
+    "missing %%EOF marker in last 2048 bytes (truncated or half-cut)"
+   ]
+  },
+  {
+   "case": "empty_file",
+   "expect": "empty",
+   "status": "empty",
+   "detected": true,
+   "known_limitation": false,
+   "is_repaired": false,
+   "notes": [
+    "file is 0 bytes"
+   ]
+  },
+  {
+   "case": "header_only",
+   "expect": "corrupt|truncated",
+   "status": "corrupt",
+   "detected": true,
+   "known_limitation": false,
+   "is_repaired": false,
+   "notes": [
+    "missing %%EOF marker in last 2048 bytes (truncated or half-cut)",
+    "PyMuPDF cannot open: FileDataError: Failed to open file 'C:\\\\Users\\\\dhruv\\\\Documents\\\\granthakosha\\\\catalog\\\\ocr\\\\tmp\\\\selftest\\\\header_only.pdf' as type pdf."
+   ]
+  },
+  {
+   "case": "random_garbage",
+   "expect": "corrupt",
+   "status": "corrupt",
+   "detected": true,
+   "known_limitation": false,
+   "is_repaired": false,
+   "notes": [
+    "missing %PDF- header (not a PDF or corrupt download)",
+    "missing %%EOF marker in last 2048 bytes (truncated or half-cut)"
+   ]
+  },
+  {
+   "case": "size_short_vs_metadata",
+   "expect": "truncated",
+   "status": "truncated",
+   "detected": true,
+   "known_limitation": false,
+   "notes": [
+    "size 3485046 < expected 3486046 (truncated download, 100.0%)"
+   ]
+  },
+  {
+   "case": "pages_short_vs_metadata",
+   "expect": "partial",
+   "status": "partial",
+   "detected": true,
+   "known_limitation": false,
+   "notes": [
+    "page count 5 < expected 15 (partial / half-cut)"
+   ]
+  }
+ ],
+ "all_detected": true,
+ "known_limitations": [
+  "corrupt_middle_4kb"
+ ]
+}

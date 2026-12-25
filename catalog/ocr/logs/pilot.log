@@ -1,0 +1,42 @@
+2026-12-25T03:59:27Z pilot start: 20 items selected (limit=20, mix=1:12,2:4,3:2,4:2, max_pages=12, dpi=300)
+2026-12-25T03:59:27Z [1/20] KaliTantraShastraRajeshDikshit | low_ocr | san | 42.9 MB | Kali Tantra Shastra Rajesh Dikshit
+2026-12-25T04:00:34Z   -> status=ok quality=fair pages=198 ocr_pages=11 conf=73.3 cpp=1081.3 dev=0.974 66.5s
+2026-12-25T04:00:38Z [2/20] in.ernet.dli.2015.486584 | low_ocr | san | 13.3 MB | Jaimini Sutras
+2026-12-25T04:01:30Z   -> status=low_quality quality=low pages=219 ocr_pages=12 conf=88.5 cpp=1114.7 dev=0.043 52.1s
+2026-12-25T04:01:35Z [3/20] indiasintellectualtraditionsattemptsatreconstructiondayakrishna_202003_825_d | low_ocr | san | 13.5 MB | Indias Intellectual Traditions Attempts At Reconstruction Daya Krishna
+2026-12-25T04:02:29Z   -> status=low_quality quality=low pages=230 ocr_pages=230 conf=None cpp=2007.4 dev=0.0 54.52s
+2026-12-25T04:02:32Z [4/20] introducinghinduismvinaylalborinvanloonforchildren_637_O | low_ocr | san | 17.5 MB | Introducing Hinduism Vinay Lal Borin Van Loon ( For Children)
+2026-12-25T04:02:49Z   -> status=low_quality quality=low pages=176 ocr_pages=176 conf=None cpp=528.4 dev=0.0 17.14s
+2026-12-25T04:02:54Z [5/20] indianhorizonssanskritliteraturevol44no41995andhaskar_202003_276_q | low_ocr | san | 51.0 MB | Indian Horizons Sanskrit Literature Vol 44 No 4 1995 A N D Haskar
+2026-12-25T04:04:14Z   -> status=low_quality quality=low pages=267 ocr_pages=12 conf=92.1 cpp=1664.5 dev=0.002 79.81s
+2026-12-25T04:04:16Z [6/20] indiasselfdenialfrancoisgautier_313_D | low_ocr | san | 224.5 KB | India's Self Denial Francois Gautier
+2026-12-25T04:04:32Z   -> status=low_quality quality=low pages=50 ocr_pages=50 conf=None cpp=1495.2 dev=0.0 15.62s
+2026-12-25T04:04:35Z [7/20] indiaandwestmarcoferrini_618_W | low_ocr | san | 444.0 KB | India And West Marco Ferrini
+2026-12-25T04:04:56Z   -> status=low_quality quality=low pages=121 ocr_pages=121 conf=None cpp=2107.6 dev=0.0 20.98s
+2026-12-25T04:05:00Z [8/20] indiantraditioninchangingkeralaanandawood_218_p | low_ocr | san | 564.4 KB | Indian Tradition In Changing Kerala Ananda Wood
+2026-12-25T04:05:09Z   -> status=low_quality quality=low pages=138 ocr_pages=138 conf=None cpp=3327.1 dev=0.0 8.98s
+2026-12-25T04:05:13Z [9/20] interfaceofculturalidentityindevolopmentignca_330_Y | low_ocr | san | 1.6 MB | Interface Of Cultural Identity In Devolopment IGNCA
+2026-12-25T04:05:30Z   -> status=low_quality quality=low pages=186 ocr_pages=186 conf=None cpp=3720.7 dev=0.0 17.38s
+2026-12-25T04:05:35Z [10/20] in.ernet.dli.2015.344467 | low_ocr | san | 2.4 MB | Prasna-upnishad
+2026-12-25T04:06:19Z   -> status=ok quality=good pages=80 ocr_pages=10 conf=76.6 cpp=1086.1 dev=0.257 44.48s
+2026-12-25T04:06:23Z [11/20] integratedpowerpolicyshankarsharma2012_855_s | low_ocr | san | 2.4 MB | Integrated Power Policy Shankar Sharma ( 2012)
+2026-12-25T04:06:40Z   -> status=low_quality quality=low pages=280 ocr_pages=280 conf=None cpp=2388.8 dev=0.0 16.75s
+2026-12-25T04:06:45Z [12/20] in.ernet.dli.2015.340812 | low_ocr | hin | 3.1 MB | Daankatha
+2026-12-25T04:07:34Z   -> status=low_quality quality=low pages=100 ocr_pages=8 conf=32.8 cpp=429.8 dev=0.174 48.81s
+2026-12-25T04:07:38Z [13/20] AbhinavaguptasPhilosophyOfRevelationMaliniShlokaVartikaI1399JurgenHanneder_201605 | image_only | san | 46.1 MB | Abhinavagupta's Philosophy Of Revelation Malini Shloka Vartika I , 1 3
+2026-12-25T04:08:58Z   -> status=ok quality=good pages=305 ocr_pages=12 conf=91.3 cpp=1825.2 dev=0.063 80.1s
+2026-12-25T04:09:02Z [14/20] in.ernet.dli.2015.481401 | image_only | hin | 2.7 MB | Gandhi Charitamrat
+2026-12-25T04:10:51Z   -> status=ok quality=fair pages=289 ocr_pages=11 conf=73.5 cpp=551.5 dev=0.913 108.37s
+2026-12-25T04:10:56Z [15/20] in.ernet.dli.2015.479438 | image_only | hin | 5.2 MB | Abhidhammaathasangaho
+2026-12-25T04:12:01Z   -> status=ok quality=good pages=131 ocr_pages=11 conf=79.9 cpp=1239.7 dev=0.968 64.77s
+2026-12-25T04:12:06Z [16/20] dli.ernet.447671 | image_only | hin | 8.0 MB | Satanaa Jile Kii Baalikaaon Kii Ni:shulk Anivaary Praathamik Shikshhaa
+2026-12-25T04:12:39Z   -> status=ok quality=fair pages=285 ocr_pages=6 conf=70.4 cpp=807.2 dev=0.843 32.95s
+2026-12-25T04:12:45Z [17/20] in.ernet.dli.2015.379812 | broken_candidate | hin | 1.6 KB | Madhya Kalin Hindi Kavya Shakha
+2026-12-25T04:12:51Z   -> status=empty quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 5.41s
+2026-12-25T04:12:56Z [18/20] in.ernet.dli.2015.379139 | broken_candidate | hin | 1.9 KB | Chitramay Ramayan
+2026-12-25T04:13:08Z   -> status=empty quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 11.61s
+2026-12-25T04:13:13Z [19/20] dli.ministry.19880 | image_only | eng | 2.2 MB | Report of the Banares Hindu University Inquiry Committee to His Highne
+2026-12-25T04:13:46Z   -> status=ok quality=good pages=89 ocr_pages=12 conf=89.2 cpp=1456.5 dev=0.0 32.84s
+2026-12-25T04:13:51Z [20/20] dli.ministry.19877 | image_only | eng | 3.2 MB | Report of the Banaras Hindu University enquiry Committee
+2026-12-25T04:14:57Z   -> status=ok quality=good pages=46 ocr_pages=12 conf=94.9 cpp=3010.9 dev=0.0 66.02s
+2026-12-25T04:15:10Z pilot done: processed=20 status={'ok': 8, 'low_quality': 10, 'empty': 2} quality={'fair': 3, 'low': 10, 'good': 5, 'empty': 2} ocr_dir=3.0 MB

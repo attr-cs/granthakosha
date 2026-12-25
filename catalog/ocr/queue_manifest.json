@@ -1,0 +1,40 @@
+{
+ "generated_at": "2026-12-24T19:21:02Z",
+ "source": "internet_archive",
+ "candidates_checked": 560,
+ "metadata_errors": 0,
+ "raw_ia_items_used": 80,
+ "queue_count": 324,
+ "by_reason": {
+  "low_ocr": 43,
+  "image_only": 241,
+  "broken_candidate": 40
+ },
+ "by_priority": {
+  "1": 39,
+  "2": 11,
+  "3": 40,
+  "4": 83,
+  "5": 4,
+  "6": 147
+ },
+ "by_language": {
+  "eng": 87,
+  "hin": 55,
+  "mar": 42,
+  "san": 35,
+  "english-handwritten": 15,
+  "tam": 11,
+  "pan": 9,
+  "unr": 8,
+  "kru": 7,
+  "mni": 7,
+  "snd": 6,
+  "ory": 5,
+  "kas": 5,
+  "tcy": 4,
+  "per": 4
+ },
+ "seconds": 689.7,
+ "notes": "priority 1=low_ocr san/hin, 2=image_only san/hin, 3=broken_candidate, 4=image_only eng, 5=low_ocr eng, 6=other"
+}

@@ -1,0 +1,24 @@
+2026-12-24T18:34:32Z image_only pool: 271 ids
+2026-12-24T18:35:20Z low_ocr pools: 249 san/hin, 49 eng
+2026-12-24T18:35:20Z sampled 120 ids from catalog/raw/ia/items.jsonl
+2026-12-24T18:35:20Z fetching metadata for 689 candidates with 10 workers
+2026-12-24T18:41:48Z metadata ok=689 errors=0 in 445.8s
+2026-12-24T18:41:48Z sampling _djvu.txt heads for 417 items
+2026-12-24T18:48:40Z low_ocr kept=364 of 417 sampled
+2026-12-24T18:48:43Z queue written: 636 items {'low_ocr': 364, 'image_only': 271, 'broken_candidate': 1} {'1': 361, '2': 11, '3': 1, '4': 92, '5': 3, '6': 168} in 860.9s
+2026-12-24T18:51:56Z image_only pool: 241 ids
+2026-12-24T18:53:05Z low_ocr pools: 160 san/hin, 39 eng
+2026-12-24T18:53:05Z sampled 80 ids from catalog/raw/ia/items.jsonl
+2026-12-24T18:53:05Z fetching metadata for 520 candidates with 16 workers
+2026-12-24T18:54:33Z metadata ok=520 errors=0 in 172.8s
+2026-12-24T18:54:33Z sampling _djvu.txt heads for 279 items
+2026-12-24T18:57:03Z low_ocr kept=36 of 279 sampled
+2026-12-24T18:57:04Z queue written: 277 items {'low_ocr': 36, 'image_only': 241} {'1': 33, '2': 11, '4': 83, '5': 3, '6': 147} in 323.8s
+2026-12-24T19:09:50Z image_only pool: 241 ids
+2026-12-24T19:11:45Z low_ocr pools: 160 san/hin, 39 eng
+2026-12-24T19:11:45Z sampled 80 ids from catalog/raw/ia/items.jsonl
+2026-12-24T19:11:45Z fetching metadata for 560 candidates with 16 workers
+2026-12-24T19:12:34Z metadata ok=560 errors=0 in 181.6s
+2026-12-24T19:12:34Z sampling _djvu.txt heads for 279 items
+2026-12-24T19:15:25Z low_ocr kept=43 of 279 sampled
+2026-12-24T19:21:02Z queue written: 324 items {'low_ocr': 43, 'image_only': 241, 'broken_candidate': 40} {'1': 39, '2': 11, '3': 40, '4': 83, '5': 4, '6': 147} in 689.7s

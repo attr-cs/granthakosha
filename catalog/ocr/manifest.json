@@ -1,0 +1,33 @@
+{
+ "updated_at": "2026-12-25T04:23:28Z",
+ "processed": 20,
+ "by_status": {
+  "ok": 17,
+  "low_quality": 1,
+  "broken": 2
+ },
+ "by_quality": {
+  "fair": 3,
+  "good": 14,
+  "low": 1,
+  "empty": 2
+ },
+ "by_reason": {
+  "low_ocr": 12,
+  "image_only": 6,
+  "broken_candidate": 2
+ },
+ "pages_in_processed_books": 3192,
+ "ocr_pages": 1298,
+ "chars": 2866019,
+ "seconds_total": 845.1,
+ "bytes": {
+  "ocr_dir": 2053661,
+  "text_dir": 1063680,
+  "meta_dir": 679050,
+  "tmp_dir": 0,
+  "project_root": 4567916864
+ },
+ "results_path": "catalog\\ocr\\results.jsonl",
+ "queue_path": "catalog\\ocr\\queue.jsonl"
+}
