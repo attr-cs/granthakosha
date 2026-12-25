@@ -1,0 +1,85 @@
+# Granthakosha
+
+> Public catalog of Hindu and Vedic texts: works, editions with provenance, persons, lineage, versions, topics, and searchable passages. Static JSON API v1, stdio MCP server, CLI, and Python client. Every record carries ids and source URLs; unknown values are null. Cite the work/edition id and source_url for every claim and never invent facts not in the returned data.
+
+## API (static JSON, CORS `*`)
+
+Base: `https://attr-cs.github.io/granthakosha/api/v1/` (once deployed) or local `http://127.0.0.1:8787/api/v1/` (`python agent/api/serve.py`). Files also live in `agent/api/v1/` (built from `catalog/export/`).
+
+- [index.json](agent/api/v1/index.json): API version, counts, endpoint map
+- [stats.json](agent/api/v1/stats.json): export scope, DB counts, sources
+- [works.json](agent/api/v1/works.json): all works (full records)
+- [works-index.json](agent/api/v1/works-index.json): compact work list (id, titles, category, author, counts, topics, api_path)
+- [works/{work_id}.json](agent/api/v1/works/): work + editions + versions + lineage + persons + topics + up to 200 passages
+- [editions.json](agent/api/v1/editions.json): all editions (provenance, links, quality, duplicate_of)
+- [editions-index.json](agent/api/v1/editions-index.json): compact edition list
+- [persons.json](agent/api/v1/persons.json): all persons (roles, dates, guru_ids, shishya_ids)
+- [topics.json](agent/api/v1/topics.json): topics, topic_edges, work_topics, mention_counts
+- [topics/{topic_id}.json](agent/api/v1/topics/): topic + related topics + tagged works
+- [lineage.json](agent/api/v1/lineage.json): all lineage edges with evidence
+- [lineage-index.json](agent/api/v1/lineage-index.json): compact edges
+- [versions.json](agent/api/v1/versions.json): version timeline events
+- [search-index.json](agent/api/v1/search-index.json): compact searchable works, topics, persons, editions
+- [passages.jsonl](agent/api/v1/passages.jsonl): passages, one JSON object per line
+- [categories.json](agent/api/v1/categories.json): taxonomy with counts
+
+Full endpoint reference: `agent/API.md`.
+
+## MCP server (stdio)
+
+Run: `python agent/mcp/gk_mcp.py --backend auto` (auto: `catalog/granthakosha.db` -> `agent/api/v1` -> `agent/fixtures`). Also `--backend db`, `--backend api --api <dir|url>`, `--backend fixtures`.
+
+Tools:
+
+- `search_catalog(query, type?, category?, limit?)`: works, topics, persons, editions; diacritic-insensitive
+- `search_text(query, work_id?, edition_id?, language?, limit?)`: passage hits with location, snippet, source_url
+- `get_work(id, passages_limit?, include_editions?)`: work detail with editions, versions, lineage, persons, topics, passages
+- `get_edition(id)`: edition provenance, work, lineage evidence (DB adds metadata, text_file, passages_count)
+- `get_person(id, limit?)`: person, guru/shishya, works, editions, lineage
+- `get_lineage(id?, type?, relation?, depth?, limit?)`: subgraph around a person/work (depth 1-3) or edge list
+- `get_topics(id?, query?, type?, limit?)`: one topic with related topics and tagged works, or a filtered list
+- `list_category(category?, subcategory?, limit?, offset?)`: taxonomy counts or works in a category
+- `random_passage(work_id?, edition_id?, topic?, language?, seed?, max_chars?)`: one random passage with source_url
+
+Config examples: `agent/mcp/config.claude.json`, `agent/mcp/config.capy.json`.
+
+## CLI
+
+`python agent/cli/gk.py <command>` (shims: `agent/cli/gk.cmd`, `agent/cli/gk`). Add `--json` for raw JSON, `--api <dir|url>` to choose the backend.
+
+- `gk search "dreams"` — catalog search
+- `gk search-text "karma" [--work ID]` — full-text passage search
+- `gk work <id>` — work detail
+- `gk edition <id>` — edition provenance
+- `gk person <id>` — person detail
+- `gk text <edition-or-work-id> [--limit N]` — passages
+- `gk topics [--query Q] [--type T]` / `gk topic <id>` — topics
+- `gk lineage [<id>] [--relation R] [--depth N]` — lineage
+- `gk random [--topic T] [--seed N]` — random passage
+- `gk categories [<category>]` — taxonomy
+- `gk stats` — counts
+- `gk serve [--port 8787]` — local CORS server
+
+## Python client
+
+`agent/client/granthakosha.py` (stdlib only):
+
+```python
+from granthakosha import Granthakosha
+gk = Granthakosha()  # env GRANTHAKOSHA_API -> agent/api/v1 -> agent/api/v1-fixtures
+gk.search("ramayana"); gk.work("bhagavad-gita"); gk.search_text("karma")
+gk.person("shankara"); gk.topic("yoga"); gk.lineage("vyasa", depth=2)
+gk.random_passage(seed=42); gk.list_category("veda"); gk.stats()
+```
+
+## Data notes
+
+- Export API scope (2026-12-25): 4,098 works (585 canonical), 4,393 editions, 11,204 persons, 19,907 lineage edges, 889 versions, 797 topics, 2,294 topic edges, 12,000 passages. DB scope: 20,819 works, 78,797 editions, 95,196 passages.
+- `work_topics` is empty in the real export until `topic_mentions` is populated; `agent/fixtures/` has 36 sample assignments (marked `fixture: true`).
+- DB FTS tables are empty; MCP DB `search_text` uses a LIKE prefilter + folded ranking until `pipeline/index.py` populates FTS5.
+- `quality` (`ok`, `broken`, `truncated`, `partial`, `low_ocr`, `unverified`, `unknown`) and `duplicate_of` are part of the record; surface them.
+- Fixture data (`agent/fixtures/`, `agent/api/v1-fixtures/`) is sample data; never present it as real catalog data.
+
+## Citation
+
+`Granthakosha <work_id> / <edition_id> — <source_url> (accessed YYYY-MM-DD)`; for passages include `location` and `source_url`.

@@ -1,0 +1,45 @@
+{
+ "generated_at": "2026-12-24T00:00:00Z",
+ "fixture": true,
+ "note": "Sample fixture for agent/ tests. Not real catalog data.",
+ "export_scope": {
+  "works": 9,
+  "editions": 17,
+  "persons": 11,
+  "lineage_edges": 26,
+  "versions": 20,
+  "passages": 12,
+  "topics": 23,
+  "topic_edges": 30,
+  "topic_mentions": 36,
+  "note": "Sample fixture for agent/ tests; mirrors the catalog/export/ contract. Not real catalog data."
+ },
+ "db": {
+  "works": 9,
+  "editions": 17,
+  "persons": 11,
+  "lineage_edges": 26,
+  "versions": 20,
+  "passages": 12,
+  "topics": 23,
+  "topic_edges": 30,
+  "topic_mentions": 36,
+  "works_canonical": 9,
+  "works_provisional": 0,
+  "editions_linked": 17,
+  "editions_duplicates": 1,
+  "sources": 1
+ },
+ "sources": [
+  {
+   "id": "fixture",
+   "name": "Granthakosha fixture",
+   "base_url": null,
+   "kind": "fixture",
+   "license": "sample data",
+   "notes": "Not real catalog data.",
+   "last_harvested_at": "2026-12-24T00:00:00Z",
+   "item_count": 17
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "granthakosha": {
+      "command": "python",
+      "args": [
+        "C:\\Users\\dhruv\\Documents\\granthakosha\\agent\\mcp\\gk_mcp.py",
+        "--backend",
+        "auto"
+      ],
+      "env": {}
+    }
+  }
+}

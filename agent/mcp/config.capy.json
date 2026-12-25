@@ -1,0 +1,13 @@
+{
+  "name": "Granthakosha",
+  "key": "granthakosha",
+  "transport": "stdio",
+  "command": "python",
+  "args": [
+    "C:\\Users\\dhruv\\Documents\\granthakosha\\agent\\mcp\\gk_mcp.py",
+    "--backend",
+    "auto"
+  ],
+  "cwd": "C:\\Users\\dhruv\\Documents\\granthakosha",
+  "env": {}
+}

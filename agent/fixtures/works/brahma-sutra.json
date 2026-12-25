@@ -1,0 +1,264 @@
+{
+ "work": {
+  "id": "brahma-sutra",
+  "title_sa": "ब्रह्मसूत्र",
+  "title_translit": "Brahmasūtra",
+  "title_en": "Brahma Sutra",
+  "aliases": [
+   "Brahmasutras",
+   "Vedanta Sutra",
+   "Brahma Sutras"
+  ],
+  "category": "darshana",
+  "subcategory": "vedanta",
+  "tradition": [
+   "vedic",
+   "vedanta"
+  ],
+  "language": "sanskrit",
+  "script": "devanagari",
+  "period_traditional": "Traditional attribution to Badarayana",
+  "period_scholarly": "c. 400 BCE-400 CE (estimates vary)",
+  "author_id": "badarayana",
+  "parent_work_id": null,
+  "part_of_work_id": null,
+  "description": "Aphorisms systematizing the teachings of the Upanishads (Vedanta).",
+  "status": "canonical",
+  "created_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z"
+ },
+ "editions": [
+  {
+   "id": "sd:doc_z_misc_major_works/brahma_suutra",
+   "work_id": "brahma-sutra",
+   "title": "brahmasUtra",
+   "type": "original",
+   "author_id": null,
+   "editor": null,
+   "publisher": null,
+   "place": null,
+   "year": null,
+   "language": "sa",
+   "script": null,
+   "pages": null,
+   "source": "sanskritdocuments",
+   "source_item_id": "doc_z_misc_major_works/brahma_suutra",
+   "source_url": "https://sanskritdocuments.org/doc_z_misc_major_works/brahma_suutra.html",
+   "download_url": null,
+   "text_url": "https://sanskritdocuments.org/doc_z_misc_major_works/brahma_suutra.html",
+   "file_sha256": null,
+   "file_size": null,
+   "license": null,
+   "rights": null,
+   "quality": "unknown",
+   "quality_notes": null,
+   "duplicate_of": null,
+   "harvested_at": "2026-12-24T00:00:00Z",
+   "metadata_json": "{\"source\": \"sanskritdocuments.org\", \"path\": \"doc_z_misc_major_works/brahma_suutra\"}"
+  }
+ ],
+ "versions": [
+  {
+   "id": "ve-fixture-017",
+   "work_id": "brahma-sutra",
+   "edition_id": null,
+   "seq": 1,
+   "date_label": "c. 400 BCE-400 CE (estimates vary)",
+   "date_start": "-400",
+   "date_end": "400",
+   "event": "composed",
+   "actor_id": "badarayana",
+   "notes": "Aphorisms attributed to Badarayana.",
+   "source_url": "https://en.wikipedia.org/wiki/Brahma_Sutras"
+  },
+  {
+   "id": "ve-fixture-018",
+   "work_id": "brahma-sutra",
+   "edition_id": null,
+   "seq": 2,
+   "date_label": "c. 8th c. CE",
+   "date_start": "700",
+   "date_end": "800",
+   "event": "commented",
+   "actor_id": "shankara",
+   "notes": "Commentary by Adi Shankara.",
+   "source_url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+  }
+ ],
+ "lineage": [
+  {
+   "id": "le-fixture-014",
+   "from_type": "work",
+   "from_id": "brahma-sutra",
+   "to_type": "person",
+   "to_id": "badarayana",
+   "relation": "authored_by",
+   "evidence_edition_id": null,
+   "evidence_quote": "Traditional attribution of the Brahma Sutras to Badarayana.",
+   "source_url": "https://en.wikipedia.org/wiki/Brahma_Sutras",
+   "confidence": "high"
+  },
+  {
+   "id": "le-fixture-018",
+   "from_type": "work",
+   "from_id": "brahma-sutra-bhashya-shankara",
+   "to_type": "work",
+   "to_id": "brahma-sutra",
+   "relation": "commentary_on",
+   "evidence_edition_id": null,
+   "evidence_quote": "Brahmasutrabhashya is a commentary on the Brahma Sutra.",
+   "source_url": "https://en.wikipedia.org/wiki/Adi_Shankara",
+   "confidence": "high"
+  },
+  {
+   "id": "le-fixture-020",
+   "from_type": "work",
+   "from_id": "brahma-sutra",
+   "to_type": "work",
+   "to_id": "isha-upanishad",
+   "relation": "cites",
+   "evidence_edition_id": null,
+   "evidence_quote": "The Brahma Sutras cite and interpret the Isha Upanishad.",
+   "source_url": "https://en.wikipedia.org/wiki/Brahma_Sutras",
+   "confidence": "medium"
+  },
+  {
+   "id": "le-fixture-025",
+   "from_type": "work",
+   "from_id": "brahma-sutra",
+   "to_type": "person",
+   "to_id": "shankara",
+   "relation": "commented_by",
+   "evidence_edition_id": null,
+   "evidence_quote": "Adi Shankara wrote a commentary on the Brahma Sutra.",
+   "source_url": "https://en.wikipedia.org/wiki/Adi_Shankara",
+   "confidence": "high"
+  },
+  {
+   "id": "le-fixture-026",
+   "from_type": "work",
+   "from_id": "brahma-sutra",
+   "to_type": "person",
+   "to_id": "ramanuja",
+   "relation": "commented_by",
+   "evidence_edition_id": null,
+   "evidence_quote": "Ramanuja wrote the Sri Bhashya on the Brahma Sutra.",
+   "source_url": "https://en.wikipedia.org/wiki/Ramanuja",
+   "confidence": "high"
+  }
+ ],
+ "persons": [
+  {
+   "id": "badarayana",
+   "name": "Badarayana",
+   "aliases": [
+    "Bādarāyaṇa",
+    "बादरायण"
+   ],
+   "roles": [
+    "author",
+    "rishi"
+   ],
+   "dates": "traditional; historical dates unknown",
+   "tradition": "vedanta",
+   "bio": "Traditional author of the Brahma Sutras, often identified with Vyasa.",
+   "guru_ids": [],
+   "shishya_ids": [],
+   "source_url": "https://en.wikipedia.org/wiki/Brahma_Sutras"
+  },
+  {
+   "id": "ramanuja",
+   "name": "Ramanuja",
+   "aliases": [
+    "Rāmānuja",
+    "Rāmānujācārya",
+    "रामानुज"
+   ],
+   "roles": [
+    "acharya",
+    "author",
+    "commentator",
+    "guru"
+   ],
+   "dates": "c. 1017-1137 CE (traditional)",
+   "tradition": "vedanta, vishishtadvaita, vaishnava",
+   "bio": "Founder of Vishishtadvaita Vedanta and author of the Sri Bhashya, Vedarthasangraha, and Gita Bhashya.",
+   "guru_ids": [
+    "yamunacharya"
+   ],
+   "shishya_ids": [
+    "kuresha",
+    "pillai-lokacharya"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Ramanuja"
+  },
+  {
+   "id": "shankara",
+   "name": "Adi Shankara",
+   "aliases": [
+    "Śaṅkara",
+    "Śaṅkarācārya",
+    "Adi Shankaracharya",
+    "शङ्कर"
+   ],
+   "roles": [
+    "acharya",
+    "author",
+    "commentator",
+    "guru"
+   ],
+   "dates": "c. 788-820 CE (traditional); scholarly c. 700-750 CE",
+   "tradition": "vedanta, advaita, smarta",
+   "bio": "Founder of the Advaita Vedanta school and commentator on the Brahma Sutras, Bhagavad Gita, and principal Upanishads.",
+   "guru_ids": [
+    "govinda-bhagavatpada"
+   ],
+   "shishya_ids": [
+    "sureshvara",
+    "padmapada",
+    "hastamalaka",
+    "totaka"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+  }
+ ],
+ "passages": [
+  {
+   "id": "p-fixture-0009",
+   "edition_id": "sd:doc_z_misc_major_works/brahma_suutra",
+   "work_id": "brahma-sutra",
+   "location": "1.1.1",
+   "text": "अथातो ब्रह्मजिज्ञासा ॥ १.१.१॥",
+   "lang": "sa",
+   "translation": "Now, therefore, the inquiry into Brahman.",
+   "translation_lang": "en",
+   "source_url": "https://sanskritdocuments.org/doc_z_misc_major_works/brahma_suutra.html"
+  },
+  {
+   "id": "p-fixture-0010",
+   "edition_id": "sd:doc_z_misc_major_works/brahma_suutra",
+   "work_id": "brahma-sutra",
+   "location": "1.1.2",
+   "text": "जन्माद्यस्य यतः ॥ १.१.२॥",
+   "lang": "sa",
+   "translation": "That from which the origin, etc., of this world proceeds.",
+   "translation_lang": "en",
+   "source_url": "https://sanskritdocuments.org/doc_z_misc_major_works/brahma_suutra.html"
+  }
+ ],
+ "passages_total": 2,
+ "topics": [
+  {
+   "topic_id": "vedanta",
+   "count": 3
+  },
+  {
+   "topic_id": "brahman",
+   "count": 2
+  },
+  {
+   "topic_id": "brahma-sutra",
+   "count": 1
+  }
+ ]
+}

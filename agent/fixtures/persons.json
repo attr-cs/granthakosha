@@ -1,0 +1,249 @@
+[
+ {
+  "id": "vyasa",
+  "name": "Vyasa",
+  "aliases": [
+   "Vedavyasa",
+   "Krishna Dvaipayana",
+   "Kṛṣṇadvaipāyana",
+   "व्यास",
+   "वेदव्यास"
+  ],
+  "roles": [
+   "author",
+   "commentator",
+   "compiler",
+   "rishi"
+  ],
+  "dates": "traditional; historical dates unknown",
+  "tradition": "vedic, hindu",
+  "bio": "Traditional compiler of the Vedas, author of the Mahabharata and the Puranas, and traditional author of the Brahma Sutras.",
+  "guru_ids": [
+   "parashara"
+  ],
+  "shishya_ids": [
+   "shuka",
+   "jaimini"
+  ],
+  "source_url": "https://en.wikipedia.org/wiki/Vyasa"
+ },
+ {
+  "id": "parashara",
+  "name": "Parashara",
+  "aliases": [
+   "Parāśara",
+   "पराशर"
+  ],
+  "roles": [
+   "author",
+   "rishi"
+  ],
+  "dates": "traditional; historical dates unknown",
+  "tradition": "vedic, hindu",
+  "bio": "Vedic rishi, father of Vyasa, and traditional author of the Vishnu Purana and Parashara Smriti.",
+  "guru_ids": [],
+  "shishya_ids": [
+   "vyasa"
+  ],
+  "source_url": "https://en.wikipedia.org/wiki/Parashara"
+ },
+ {
+  "id": "shuka",
+  "name": "Shuka",
+  "aliases": [
+   "Śuka",
+   "Shukadeva",
+   "शुक"
+  ],
+  "roles": [
+   "rishi"
+  ],
+  "dates": "traditional; historical dates unknown",
+  "tradition": "vedic, vaishnava",
+  "bio": "Son of Vyasa and traditional narrator of the Bhagavata Purana.",
+  "guru_ids": [
+   "vyasa"
+  ],
+  "shishya_ids": [],
+  "source_url": "https://en.wikipedia.org/wiki/Shuka"
+ },
+ {
+  "id": "jaimini",
+  "name": "Jaimini",
+  "aliases": [
+   "Jaimini",
+   "जैमिनि"
+  ],
+  "roles": [
+   "author",
+   "rishi"
+  ],
+  "dates": "traditional; historical dates unknown",
+  "tradition": "mimamsa, vedic",
+  "bio": "Traditional author of the Mimamsa Sutras and, by tradition, a disciple of Vyasa.",
+  "guru_ids": [
+   "vyasa"
+  ],
+  "shishya_ids": [],
+  "source_url": "https://en.wikipedia.org/wiki/Jaimini"
+ },
+ {
+  "id": "patanjali",
+  "name": "Patanjali",
+  "aliases": [
+   "Patañjali",
+   "पतञ्जलि"
+  ],
+  "roles": [
+   "author",
+   "grammarian",
+   "philosopher"
+  ],
+  "dates": "c. 2nd c. BCE (estimates vary)",
+  "tradition": "vedic, vyakarana, yoga",
+  "bio": "Traditional author of the Mahabhashya on Panini and of the Yoga Sutras.",
+  "guru_ids": [],
+  "shishya_ids": [],
+  "source_url": "https://en.wikipedia.org/wiki/Patanjali"
+ },
+ {
+  "id": "shankara",
+  "name": "Adi Shankara",
+  "aliases": [
+   "Śaṅkara",
+   "Śaṅkarācārya",
+   "Adi Shankaracharya",
+   "शङ्कर"
+  ],
+  "roles": [
+   "acharya",
+   "author",
+   "commentator",
+   "guru"
+  ],
+  "dates": "c. 788-820 CE (traditional); scholarly c. 700-750 CE",
+  "tradition": "vedanta, advaita, smarta",
+  "bio": "Founder of the Advaita Vedanta school and commentator on the Brahma Sutras, Bhagavad Gita, and principal Upanishads.",
+  "guru_ids": [
+   "govinda-bhagavatpada"
+  ],
+  "shishya_ids": [
+   "sureshvara",
+   "padmapada",
+   "hastamalaka",
+   "totaka"
+  ],
+  "source_url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+ },
+ {
+  "id": "sureshvara",
+  "name": "Sureshvara",
+  "aliases": [
+   "Sureśvara",
+   "सुरेश्वर"
+  ],
+  "roles": [
+   "acharya",
+   "author",
+   "commentator"
+  ],
+  "dates": "c. 8th-9th c. CE",
+  "tradition": "vedanta, advaita",
+  "bio": "Disciple of Shankara and author of the Naishkarmyasiddhi and other Advaita works.",
+  "guru_ids": [
+   "shankara"
+  ],
+  "shishya_ids": [],
+  "source_url": "https://en.wikipedia.org/wiki/Sureshvara"
+ },
+ {
+  "id": "ramanuja",
+  "name": "Ramanuja",
+  "aliases": [
+   "Rāmānuja",
+   "Rāmānujācārya",
+   "रामानुज"
+  ],
+  "roles": [
+   "acharya",
+   "author",
+   "commentator",
+   "guru"
+  ],
+  "dates": "c. 1017-1137 CE (traditional)",
+  "tradition": "vedanta, vishishtadvaita, vaishnava",
+  "bio": "Founder of Vishishtadvaita Vedanta and author of the Sri Bhashya, Vedarthasangraha, and Gita Bhashya.",
+  "guru_ids": [
+   "yamunacharya"
+  ],
+  "shishya_ids": [
+   "kuresha",
+   "pillai-lokacharya"
+  ],
+  "source_url": "https://en.wikipedia.org/wiki/Ramanuja"
+ },
+ {
+  "id": "yamunacharya",
+  "name": "Yamunacharya",
+  "aliases": [
+   "Yāmunācārya",
+   "Alavandar",
+   "யாமுனாச்சார்யார்"
+  ],
+  "roles": [
+   "acharya",
+   "author",
+   "guru"
+  ],
+  "dates": "c. 966-1038 CE",
+  "tradition": "vaishnava, vishishtadvaita",
+  "bio": "Sri Vaishnava acharya, author of the Stotra Ratna and other works, and guru of Ramanuja.",
+  "guru_ids": [
+   "nathamuni"
+  ],
+  "shishya_ids": [
+   "ramanuja"
+  ],
+  "source_url": "https://en.wikipedia.org/wiki/Yamunacharya"
+ },
+ {
+  "id": "badarayana",
+  "name": "Badarayana",
+  "aliases": [
+   "Bādarāyaṇa",
+   "बादरायण"
+  ],
+  "roles": [
+   "author",
+   "rishi"
+  ],
+  "dates": "traditional; historical dates unknown",
+  "tradition": "vedanta",
+  "bio": "Traditional author of the Brahma Sutras, often identified with Vyasa.",
+  "guru_ids": [],
+  "shishya_ids": [],
+  "source_url": "https://en.wikipedia.org/wiki/Brahma_Sutras"
+ },
+ {
+  "id": "govinda-bhagavatpada",
+  "name": "Govinda Bhagavatpada",
+  "aliases": [
+   "Govindanātha",
+   "गोविन्दभगवत्पाद"
+  ],
+  "roles": [
+   "author",
+   "guru"
+  ],
+  "dates": "c. 7th-8th c. CE (traditional)",
+  "tradition": "vedanta, advaita",
+  "bio": "Traditional guru of Adi Shankara and disciple of Gaudapada.",
+  "guru_ids": [
+   "gaudapada"
+  ],
+  "shishya_ids": [
+   "shankara"
+  ],
+  "source_url": "https://en.wikipedia.org/wiki/Govinda_Bhagavatpada"
+ }
+]

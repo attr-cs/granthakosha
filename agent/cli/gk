@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+DIR="$(cd "$(dirname "$0")" && pwd)"
+if command -v cygpath >/dev/null 2>&1; then
+  DIR="$(cygpath -w "$DIR")"
+fi
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 "$DIR/gk.py" "$@"
+else
+  exec python "$DIR/gk.py" "$@"
+fi

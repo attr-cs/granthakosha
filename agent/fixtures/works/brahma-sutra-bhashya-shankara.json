@@ -1,0 +1,146 @@
+{
+ "work": {
+  "id": "brahma-sutra-bhashya-shankara",
+  "title_sa": "ब्रह्मसूत्रभाष्यम्",
+  "title_translit": "Brahmasūtrabhāṣya",
+  "title_en": "Brahma Sutra Bhashya (Shankara)",
+  "aliases": [
+   "Shankara Brahma Sutra Bhashya",
+   "Brahma Sutra Bhashya"
+  ],
+  "category": "bhashya",
+  "subcategory": "brahma-sutra",
+  "tradition": [
+   "vedanta",
+   "advaita"
+  ],
+  "language": "sanskrit",
+  "script": "devanagari",
+  "period_traditional": "c. 8th c. CE",
+  "period_scholarly": "c. 700-750 CE",
+  "author_id": "shankara",
+  "parent_work_id": "brahma-sutra",
+  "part_of_work_id": null,
+  "description": "Advaita commentary on the Brahma Sutra by Adi Shankara.",
+  "status": "canonical",
+  "created_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z"
+ },
+ "editions": [],
+ "versions": [
+  {
+   "id": "ve-fixture-019",
+   "work_id": "brahma-sutra-bhashya-shankara",
+   "edition_id": null,
+   "seq": 1,
+   "date_label": "c. 8th c. CE",
+   "date_start": "700",
+   "date_end": "750",
+   "event": "composed",
+   "actor_id": "shankara",
+   "notes": "Advaita commentary on the Brahma Sutra by Adi Shankara.",
+   "source_url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+  }
+ ],
+ "lineage": [
+  {
+   "id": "le-fixture-016",
+   "from_type": "work",
+   "from_id": "brahma-sutra-bhashya-shankara",
+   "to_type": "person",
+   "to_id": "shankara",
+   "relation": "authored_by",
+   "evidence_edition_id": null,
+   "evidence_quote": "Adi Shankara is the author of the Brahmasutrabhashya.",
+   "source_url": "https://en.wikipedia.org/wiki/Adi_Shankara",
+   "confidence": "high"
+  },
+  {
+   "id": "le-fixture-018",
+   "from_type": "work",
+   "from_id": "brahma-sutra-bhashya-shankara",
+   "to_type": "work",
+   "to_id": "brahma-sutra",
+   "relation": "commentary_on",
+   "evidence_edition_id": null,
+   "evidence_quote": "Brahmasutrabhashya is a commentary on the Brahma Sutra.",
+   "source_url": "https://en.wikipedia.org/wiki/Adi_Shankara",
+   "confidence": "high"
+  },
+  {
+   "id": "le-fixture-021",
+   "from_type": "work",
+   "from_id": "brahma-sutra-bhashya-shankara",
+   "to_type": "work",
+   "to_id": "isha-upanishad",
+   "relation": "cites",
+   "evidence_edition_id": null,
+   "evidence_quote": "The Brahmasutrabhashya cites the Isha Upanishad.",
+   "source_url": "https://en.wikipedia.org/wiki/Adi_Shankara",
+   "confidence": "medium"
+  },
+  {
+   "id": "le-fixture-022",
+   "from_type": "work",
+   "from_id": "brahma-sutra-bhashya-shankara",
+   "to_type": "work",
+   "to_id": "bhagavad-gita",
+   "relation": "cites",
+   "evidence_edition_id": null,
+   "evidence_quote": "The Brahmasutrabhashya cites the Bhagavad Gita.",
+   "source_url": "https://en.wikipedia.org/wiki/Adi_Shankara",
+   "confidence": "medium"
+  }
+ ],
+ "persons": [
+  {
+   "id": "shankara",
+   "name": "Adi Shankara",
+   "aliases": [
+    "Śaṅkara",
+    "Śaṅkarācārya",
+    "Adi Shankaracharya",
+    "शङ्कर"
+   ],
+   "roles": [
+    "acharya",
+    "author",
+    "commentator",
+    "guru"
+   ],
+   "dates": "c. 788-820 CE (traditional); scholarly c. 700-750 CE",
+   "tradition": "vedanta, advaita, smarta",
+   "bio": "Founder of the Advaita Vedanta school and commentator on the Brahma Sutras, Bhagavad Gita, and principal Upanishads.",
+   "guru_ids": [
+    "govinda-bhagavatpada"
+   ],
+   "shishya_ids": [
+    "sureshvara",
+    "padmapada",
+    "hastamalaka",
+    "totaka"
+   ],
+   "source_url": "https://en.wikipedia.org/wiki/Adi_Shankara"
+  }
+ ],
+ "passages": [],
+ "passages_total": 0,
+ "topics": [
+  {
+   "topic_id": "vedanta",
+   "count": 2
+  },
+  {
+   "topic_id": "brahman",
+   "count": 2
+  },
+  {
+   "topic_id": "maya",
+   "count": 1
+  },
+  {
+   "topic_id": "brahma-sutra",
+   "count": 1
+  }
+ ]
+}

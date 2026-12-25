@@ -1,0 +1,151 @@
+{
+ "work": {
+  "id": "devi-mahatmya",
+  "title_sa": "देवीमाहात्म्यम्",
+  "title_translit": "Devīmāhātmya",
+  "title_en": "Devi Mahatmya",
+  "aliases": [
+   "Durga Saptashati",
+   "Chandi Path",
+   "Devī Māhātmya",
+   "दुर्गासप्तशती"
+  ],
+  "category": "tantra-agama",
+  "subcategory": "shakta",
+  "tradition": [
+   "shakta",
+   "hindu"
+  ],
+  "language": "sanskrit",
+  "script": "devanagari",
+  "period_traditional": "Part of the Markandeya Purana",
+  "period_scholarly": "c. 5th-6th c. CE (estimates vary)",
+  "author_id": null,
+  "parent_work_id": null,
+  "part_of_work_id": null,
+  "description": "Hymn to the Goddess (Durga) in 700 verses, from the Markandeya Purana.",
+  "status": "canonical",
+  "created_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z"
+ },
+ "editions": [
+  {
+   "id": "ia:in.ernet.dli.2015.311763",
+   "work_id": "devi-mahatmya",
+   "title": "Durgasaptashati",
+   "type": "original",
+   "author_id": null,
+   "editor": null,
+   "publisher": null,
+   "place": null,
+   "year": "1890",
+   "language": "sa",
+   "script": null,
+   "pages": null,
+   "source": "internet_archive",
+   "source_item_id": "in.ernet.dli.2015.311763",
+   "source_url": "https://archive.org/details/in.ernet.dli.2015.311763",
+   "download_url": "https://archive.org/download/in.ernet.dli.2015.311763",
+   "text_url": "https://archive.org/download/in.ernet.dli.2015.311763/in.ernet.dli.2015.311763_djvu.txt",
+   "file_sha256": null,
+   "file_size": 51721217,
+   "license": null,
+   "rights": null,
+   "quality": "unknown",
+   "quality_notes": null,
+   "duplicate_of": null,
+   "harvested_at": "2026-12-24T00:00:00Z",
+   "metadata_json": "{\"identifier\": \"in.ernet.dli.2015.311763\", \"title\": \"Durgasaptashati\", \"year\": \"1890\"}"
+  },
+  {
+   "id": "sd:doc_devii/durga700",
+   "work_id": "devi-mahatmya",
+   "title": "devI mAhAtmyam or durgAsaptashatI",
+   "type": "original",
+   "author_id": null,
+   "editor": null,
+   "publisher": null,
+   "place": null,
+   "year": null,
+   "language": "sa",
+   "script": null,
+   "pages": null,
+   "source": "sanskritdocuments",
+   "source_item_id": "doc_devii/durga700",
+   "source_url": "https://sanskritdocuments.org/doc_devii/durga700.html",
+   "download_url": null,
+   "text_url": "https://sanskritdocuments.org/doc_devii/durga700.html",
+   "file_sha256": null,
+   "file_size": null,
+   "license": null,
+   "rights": null,
+   "quality": "unknown",
+   "quality_notes": null,
+   "duplicate_of": null,
+   "harvested_at": "2026-12-24T00:00:00Z",
+   "metadata_json": "{\"source\": \"sanskritdocuments.org\", \"path\": \"doc_devii/durga700\"}"
+  }
+ ],
+ "versions": [
+  {
+   "id": "ve-fixture-015",
+   "work_id": "devi-mahatmya",
+   "edition_id": null,
+   "seq": 1,
+   "date_label": "c. 5th-6th c. CE (estimates vary)",
+   "date_start": "400",
+   "date_end": "600",
+   "event": "composed",
+   "actor_id": null,
+   "notes": "700 verses from the Markandeya Purana.",
+   "source_url": "https://en.wikipedia.org/wiki/Devi_Mahatmya"
+  },
+  {
+   "id": "ve-fixture-016",
+   "work_id": "devi-mahatmya",
+   "edition_id": "ia:in.ernet.dli.2015.311763",
+   "seq": 2,
+   "date_label": "1890",
+   "date_start": "1890",
+   "date_end": "1890",
+   "event": "printed",
+   "actor_id": null,
+   "notes": "Printed edition scanned by the Digital Library of India.",
+   "source_url": "https://archive.org/details/in.ernet.dli.2015.311763"
+  }
+ ],
+ "lineage": [],
+ "persons": [],
+ "passages": [
+  {
+   "id": "p-fixture-0008",
+   "edition_id": "sd:doc_devii/durga700",
+   "work_id": "devi-mahatmya",
+   "location": "§27",
+   "text": "अतिसौम्यातिरौद्रायै नतास्तस्यै नमो नमः ।\nनमो जगत्प्रतिष्ठायै देव्यै कृत्यै नमो नमः ॥ १३॥\n\nया देवी सर्वभूतेषु विष्णुमायेति शब्दिता ।\nनमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥ १४-१६॥",
+   "lang": "sa",
+   "translation": "Salutations to the Goddess who is present in all beings as Vishnu's maya; salutations to her again and again.",
+   "translation_lang": "en",
+   "source_url": "https://sanskritdocuments.org/doc_devii/durga700.html"
+  }
+ ],
+ "passages_total": 1,
+ "topics": [
+  {
+   "topic_id": "durga",
+   "count": 3
+  },
+  {
+   "topic_id": "shakti",
+   "count": 2
+  },
+  {
+   "topic_id": "mantra",
+   "count": 1
+  },
+  {
+   "topic_id": "devi-mahatmya",
+   "count": 1
+  }
+ ]
+}

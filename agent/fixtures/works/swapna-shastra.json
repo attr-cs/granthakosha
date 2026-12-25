@@ -1,0 +1,149 @@
+{
+ "work": {
+  "id": "swapna-shastra",
+  "title_sa": "स्वप्नशास्त्र",
+  "title_translit": "Svapnaśāstra",
+  "title_en": "Swapna Shastra",
+  "aliases": [
+   "Svapna Shastra",
+   "Dream Science",
+   "स्वप्न शास्त्र"
+  ],
+  "category": "other",
+  "subcategory": "esoteric",
+  "tradition": [
+   "hindu"
+  ],
+  "language": "sanskrit",
+  "script": "devanagari",
+  "period_traditional": "Medieval (traditional attribution)",
+  "period_scholarly": "dates uncertain",
+  "author_id": null,
+  "parent_work_id": null,
+  "part_of_work_id": null,
+  "description": "Classical treatise on dreams (svapna): their causes, omens, and interpretation.",
+  "status": "canonical",
+  "created_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z"
+ },
+ "editions": [
+  {
+   "id": "fixture:swapna-shastra-sample",
+   "work_id": "swapna-shastra",
+   "title": "Swapna Shastra — sample OCR scan (fixture)",
+   "type": "original",
+   "author_id": null,
+   "editor": null,
+   "publisher": null,
+   "place": null,
+   "year": null,
+   "language": "sa",
+   "script": null,
+   "pages": null,
+   "source": "fixture",
+   "source_item_id": "swapna-shastra-sample",
+   "source_url": null,
+   "download_url": null,
+   "text_url": null,
+   "file_sha256": null,
+   "file_size": null,
+   "license": null,
+   "rights": null,
+   "quality": "low_ocr",
+   "quality_notes": "Fixture sample: flagged low_ocr to exercise quality fields.",
+   "duplicate_of": null,
+   "harvested_at": "2026-12-24T00:00:00Z",
+   "metadata_json": "{\"note\": \"fixture-only edition; not a real scan\"}"
+  },
+  {
+   "id": "fixture:swapna-shastra-duplicate",
+   "work_id": "swapna-shastra",
+   "title": "Swapna Shastra — duplicate copy (fixture)",
+   "type": "original",
+   "author_id": null,
+   "editor": null,
+   "publisher": null,
+   "place": null,
+   "year": null,
+   "language": "sa",
+   "script": null,
+   "pages": null,
+   "source": "fixture",
+   "source_item_id": "swapna-shastra-duplicate",
+   "source_url": null,
+   "download_url": null,
+   "text_url": null,
+   "file_sha256": null,
+   "file_size": null,
+   "license": null,
+   "rights": null,
+   "quality": "unknown",
+   "quality_notes": null,
+   "duplicate_of": "fixture:swapna-shastra-sample",
+   "harvested_at": "2026-12-24T00:00:00Z",
+   "metadata_json": "{\"note\": \"fixture-only duplicate of fixture:swapna-shastra-sample\"}"
+  }
+ ],
+ "versions": [
+  {
+   "id": "ve-fixture-001",
+   "work_id": "swapna-shastra",
+   "edition_id": null,
+   "seq": 1,
+   "date_label": "Medieval (traditional attribution)",
+   "date_start": null,
+   "date_end": null,
+   "event": "composed",
+   "actor_id": null,
+   "notes": "Traditional treatise on dreams and omens; date and author unknown.",
+   "source_url": null
+  },
+  {
+   "id": "ve-fixture-002",
+   "work_id": "swapna-shastra",
+   "edition_id": "fixture:swapna-shastra-sample",
+   "seq": 2,
+   "date_label": "2026",
+   "date_start": null,
+   "date_end": null,
+   "event": "scanned",
+   "actor_id": null,
+   "notes": "Fixture sample scan flagged low_ocr.",
+   "source_url": null
+  }
+ ],
+ "lineage": [],
+ "persons": [],
+ "passages": [
+  {
+   "id": "p-fixture-0012",
+   "edition_id": "fixture:swapna-shastra-sample",
+   "work_id": "swapna-shastra",
+   "location": "p. 1",
+   "text": "Sample fixture passage for Svapnaśāstra: dreams (svapna) are read as signs (nimitta) alongside omens, and are classified as auspicious, inauspicious, or mixed.",
+   "lang": "en",
+   "translation": null,
+   "translation_lang": null,
+   "source_url": null
+  }
+ ],
+ "passages_total": 1,
+ "topics": [
+  {
+   "topic_id": "dreams",
+   "count": 3
+  },
+  {
+   "topic_id": "subconsciousness",
+   "count": 2
+  },
+  {
+   "topic_id": "divination",
+   "count": 2
+  },
+  {
+   "topic_id": "omens",
+   "count": 2
+  }
+ ]
+}
