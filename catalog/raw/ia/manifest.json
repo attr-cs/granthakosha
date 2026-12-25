@@ -1,22 +1,17 @@
 {
  "source": "internet_archive",
- "generated_at": "2026-12-25T06:46:30Z",
- "count": 557292,
- "bytes": 552894518,
- "files": {
-  "items_dedup.jsonl": "deduplicated unique items (used by normalize.py)",
-  "items.jsonl": "raw append log (may contain duplicate re-fetches)",
-  "state.json": "per-leaf cursor state"
- },
+ "generated_at": "2026-12-25T07:55:00Z",
+ "count": 1035032,
+ "bytes": 1097809456,
+ "leaves": 130,
+ "leaves_done": 130,
  "queries": [
   "collection:JaiGyan AND NOT identifier:in.gazette*",
   "collection:digitallibraryindia AND NOT collection:JaiGyan",
-  "Hindu subject query outside JaiGyan",
-  "language:san outside JaiGyan"
+  "(subject:(hinduism OR vedas OR vedic OR upanishad OR upanishads OR purana OR puranas OR tantra OR ramayana OR mahabharata OR sanskrit OR shaivism OR vaishnavism OR shaktism OR smriti OR stotra OR bhashya) OR language:san) AND NOT collection:JaiGyan",
+  "language:san AND NOT collection:JaiGyan"
  ],
- "excluded": [
-  "identifier:in.gazette* (~846k government gazette issues)",
-  "identifier:in.gov.* (government gazettes/reports/IGNCA docs)"
- ],
- "notes": "Internet Archive metadata via services/search/v1/scrape; 12-field fast set (description omitted for speed); raw item kept in metadata.raw"
+ "notes": "Internet Archive metadata via services/search/v1/scrape; excludes identifier:in.gazette* and identifier:in.gov.* (government gazettes/reports, out of scope); items.jsonl is the deduplicated unique-item file (1,035,032 items); raw item kept in metadata.raw",
+ "raw_lines": 3934251,
+ "deduped": true
 }

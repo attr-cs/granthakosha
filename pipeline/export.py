@@ -25,7 +25,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import CATALOG, EXPORT, ROOT, get_db, now_iso, save_json  # noqa: E402
+from common import CATALOG, EXPORT, ROOT, get_db, now_iso, save_json, slugify  # noqa: E402
+from dedupe import GENERIC_NAMES, ORG_RE  # noqa: E402
 
 CORE_PATTERNS = [
     ("bhagavad-gita", ["bhagavad gita", "bhagavadgita", "bhagavad-gita", "bhagwad gita", "srimad bhagavad gita", "gita"]),
@@ -107,6 +108,56 @@ def person_row(r: dict) -> dict:
     for k in ("aliases", "roles", "guru_ids", "shishya_ids"):
         d[k] = parse_json_field(d.get(k), [])
     return d
+
+
+JUNK_PERSON_RE = re.compile(
+    r"\b(not available|traditional|attribution|vidyapith|vishwavidyalaya|gmail|yahoo|rediff|hotmail|outlook|"
+    r"satyam|digital library|internet archive|archive\.org|unknown|anonymous|various|compiler|publisher|"
+    r"editor|translator|author|museum|library|press|trust|society|institute|university|college|school|"
+    r"department|government|committee|board|academy|mission|ashram|math|mutt|temple|parishad|samiti|sabha|"
+    r"sahitya|prachar|vidyalaya|mahavidyalaya|steam|printing|works|house|bros|brothers|company|limited|ltd)\b",
+    re.I,
+)
+
+
+def clean_person_name(name: str | None) -> str:
+    if not name:
+        return ""
+    name = re.sub(r"&nbsp;?", " ", name)
+    name = re.sub(r"&amp;", "&", name)
+    name = re.sub(r"\s+", " ", name).strip(" .,:;-")
+    return name
+
+
+def person_ok(name: str | None) -> bool:
+    name = clean_person_name(name)
+    if len(name) < 3 or len(name) > 70:
+        return False
+    if not re.search(r"[A-Za-z\u0900-\u097f]", name):
+        return False
+    if re.search(r"\d", name):
+        return False
+    low = name.lower()
+    if low in GENERIC_NAMES:
+        return False
+    if ORG_RE.search(name) or JUNK_PERSON_RE.search(name):
+        return False
+    if len(low.split()) > 6:
+        return False
+    return True
+
+
+def split_person_names(name: str | None) -> list[str]:
+    name = clean_person_name(name)
+    if not name:
+        return []
+    parts = re.split(r"\s*;\s*|\s+and\s+|\s*&\s*", name)
+    out: list[str] = []
+    for p in parts:
+        p = clean_person_name(p)
+        if p and person_ok(p) and p not in out:
+            out.append(p)
+    return out
 
 
 def write_json(path: Path, obj) -> None:
@@ -253,51 +304,133 @@ def main() -> int:
     print(f"selected passages: {len(selected_passages):,} across {len(passages_by_work):,} works ({time.time()-t0:.0f}s)", flush=True)
 
     # ---------- Persons ----------
-    canon_person_ids = {r["id"] for r in conn.execute("SELECT id FROM persons")}
-    person_ids = set()
-    for w in selected_works:
-        if works_all[w].get("author_id"):
-            person_ids.add(works_all[w]["author_id"])
+    # Curated canon persons + filtered lineage persons (data/lineage-extracted/persons.jsonl)
+    # + authors referenced by exported works/editions that pass the junk blocklist.
+    canon_person_ids: set[str] = set()
+    canon_yaml = ROOT / "data" / "canon" / "persons.yaml"
+    if canon_yaml.exists():
+        try:
+            import yaml  # type: ignore
+            cy = yaml.safe_load(canon_yaml.read_text(encoding="utf-8")) or {}
+            canon_person_ids = {p["id"] for p in (cy.get("persons") or []) if p.get("id")}
+        except Exception as e:  # noqa: BLE001
+            print(f"  WARN canon persons: {e}")
+    all_persons = {r["id"]: dict(r) for r in conn.execute("SELECT * FROM persons")}
+    persons_by_id: dict[str, dict] = {}
+    for pid in sorted(canon_person_ids):
+        if pid in all_persons:
+            persons_by_id[pid] = person_row(all_persons[pid])
+    lin_person_count = 0
+    lin_persons_path = ROOT / "data" / "lineage-extracted" / "persons.jsonl"
+    if lin_persons_path.exists():
+        for line in lin_persons_path.open("r", encoding="utf-8", errors="replace"):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                d = json.loads(line)
+            except Exception:
+                continue
+            if d.get("person_quality") in ("junk", "low", "rejected", "bad", "invalid"):
+                continue
+            name = clean_person_name(d.get("name"))
+            if not person_ok(name):
+                continue
+            pid = d.get("canon_id") or d.get("key") or slugify(name, 60)
+            if pid in persons_by_id:
+                continue
+            persons_by_id[pid] = {
+                "id": pid, "name": name, "aliases": [], "roles": d.get("roles") or [],
+                "dates": None, "tradition": None, "bio": None, "guru_ids": [], "shishya_ids": [],
+                "source_url": (d.get("sample_source_urls") or [None])[0],
+                "person_quality": d.get("person_quality"),
+                "lineage_edges": d.get("total"),
+            }
+            lin_person_count += 1
+    # authors referenced by exported works/editions (filtered + split multi-name strings)
+    person_remap: dict[str, str | None] = {}
+    ref_author_ids = set()
+    for wid in selected_works:
+        if works_all[wid].get("author_id"):
+            ref_author_ids.add(works_all[wid]["author_id"])
     for e in selected_editions.values():
         if e.get("author_id"):
-            person_ids.add(e["author_id"])
-    # canon persons + persons referenced by exported works/editions (cap for site build)
-    all_persons = {r["id"]: dict(r) for r in conn.execute("SELECT * FROM persons")}
-    # add persons referenced by canon lineage edges touching exported works
-    for r in conn.execute("SELECT from_type, from_id, to_type, to_id FROM lineage_edges"):
-        if r["from_type"] == "person" and r["to_type"] == "work" and r["to_id"] in selected_works:
-            person_ids.add(r["from_id"])
-        if r["to_type"] == "person" and r["from_type"] == "work" and r["from_id"] in selected_works:
-            person_ids.add(r["to_id"])
-    person_ids |= canon_person_ids
-    # rank: canon persons first, then persons with works/editions, then name
-    work_authors = {works_all[w].get("author_id") for w in selected_works if works_all[w].get("author_id")}
-    ed_authors = {e.get("author_id") for e in selected_editions.values() if e.get("author_id")}
-    ranked_pids = sorted(
-        [p for p in person_ids if p in all_persons],
-        key=lambda p: (0 if p in canon_person_ids else 1, 0 if (p in work_authors or p in ed_authors) else 1, all_persons[p]["name"] or p),
+            ref_author_ids.add(e["author_id"])
+    added_ref = 0
+    for aid in sorted(ref_author_ids):
+        if aid in persons_by_id:
+            continue
+        rec = all_persons.get(aid)
+        if not rec:
+            person_remap[aid] = None
+            continue
+        names = split_person_names(rec.get("name"))
+        if not names:
+            person_remap[aid] = None
+            continue
+        first_id = None
+        for nm in names:
+            pid = slugify(nm, 60)
+            if pid in persons_by_id and persons_by_id[pid]["name"].lower() != nm.lower():
+                base, n = pid, 2
+                while pid in persons_by_id:
+                    pid = f"{base}-{n}"
+                    n += 1
+            if pid not in persons_by_id:
+                persons_by_id[pid] = {
+                    "id": pid, "name": nm, "aliases": [],
+                    "roles": parse_json_field(rec.get("roles"), []),
+                    "dates": None, "tradition": None, "bio": None, "guru_ids": [], "shishya_ids": [],
+                    "source_url": None, "person_quality": "metadata",
+                }
+                added_ref += 1
+            if first_id is None:
+                first_id = pid
+        person_remap[aid] = first_id
+    person_ids = set(persons_by_id)
+    persons = sorted(
+        persons_by_id.values(),
+        key=lambda p: (0 if p["id"] in canon_person_ids else 1, p["name"] or p["id"]),
     )
-    max_persons = 4000
-    ranked_pids = ranked_pids[:max_persons]
-    person_ids = set(ranked_pids)
-    persons = [person_row(all_persons[p]) for p in ranked_pids]
-    print(f"persons: {len(persons):,} (candidates {len(all_persons):,})", flush=True)
+    print(f"persons: {len(persons):,} (canon {len(canon_person_ids & person_ids):,}, lineage {lin_person_count:,}, metadata {added_ref:,})", flush=True)
+
+    def map_author(rec: dict) -> dict:
+        aid = rec.get("author_id")
+        if aid and aid not in person_ids:
+            rec["author_id"] = person_remap.get(aid)
+        return rec
 
     # ---------- Lineage ----------
+    # Keep only edges whose endpoints are all exported (works in selected_works, persons in person_ids);
+    # translation edges are kept when their target work is exported.
     lineage = []
     for r in conn.execute("SELECT * FROM lineage_edges"):
         d = dict(r)
-        ok = False
-        if d["from_type"] == "work" and d["from_id"] in selected_works:
-            ok = True
-        if d["to_type"] == "work" and d["to_id"] in selected_works:
-            ok = True
-        if d["from_type"] == "person" and d["from_id"] in person_ids:
-            ok = True
-        if d["to_type"] == "person" and d["to_id"] in person_ids:
-            ok = True
-        if ok:
-            lineage.append(d)
+        if d["from_type"] == "person":
+            fid = person_remap.get(d["from_id"], d["from_id"])
+            if fid not in person_ids:
+                continue
+            d["from_id"] = fid
+        elif d["from_type"] == "work":
+            if d["from_id"] not in selected_works:
+                continue
+        elif d["from_type"] == "translation":
+            pass
+        else:
+            continue
+        if d["to_type"] == "person":
+            tid = person_remap.get(d["to_id"], d["to_id"])
+            if tid not in person_ids:
+                continue
+            d["to_id"] = tid
+        elif d["to_type"] == "work":
+            if d["to_id"] not in selected_works:
+                continue
+        elif d["to_type"] == "translation":
+            pass
+        else:
+            continue
+        lineage.append(d)
     print(f"lineage edges: {len(lineage):,}", flush=True)
 
     # ---------- Versions ----------
@@ -358,8 +491,8 @@ def main() -> int:
     print(f"topics: {len(topics):,}, edges: {len(topic_edges):,}, work_topics exported: {len(work_topic_rows):,}, edition_topics exported: {len(edition_topic_rows):,}", flush=True)
 
     # ---------- Write top-level files ----------
-    works_out = [work_row(works_all[wid]) for wid in selected_works]
-    editions_out = [edition_row(e) for e in selected_editions.values()]
+    works_out = [map_author(work_row(works_all[wid])) for wid in selected_works]
+    editions_out = [map_author(edition_row(e)) for e in selected_editions.values()]
     write_json(EXPORT / "works.json", works_out)
     write_json(EXPORT / "editions.json", editions_out)
     write_json(EXPORT / "persons.json", persons)
@@ -390,8 +523,8 @@ def main() -> int:
     for v in versions:
         versions_by_work[v["work_id"]].append(v)
     for wid in selected_works:
-        w = work_row(works_all[wid])
-        eds = [edition_row(e) for e in ed_by_work.get(wid, [])]
+        w = map_author(work_row(works_all[wid]))
+        eds = [map_author(edition_row(e)) for e in ed_by_work.get(wid, [])]
         lin = lineage_by_work.get(wid, [])
         pids = set()
         if w.get("author_id"):
@@ -421,6 +554,7 @@ def main() -> int:
 
     # ---------- Full dump (complete catalog) ----------
     full_dir = EXPORT / "full"
+    full_counts_path = EXPORT / "full_counts.json"
     full_counts = {}
     if not args.no_full:
         full_dir.mkdir(exist_ok=True)
@@ -434,7 +568,13 @@ def main() -> int:
         full_counts["work_topics"] = gzip_jsonl(full_dir / "work_topics.jsonl.gz", (dict(r) for r in conn.execute("SELECT * FROM work_topics")))
         full_counts["edition_topics"] = gzip_jsonl(full_dir / "edition_topics.jsonl.gz", (dict(r) for r in conn.execute("SELECT * FROM edition_topics")))
         full_counts["passages"] = gzip_jsonl(full_dir / "passages.jsonl.gz", (dict(r) for r in conn.execute("SELECT * FROM passages")))
+        save_json(full_counts_path, full_counts)
         print(f"full dump: {full_counts} ({time.time()-t0:.0f}s)", flush=True)
+    elif full_counts_path.exists():
+        try:
+            full_counts = json.loads(full_counts_path.read_text(encoding="utf-8"))
+        except Exception:
+            full_counts = {}
 
     # ---------- Stats ----------
     def count(sql: str) -> int:
@@ -499,15 +639,7 @@ def main() -> int:
                     else:
                         import yaml  # type: ignore
                         d = yaml.safe_load(dp.read_text(encoding="utf-8"))
-                    if isinstance(d, list):
-                        dynasties = d
-                    elif isinstance(d, dict):
-                        for k in ("dynasties", "items"):
-                            if isinstance(d.get(k), list):
-                                dynasties = d[k]
-                                break
-                        else:
-                            dynasties = [dict(v, id=k) if isinstance(v, dict) else {"id": k, "value": v} for k, v in d.items()]
+                    dynasties = d if isinstance(d, (list, dict)) else []
                 except Exception as e:  # noqa: BLE001
                     print(f"  WARN genealogy dynasties: {e}")
                 break

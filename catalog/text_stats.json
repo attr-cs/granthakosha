@@ -1,0 +1,15 @@
+{
+ "at": "2026-12-24T18:55:16Z",
+ "sibling_books_this_run": 5539,
+ "sibling_passages_this_run": 95196,
+ "ia_books_this_run": 0,
+ "ia_passages_this_run": 0,
+ "ia_bytes_raw_this_run": 0,
+ "ia_bytes_gz_this_run": 0,
+ "avg_bytes_per_ia_book_raw": 0,
+ "text_files_ok": 5539,
+ "text_bytes_gz": 66053174,
+ "text_bytes_raw": 301776417,
+ "text_pages": 95196,
+ "passages": 95196
+}

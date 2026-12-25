@@ -584,6 +584,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="", help="comma-separated sources to ingest (default: all)")
     ap.add_argument("--batch", type=int, default=5000)
+    ap.add_argument("--skip-existing", action="store_true", help="skip items whose edition id is already in the DB")
     args = ap.parse_args()
     only = set(x.strip() for x in args.only.split(",") if x.strip())
 
@@ -591,6 +592,10 @@ def main() -> int:
     t0 = time.time()
     counts = {}
     total = 0
+    existing: set[str] = set()
+    if args.skip_existing:
+        existing = {r[0] for r in conn.execute("SELECT id FROM editions")}
+        print(f"skip-existing: {len(existing):,} editions already in DB", flush=True)
 
     def ingest_stream(source: str, path: Path, fn) -> int:
         n = 0
@@ -603,6 +608,11 @@ def main() -> int:
                 item = json.loads(line)
             except Exception:
                 continue
+            if existing:
+                sid = item.get("source_item_id")
+                eid = f"ia:{sid}" if source == "internet_archive" else (str(sid) if sid and ":" in str(sid) else f"{source}:{sid}")
+                if eid in existing:
+                    continue
             try:
                 rec = fn(item)
             except Exception as e:  # noqa: BLE001
