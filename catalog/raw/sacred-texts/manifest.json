@@ -1,0 +1,37 @@
+{
+ "source": "sacred-texts",
+ "generated_at": "2026-12-25T05:53:39Z",
+ "count": 90,
+ "bytes": 32345717,
+ "text_bytes_uncompressed": 96808596,
+ "notes": "Sacred-Texts Hinduism (archive.sacred-texts.com/hin): one item per book; site full-text archives (.txt.gz/.zip) where available, otherwise HTML pages crawled and concatenated with page markers.",
+ "languages": {
+  "en": 85,
+  "sa": 5
+ },
+ "sections": {
+  "Atharva Veda": 2,
+  "Modern Books": 26,
+  "Bhagavad Gita": 4,
+  "Later Texts": 13,
+  "Vedanta": 6,
+  "Puranas": 7,
+  "Abridged Versions": 3,
+  "?": 1,
+  "Upanishads": 4,
+  "Mahabharata": 2,
+  "Other Primary Texts": 12,
+  "The Ramayana": 2,
+  "Rig Veda": 5,
+  "Yajur Veda": 2,
+  "Sama Veda": 1
+ },
+ "source_kind": {
+  "txt.gz": 22,
+  "html": 62,
+  "zip": 6
+ },
+ "quality": {
+  "ok": 90
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "source": "wikisource",
+ "generated_at": "2026-12-25T06:33:11Z",
+ "count": 7179,
+ "bytes": 319393000,
+ "text_bytes_uncompressed": 1530894388,
+ "notes": "Wikisource sa + hi via MediaWiki API; one item per root text; wikitext cleaned to plain text; ProofreadPage transclusions resolved to Page: namespace wikitext.",
+ "by_wiki": {
+  "hi": 253,
+  "sa": 6926
+ },
+ "languages": {
+  "hi": 252,
+  "sa": 6876,
+  "en": 51
+ },
+ "quality": {
+  "ok": 7112,
+  "empty": 29,
+  "partial": 38
+ }
+}
