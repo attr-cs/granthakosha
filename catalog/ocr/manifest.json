@@ -1,32 +1,32 @@
 {
- "updated_at": "2026-12-25T04:23:28Z",
- "processed": 20,
+ "updated_at": "2026-12-25T06:57:57Z",
+ "processed": 60,
  "by_status": {
-  "ok": 17,
-  "low_quality": 1,
-  "broken": 2
+  "ok": 42,
+  "low_quality": 6,
+  "broken": 12
  },
  "by_quality": {
-  "fair": 3,
-  "good": 14,
-  "low": 1,
-  "empty": 2
+  "fair": 6,
+  "good": 36,
+  "low": 6,
+  "empty": 12
  },
  "by_reason": {
-  "low_ocr": 12,
-  "image_only": 6,
-  "broken_candidate": 2
+  "low_ocr": 24,
+  "image_only": 24,
+  "broken_candidate": 12
  },
- "pages_in_processed_books": 3192,
- "ocr_pages": 1298,
- "chars": 2866019,
- "seconds_total": 845.1,
+ "pages_in_processed_books": 10988,
+ "ocr_pages": 4495,
+ "chars": 8832513,
+ "seconds_total": 7761.4,
  "bytes": {
-  "ocr_dir": 2053661,
-  "text_dir": 1063680,
+  "ocr_dir": 4576760,
+  "text_dir": 3492226,
   "meta_dir": 679050,
-  "tmp_dir": 0,
-  "project_root": 4567916864
+  "tmp_dir": 122,
+  "project_root": 10045545055
  },
  "results_path": "catalog\\ocr\\results.jsonl",
  "queue_path": "catalog\\ocr\\queue.jsonl"

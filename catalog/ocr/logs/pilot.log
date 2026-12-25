@@ -40,3 +40,95 @@
 2026-12-25T04:13:51Z [20/20] dli.ministry.19877 | image_only | eng | 3.2 MB | Report of the Banaras Hindu University enquiry Committee
 2026-12-25T04:14:57Z   -> status=ok quality=good pages=46 ocr_pages=12 conf=94.9 cpp=3010.9 dev=0.0 66.02s
 2026-12-25T04:15:10Z pilot done: processed=20 status={'ok': 8, 'low_quality': 10, 'empty': 2} quality={'fair': 3, 'low': 10, 'good': 5, 'empty': 2} ocr_dir=3.0 MB
+2026-12-25T04:42:37Z pilot start: 40 items selected (limit=40, mix=1:10,2:3,3:10,4:15,5:2, max_pages=80, dpi=200)
+2026-12-25T04:42:37Z [1/40] indianarchaeology197374areview_122_o | low_ocr | san | 3.8 MB | Indian Archaeology 1973 74 A Review
+2026-12-25T04:43:24Z   -> status=encrypted quality=none pages=173 ocr_pages=0 conf=None cpp=0.0 dev=0.0 46.92s
+2026-12-25T04:43:37Z [2/40] indianarchaeology197980areview_675_H | low_ocr | san | 5.3 MB | Indian Archaeology 1979 80 A Review
+2026-12-25T04:43:47Z   -> status=encrypted quality=none pages=242 ocr_pages=0 conf=None cpp=0.0 dev=0.0 10.5s
+2026-12-25T04:44:01Z [3/40] in.ernet.dli.2015.340786 | low_ocr | hin | 5.7 MB | Shravakachar (vol - I)
+2026-12-25T04:49:59Z   -> status=ok quality=fair pages=160 ocr_pages=79 conf=69.6 cpp=1149.9 dev=0.885 357.8s
+2026-12-25T04:50:09Z [4/40] in.ernet.dli.2015.476428 | low_ocr | hin | 10.5 MB | Qaroon-i-wasti Main Hindustani Tehzeeb 600 A.c. (1931)
+2026-12-25T04:56:46Z   -> status=low_quality quality=low pages=306 ocr_pages=80 conf=36.0 cpp=621.8 dev=0.201 396.74s
+2026-12-25T04:56:57Z [5/40] in.ernet.dli.2015.344625 | low_ocr | san | 10.6 MB | 1856 Dravya-samgraha; (1917)
+2026-12-25T05:03:05Z   -> status=ok quality=fair pages=324 ocr_pages=73 conf=69.8 cpp=1706.6 dev=0.412 367.86s
+2026-12-25T05:03:21Z [6/40] in.ernet.dli.2015.479563 | low_ocr | hin | 15.3 MB | Loi Ka Tana
+2026-12-25T05:09:10Z   -> status=ok quality=good pages=160 ocr_pages=78 conf=82.8 cpp=1001.7 dev=0.948 349.34s
+2026-12-25T05:09:28Z [7/40] in.ernet.dli.2015.344672 | low_ocr | san | 15.8 MB | The Sacred Books Of The Jainas Vol-5
+2026-12-25T05:19:47Z   -> status=ok quality=good pages=430 ocr_pages=78 conf=82.5 cpp=1655.7 dev=0.177 618.59s
+2026-12-25T05:20:25Z [8/40] indianbuddhismwardera.k.2004mlbdbookmarked_348_c | low_ocr | san | 18.7 MB | Indian Buddhism Warder A. K. 2004 MLBD Book Marked
+2026-12-25T05:23:13Z   -> status=ok quality=good pages=623 ocr_pages=623 conf=None cpp=2347.3 dev=0.0 167.72s
+2026-12-25T05:23:38Z [9/40] in.ernet.dli.2015.340801 | low_ocr | hin | 25.2 MB | Shri Mokshamargaprakash Granth
+2026-12-25T05:35:18Z   -> status=low_quality quality=low pages=516 ocr_pages=79 conf=36.5 cpp=999.3 dev=0.164 699.37s
+2026-12-25T05:35:35Z [10/40] in.ernet.dli.2015.344504 | low_ocr | san | 28.7 MB | Mulachar Pradeep;
+2026-12-25T05:44:44Z   -> status=low_quality quality=low pages=462 ocr_pages=79 conf=42.6 cpp=1123.0 dev=0.301 549.38s
+2026-12-25T05:45:10Z [11/40] masi77indusscripttextsconcordancestablesiravathammahadevan_410_D | image_only | san | 15.7 MB | MASI 77 Indus Script Texts Concordances & Tables Iravatham Mahadevan
+2026-12-25T05:50:05Z   -> status=ok quality=fair pages=843 ocr_pages=80 conf=67.3 cpp=592.4 dev=0.115 294.79s
+2026-12-25T05:50:17Z [12/40] luzacsorientalli14luzauoft_bw_10_T | image_only | san | 27.6 MB | luzacsorientalli14luzauoft_bw
+2026-12-25T05:50:46Z   -> status=ok quality=good pages=436 ocr_pages=436 conf=None cpp=2393.1 dev=0.0 29.91s
+2026-12-25T05:50:57Z [13/40] in.ernet.dli.2015.481312 | image_only | hin | 44.4 MB | 11459
+2026-12-25T05:56:10Z   -> status=low_quality quality=low pages=310 ocr_pages=78 conf=23.1 cpp=389.0 dev=0.099 312.85s
+2026-12-25T05:56:20Z [14/40] in.ernet.dli.2015.380841 | broken_candidate | hin | 1.9 KB | Chitramay Ramayan
+2026-12-25T05:56:25Z   -> status=partial quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 4.91s
+2026-12-25T05:56:35Z [15/40] in.ernet.dli.2015.378909 | broken_candidate | hin | 1.5 KB | Bhatiya Chalchitra Ka Itihaas
+2026-12-25T05:56:42Z   -> status=partial quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 6.48s
+2026-12-25T05:56:52Z [16/40] in.ernet.dli.2015.380169 | broken_candidate | hin | 1.6 KB | Premanjali
+2026-12-25T05:56:58Z   -> status=partial quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 6.12s
+2026-12-25T05:57:08Z [17/40] in.ernet.dli.2015.379987 | broken_candidate | hin | 1.7 KB | Nimad Ke Sant Kavi Sigaji
+2026-12-25T05:57:14Z   -> status=partial quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 6.22s
+2026-12-25T05:57:25Z [18/40] in.ernet.dli.2015.380156 | broken_candidate | hin | 1.7 KB | Prem Geet
+2026-12-25T05:57:32Z   -> status=partial quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 7.22s
+2026-12-25T05:57:47Z [19/40] in.ernet.dli.2015.381405 | broken_candidate | hin | 1.7 KB | Khaali Bharey Haath
+2026-12-25T05:57:53Z   -> status=partial quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 6.79s
+2026-12-25T05:58:05Z [20/40] in.ernet.dli.2015.380333 | broken_candidate | hin | 1.7 KB | Sagar Vijay
+2026-12-25T05:58:11Z   -> status=partial quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 6.22s
+2026-12-25T05:58:22Z [21/40] in.ernet.dli.2015.483546 | broken_candidate | hin | 1.7 KB | Tutate Bandhan
+2026-12-25T05:58:28Z   -> status=partial quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 6.53s
+2026-12-25T05:58:40Z [22/40] in.ernet.dli.2015.378606 | broken_candidate | hin | 1.7 KB | Ankul Anter
+2026-12-25T05:58:46Z   -> status=partial quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 5.86s
+2026-12-25T05:58:58Z [23/40] in.ernet.dli.2015.379725 | broken_candidate | hin | 1.7 KB | Koojan
+2026-12-25T05:59:10Z   -> status=partial quality=empty pages=1 ocr_pages=0 conf=None cpp=0.0 dev=0.0 11.98s
+2026-12-25T05:59:21Z [24/40] dli.ministry.21490 | image_only | eng | 7.5 MB | Report of the Sanskrit College Syllabus Revision Committee, United Pro
+2026-12-25T06:03:20Z   -> status=ok quality=good pages=160 ocr_pages=80 conf=81.8 cpp=2017.2 dev=0.0 238.78s
+2026-12-25T06:03:30Z [25/40] dli.ministry.19878 | image_only | eng | 9.0 MB | Report of the Banaras Hindu University Inquiry Committee, January, Jul
+2026-12-25T06:05:57Z   -> status=ok quality=good pages=239 ocr_pages=80 conf=91.9 cpp=1762.8 dev=0.0 147.4s
+2026-12-25T06:06:08Z [26/40] dli.ministry.19879 | image_only | eng | 10.3 MB | Report of the Banaras Hindu University Inquiry Committee January-July,
+2026-12-25T06:08:53Z   -> status=ok quality=good pages=241 ocr_pages=80 conf=92.0 cpp=1795.2 dev=0.0 165.35s
+2026-12-25T06:09:05Z [27/40] dli.ministry.21679 | image_only | eng | 11.3 MB | Report of the Study Team on Nyaya Panchayats, 1962
+2026-12-25T06:12:08Z   -> status=ok quality=good pages=233 ocr_pages=80 conf=92.8 cpp=2154.6 dev=0.0 183.47s
+2026-12-25T06:12:20Z [28/40] dli.ministry.20721 | image_only | eng | 15.9 MB | Report of the Hindu Religious and Charitable Endowments Committee, Uni
+2026-12-25T06:15:30Z   -> status=ok quality=good pages=316 ocr_pages=79 conf=92.7 cpp=2320.1 dev=0.0 189.75s
+2026-12-25T06:15:42Z [29/40] dli.ministry.21491 | image_only | eng | 24.1 MB | Report of the Sanskrit Commission, 1956 - 1957
+2026-12-25T06:19:55Z   -> status=ok quality=good pages=446 ocr_pages=77 conf=92.3 cpp=2640.8 dev=0.0 252.85s
+2026-12-25T06:20:06Z [30/40] dli.ministry.20722 | image_only | eng | 25.5 MB | Report of the Hindu Religious Endowments Commission 1960-1962
+2026-12-25T06:23:35Z   -> status=ok quality=good pages=528 ocr_pages=80 conf=86.7 cpp=2091.4 dev=0.0 209.56s
+2026-12-25T06:23:48Z [31/40] dli.ministry.21771 | image_only | eng | 552.6 KB | Report of the Text-Books Committee of the Central Advisory Board of Ed
+2026-12-25T06:24:37Z   -> status=ok quality=good pages=10 ocr_pages=10 conf=91.7 cpp=2619.2 dev=0.0 49.14s
+2026-12-25T06:24:49Z [32/40] dli.ministry.21949 | image_only | eng | 793.0 KB | Reports of the  Bengal Boundary Commission and Punjab Boundary Commiss
+2026-12-25T06:25:52Z   -> status=ok quality=good pages=17 ocr_pages=17 conf=94.2 cpp=1996.7 dev=0.0 62.79s
+2026-12-25T06:26:04Z [33/40] dli.ministry.19565 | image_only | eng | 1.3 MB | Railway Accident Report on the Wash-Away of no. 653 Down Pamban-Dhanus
+2026-12-25T06:27:28Z   -> status=ok quality=good pages=12 ocr_pages=12 conf=91.0 cpp=4684.9 dev=0.0 84.55s
+2026-12-25T06:27:46Z [34/40] dli.ministry.21133 | image_only | eng | 1.7 MB | Report of the Mathadi Labour enquiry Committee, Greater Bombay - 1965
+2026-12-25T06:29:29Z   -> status=ok quality=good pages=50 ocr_pages=49 conf=91.9 cpp=1613.7 dev=0.0 102.45s
+2026-12-25T06:29:40Z [35/40] dli.ministry.20112 | image_only | eng | 2.8 MB | Report of the Committee on Defections
+2026-12-25T06:31:46Z   -> status=ok quality=good pages=62 ocr_pages=60 conf=93.2 cpp=1961.5 dev=0.0 125.89s
+2026-12-25T06:31:53Z [36/40] dli.ministry.21082 | image_only | eng | 3.2 MB | Report of the Linguistic Provinces Commission, 1948
+2026-12-25T06:34:29Z   -> status=ok quality=good pages=59 ocr_pages=59 conf=88.9 cpp=2432.3 dev=0.0 155.47s
+2026-12-25T06:34:40Z [37/40] in.ernet.dli.2015.156224 | image_only | eng | 4.7 MB | Egg Tempera Painting Tempera Underpainting Oil Emulsion Painting A Man
+2026-12-25T06:34:49Z   -> status=encrypted quality=none pages=90 ocr_pages=0 conf=None cpp=0.0 dev=0.0 9.1s
+2026-12-25T06:34:59Z [38/40] dli.ministry.20283 | image_only | eng | 5.8 MB | Report of the Committee to Study the Question of Legalisation of Abort
+2026-12-25T06:38:34Z   -> status=ok quality=good pages=148 ocr_pages=78 conf=93.1 cpp=1702.8 dev=0.0 215.18s
+2026-12-25T06:38:43Z [39/40] shri-hanuman-chalisa-gita-pres-gorakhpur | low_ocr | eng | 21.3 MB | Shri Hanuman Chalisa Gita Pres Gorakhpur
+2026-12-25T06:39:20Z   -> status=low_quality quality=low pages=34 ocr_pages=32 conf=30.2 cpp=152.4 dev=0.0 36.83s
+2026-12-25T06:39:28Z [40/40] in.ernet.dli.2015.68949 | low_ocr | eng | 10.5 MB | The Matsya Purana
+2026-12-25T06:39:43Z   -> status=encrypted quality=none pages=156 ocr_pages=0 conf=None cpp=0.0 dev=0.0 14.52s
+2026-12-25T06:39:59Z pilot done: processed=60 status={'ok': 38, 'low_quality': 6, 'broken': 2, 'encrypted': 4, 'partial': 10} quality={'fair': 6, 'good': 32, 'low': 6, 'empty': 12, 'none': 4} ocr_dir=4.0 MB
+2026-12-25T06:47:52Z pilot start: 4 items selected (limit=20, mix=-, max_pages=80, dpi=200)
+2026-12-25T06:47:52Z [1/4] indianarchaeology197374areview_122_o | low_ocr | san | 3.8 MB | Indian Archaeology 1973 74 A Review
+2026-12-25T06:48:19Z   -> status=ok quality=good pages=173 ocr_pages=173 conf=None cpp=1595.9 dev=0.0 26.8s
+2026-12-25T06:48:30Z [2/4] indianarchaeology197980areview_675_H | low_ocr | san | 5.3 MB | Indian Archaeology 1979 80 A Review
+2026-12-25T06:48:41Z   -> status=ok quality=good pages=242 ocr_pages=242 conf=None cpp=2032.9 dev=0.0 11.41s
+2026-12-25T06:48:52Z [3/4] in.ernet.dli.2015.156224 | image_only | eng | 4.7 MB | Egg Tempera Painting Tempera Underpainting Oil Emulsion Painting A Man
+2026-12-25T06:50:51Z   -> status=ok quality=good pages=90 ocr_pages=74 conf=94.5 cpp=1311.9 dev=0.0 118.84s
+2026-12-25T06:51:00Z [4/4] in.ernet.dli.2015.68949 | low_ocr | eng | 10.5 MB | The Matsya Purana
+2026-12-25T06:56:28Z   -> status=ok quality=good pages=156 ocr_pages=72 conf=91.9 cpp=1480.4 dev=0.0 327.08s
+2026-12-25T06:56:51Z pilot done: processed=60 status={'ok': 42, 'low_quality': 6, 'broken': 2, 'partial': 10} quality={'fair': 6, 'good': 36, 'low': 6, 'empty': 12} ocr_dir=4.4 MB

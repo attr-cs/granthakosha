@@ -125,6 +125,28 @@ Mix: 12 `low_ocr` + 4 `image_only` san/hin + 2 `broken_candidate` + 2 `image_onl
 | pages_short_vs_metadata | partial |
 | corrupt_middle_4kb | **known limitation**: silent mid-stream corruption that doesn't break xref or page rendering is not caught unless `full_render=True` and the corrupted stream is rendered |
 
+## 4b. Batch run — 40 more items (200 DPI, 4 workers × 2 OMP threads, max 80 pages/item)
+
+Run 2026-12-25 04:42–06:57 UTC (resumable, one PDF at a time, deleted after each item). Mix: 10 `low_ocr` san/hin + 3 `image_only` san/hin + 10 `broken_candidate` + 15 `image_only` eng + 2 `low_ocr` eng.
+
+| Metric | Batch (40 new items) | All 60 items (pilot + batch) |
+|---|---|---|
+| Status | **ok 25, low_quality 5, broken 10** | **ok 42, low_quality 6, broken 12** |
+| Quality | **good 22, fair 3, low 5, empty 10** | **good 36, fair 6, low 6, empty 12** |
+| Method | Tesseract 36 (26 OCR'd + 10 broken), text layer 4 | Tesseract 49 (37 OCR'd + 12 broken), text layer 11 |
+| Pages in books / pages with text | 7,796 / 3,197 | 10,988 / 4,495 |
+| Tesseract throughput | 1,723 pages / 5,659 s = **18.3 pages/min** | 1,840 pages / 6,118 s = **18.0 pages/min** |
+| Text-layer throughput | 1,474 pages / 8.1 s = **10,959 pages/min** | 2,655 pages / 12.9 s = **12,358 pages/min** |
+| Download | 383.4 MB in 1,179 s | 599.6 MB in 1,497 s |
+| Wall time | 6,916 s (~1 h 55 m) | 7,761 s (~2 h 9 m) |
+| Output | 40 new `text/<id>.txt.gz` | 60 files, 3.49 MB gz, 8.83 M chars, page-aligned 60/60 |
+
+Batch findings:
+- **Owner-password-only PDFs:** 4 of 40 items were encrypted with an empty user password (pypdf `is_encrypted=True`, PyMuPDF opens fine). The first pass misflagged them `encrypted`; fixed `validate_pdf.py` to try `decrypt("")` and treat them as readable with a note. Re-run: Indian Archaeology 1973-74 (173 pp, text layer, good), Indian Archaeology 1979-80 (242 pp, text layer, good), Egg Tempera Painting (90 pp, OCR conf 94.5, good), The Matsya Purana (156 pp, OCR conf 91.9, good).
+- **Low quality (5):** Qaroon-i-wasti (conf 36.0), Shri Mokshamargaprakash Granth (36.5), Mulachar Pradeep (42.6), `in.ernet.dli.2015.481312` (23.1), Hanuman Chalisa (30.2) — likely handwritten/poor scans; flagged `low_quality`, not silently accepted.
+- **Broken (10):** all 1-page 1.5–2 KB PDFs with 0-byte `_djvu.txt` → validation `partial` (tiny PDF), result `broken`, quality `empty`.
+- **Good:** 10 English reports (conf 81.8–94.2, 1,614–4,685 chars/page); Devanagari books Loi Ka Tana (conf 82.8, 95 % Devanagari), Sacred Books of the Jainas Vol-5 (82.5), Shravakachar (69.6, fair), Dravya-samgraha (69.8, fair), MASI 77 Indus Script (67.3, fair); 2 more text-layer English books mislabeled `san` (Indian Buddhism 623 pp, Luzac's Oriental List 436 pp).
+
 ## 5. Recommended next step
 
 1. **Full-book OCR of the queue at 200 DPI, 8×2 workers** (~27 pages/min): 324 queued items; a 200-page book ≈ 7.5 min. Run in overnight batches, one PDF at a time, delete after processing.
@@ -135,6 +157,6 @@ Mix: 12 `low_ocr` + 4 `image_only` san/hin + 2 `broken_candidate` + 2 `image_onl
 
 ## 6. Disk
 
-- `catalog/ocr/`: **2.0 MB** (text 1.06 MB gz, meta 663 KB, queue 254 KB, results 43 KB, logs 7 KB).
-- Peak during pilot: one PDF at a time (max 52 MB) + page images, deleted after each item — well under the 3 GB OCR budget.
+- `catalog/ocr/`: **4.6 MB** after 60 items (text 3.49 MB gz, meta 663 KB, queue 254 KB, results ~130 KB, logs).
+- Peak during runs: one PDF at a time (max 52 MB) + page images, deleted after each item — well under the 3 GB OCR budget.
 - Tesseract tools live outside the project in `~/.capy/work/ocr-tools` (327 MB incl. installer + tessdata_best).

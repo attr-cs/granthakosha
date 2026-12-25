@@ -177,7 +177,14 @@ def validate_pdf(
             if res["pages"] is not None and res["pypdf_pages"] != res["pages"]:
                 notes.append(f"page count mismatch: pymupdf={res['pages']} pypdf={res['pypdf_pages']}")
             if getattr(reader, "is_encrypted", False):
-                res["encrypted"] = True
+                try:
+                    dec = reader.decrypt("")
+                except Exception:
+                    dec = 0
+                if dec:
+                    notes.append("encrypted with empty user password (owner-password only); readable")
+                else:
+                    res["encrypted"] = True
         except Exception as e:  # noqa: BLE001
             notes.append(f"pypdf strict parse failed: {type(e).__name__}: {e}"[:240])
             if res["pages"] is None:
@@ -192,7 +199,7 @@ def validate_pdf(
             notes.append(f"page count {res['pages']} > expected {expected_pages}")
 
     # classification
-    if res["needs_pass"] or res["encrypted"]:
+    if res["needs_pass"] or (res["encrypted"] and not res["pages"]):
         res["status"] = "encrypted"
     elif res["pages"] is None or res["pages"] == 0:
         res["status"] = "corrupt"
