@@ -31,8 +31,8 @@ Every leaf of every book's table of contents (English), one item per verse/secti
 | Teachings of Queen Kuntī | `tqk` | 27 | complete |
 | The Topmost Yoga System | `ttp` | 9 | complete |
 | Kṛṣṇa, the Reservoir of Pleasure | `krp` | 1 | complete |
-| Śrīmad-Bhāgavatam | `sb` | 8,265 | in progress (resumable) |
-| Śrī Caitanya-caritāmṛta | `cc` | 11,363 | queued (resumable) |
+| Śrīmad-Bhāgavatam | `sb` | 8,265 | complete |
+| Śrī Caitanya-caritāmṛta | `cc` | 11,363 | in progress (resumable) |
 
 Total leaves across all 22 books: **20,667**. The API's rate limit (120 verse requests/min) makes the two long books (SB 8,265 + CC 11,363 = 19,628 leaves) a ~3-hour background job; the harvest script runs in priority order (BG → 19 smaller books → SB → CC), caches every verse as JSON, and can be resumed at any time. `--build-only` assembles `items.jsonl` and `text/` from whatever is cached, so the output is valid at any point (see `manifest.json` for `counts_by_book` and `missing_count`).
 
@@ -47,8 +47,8 @@ Not harvested: `letters` (letters) and `transcripts` (lectures/conversations) �
 
 ## Counts (this run, partial)
 
-- 7,456 items built at 10:50 UTC: `bg` 657, 19 smaller books 387, `sb` 6,412 (of 8,265); `cc` 0 (of 11,363). The background harvest continues at ~98 verses/min; re-run `--build-only` to refresh `items.jsonl`/`text/`/`manifest.json`.
-- `items.jsonl` 34.4 MB; `text/` 12.3 MB gzip; cache ~35 MB.
+- 10,345 items built at 11:20 IST: `bg` 657, 19 smaller books 387, `sb` 8,265 (complete), `cc` 1,036 (of 11,363). The background harvest continues at ~97 verses/min; re-run `--build-only` to refresh `items.jsonl`/`text/`/`manifest.json`.
+- `items.jsonl` 43.1 MB; `text/` 15.2 MB gzip; cache ~45 MB.
 
 ## How to run
 
