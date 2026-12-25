@@ -1,0 +1,76 @@
+"""Shared beings referenced by more than one dynasty module (Trimurti, rishis,
+Chandra-line ancestors, Krishna's brother, etc.). Relations live in the module
+that owns the corresponding lineage.
+"""
+from model import B
+
+BEINGS = [
+    # --- Trimurti and consorts --------------------------------------------
+    B("vishnu", "Vishnu", "viṣṇu", ["Viṣṇu", "Nārāyaṇa", "Hari", "Janārdana", "Mukunda", "Keśava", "Vāsudeva"], "deva",
+      "Supreme god, preserver of the universe; source of the avatāras (Rāma, Kṛṣṇa, Paraśurāma, etc.).", "m",
+      ["https://vedabase.cc/sb/1/3/28/", "https://vedabase.cc/sb/9/10/2/"]),
+    B("shiva", "Shiva", "śiva", ["Śiva", "Maheśvara", "Mahādeva", "Rudra", "Śaṅkara", "Hara"], "deva",
+      "Supreme god, destroyer and lord of yogis; husband of Pārvatī.", "m"),
+    B("lakshmi", "Lakshmi", "lakṣmī", ["Lakṣmī", "Śrī", "Śrīdevī"], "devi",
+      "Goddess of fortune and consort of Viṣṇu.", "f"),
+    B("parvati", "Parvati", "pārvatī", ["Pārvatī", "Umā", "Gaurī", "Ambikā"], "devi",
+      "Consort of Śiva, daughter of Himavān and Menā.", "f"),
+    B("saraswati", "Saraswati", "sarasvatī", ["Sarasvatī"], "devi",
+      "Goddess of learning, speech and the arts; consort of Brahmā.", "f"),
+    B("ganga", "Ganga", "gaṅgā", ["Gaṅgā", "Gaṅgādevī", "Bhāgīrathī"], "devi",
+      "Goddess of the river Ganges; wife of Śāntanu and mother of Bhīṣma.", "f"),
+
+    # --- Rishis / Prajapatis shared across lines ---------------------------
+    B("daksha", "Daksha", "dakṣa", ["Dakṣa", "Dakṣa Prajāpati"], "prajapati",
+      "Prajāpati; father of Aditi and of the 27 daughters (including Rohiṇī and Tārā) married to Candra.", "m"),
+    B("bhrigu", "Bhrigu", "bhṛgu", ["Bhṛgu"], "prajapati",
+      "Prajāpati, son of Brahmā; ancestor of the Bhṛgu line (Śukrācārya, Cyavana, Jamadagni, Paraśurāma).", "m"),
+    B("shukra", "Shukracharya", "śukrācārya", ["Śukrācārya", "Uśanas", "Śukra"], "rishi",
+      "Son of Bhṛgu; preceptor of the asuras; father of Devayānī.", "m"),
+    B("brihaspati", "Brihaspati", "bṛhaspati", ["Bṛhaspati", "Guru"], "deva",
+      "Preceptor of the gods; husband of Tārā and father of Budha (by Tārā) and Kaca.", "m"),
+    B("tara", "Tara", "tārā", ["Tārā"], "devi",
+      "Wife of Bṛhaspati; mother of Budha by Candra.", "f"),
+    B("urvashi", "Urvashi", "urvaśī", ["Urvaśī"], "apsara",
+      "Celestial nymph; wife of Purūravā and mother of his six sons.", "f"),
+    B("narada", "Narada", "nārada", ["Nārada", "Nārada Muni", "Naarada"], "rishi",
+      "Wandering divine sage, messenger of the gods and teacher of many.", "m"),
+    B("vasishtha", "Vasishtha", "vasiṣṭha", ["Vasiṣṭha", "Vasiṣṭha Muni", "Vashishta"], "rishi",
+      "Great sage, family priest of the Ikṣvāku kings and guru of Rāma and his brothers.", "m"),
+    B("parashara", "Parashara", "parāśara", ["Parāśara", "Parāśara Muni"], "rishi",
+      "Son of Śakti and grandson of Vasiṣṭha; father of Vyāsa by Satyavatī.", "m"),
+    B("satyavati", "Satyavati", "satyavatī", ["Satyavatī", "Kālī", "Matsyagandhā", "Dāśeyī"], "human",
+      "Daughter of the fisherman king (Dāśarāja); mother of Vyāsa by Parāśara; wife of Śāntanu and mother of Citrāṅgada and Vicitravīrya.", "f"),
+    B("vyasa", "Vyasa", "vyāsa", ["Vyāsa", "Vedavyāsa", "Kṛṣṇa Dvaipāyana", "Bādarāyaṇa", "Dvaipāyana"], "rishi",
+      "Compiler of the Vedas and author of the Mahābhārata and Purāṇas; son of Parāśara and Satyavatī; father of Dhṛtarāṣṭra, Pāṇḍu, Vidura and Śukadeva.", "m"),
+    B("shuka", "Shukadeva", "śukadeva", ["Śukadeva", "Śuka", "Śukadeva Gosvāmī"], "rishi",
+      "Son of Vyāsa; narrator of the Bhāgavata Purāṇa to Parīkṣit.", "m"),
+    B("jamadagni", "Jamadagni", "jamadagni", ["Jamadagni"], "rishi",
+      "Son of Satyavatī (Kauśikī) and Ṛcīka; husband of Reṇukā; father of Paraśurāma.", "m"),
+    B("renuka", "Renuka", "reṇukā", ["Reṇukā"], "human",
+      "Daughter of Reṇu; wife of Jamadagni and mother of Paraśurāma and his brothers.", "f"),
+    B("parashurama", "Parashurama", "paraśurāma", ["Paraśurāma", "Bhārgava Rāma", "Jamadagnya"], "avatar",
+      "Sixth avatāra of Viṣṇu; son of Jamadagni and Reṇukā; destroyed the kṣatriyas twenty-one times.", "m"),
+    B("kartavirya-arjuna", "Kartavirya Arjuna", "kārtavīryārjuna", ["Kārtavīryārjuna", "Arjuna (Haihaya)", "Sahasrārjuna"], "king",
+      "Haihaya king with a thousand arms, son of Kṛtavīrya; killed by Paraśurāma.", "m"),
+
+    # --- Chandra-line ancestors referenced by the solar line ---------------
+    B("atri", "Atri", "atri", ["Atri", "Atri Muni"], "prajapati",
+      "Mind-born son of Brahmā; father of Soma (Candra), the moon-god.", "m"),
+    B("chandra", "Chandra", "candra", ["Candra", "Soma", "Soma-deva", "Moon-god"], "deva",
+      "Moon-god, son of Atri; married the 27 daughters of Dakṣa; father of Budha by Tārā.", "m"),
+    B("budha", "Budha", "budha", ["Budha", "Soma's son"], "deva",
+      "Son of Candra and Tārā; married Ilā and fathered Purūravā; the planet Mercury.", "m"),
+    B("pururava", "Pururavas", "purūravas", ["Purūravas", "Purūravā", "Aila"], "king",
+      "Son of Budha and Ilā; first king of the lunar (Aila) dynasty; married Urvaśī; father of Āyu and five other sons.", "m"),
+    B("utkala", "Utkala", "utkala", ["Utkala"], "king",
+      "Son of Sudyumna (male form of Ilā); king of the south (Bhagavata 9.1.41).", "m"),
+    B("gaya", "Gaya", "gaya", ["Gaya"], "king",
+      "Son of Sudyumna (male form of Ilā); king of the south (Bhagavata 9.1.41).", "m"),
+    B("vimala", "Vimala", "vimala", ["Vimala"], "king",
+      "Son of Sudyumna (male form of Ilā); king of the south (Bhagavata 9.1.41).", "m"),
+
+    # --- Krishna's brother --------------------------------------------------
+    B("balarama", "Balarama", "balarāma", ["Balarāma", "Baladeva", "Saṅkarṣaṇa", "Rāma (elder brother of Kṛṣṇa)", "Halāyudha"], "avatar",
+      "Son of Vasudeva and Devakī (transferred to Rohiṇī's womb); elder brother of Kṛṣṇa; husband of Revatī; father of Niśaṭha and Ulmuka.", "m"),
+]
