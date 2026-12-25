@@ -1,0 +1,117 @@
+{
+ "inputs": {
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\data\\lineage-extracted\\sample\\items.jsonl": {
+   "offset": 93105330,
+   "items": 51427,
+   "edges": 7840,
+   "items_with_edges": 5764,
+   "skipped_irrelevant": 13247,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\bhagavad-gita-org\\items.jsonl": {
+   "offset": 4713416,
+   "items": 653,
+   "edges": 6,
+   "items_with_edges": 653,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\gitasupersite\\items.jsonl": {
+   "offset": 41172288,
+   "items": 701,
+   "edges": 25,
+   "items_with_edges": 701,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\gretil\\items.jsonl": {
+   "offset": 4077079,
+   "items": 1312,
+   "edges": 469,
+   "items_with_edges": 316,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\ia\\items_dedup.jsonl": {
+   "offset": 1097809456,
+   "items": 1035032,
+   "edges": 13782,
+   "items_with_edges": 10474,
+   "skipped_irrelevant": 866266,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\mahabharata\\items.jsonl": {
+   "offset": 34317,
+   "items": 24,
+   "edges": 2,
+   "items_with_edges": 24,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\sacred-texts\\items.jsonl": {
+   "offset": 1407855,
+   "items": 90,
+   "edges": 71,
+   "items_with_edges": 53,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\sanskrit-data\\items.jsonl": {
+   "offset": 2907837,
+   "items": 1493,
+   "edges": 230,
+   "items_with_edges": 178,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\sanskritdocuments\\items.jsonl": {
+   "offset": 16044563,
+   "items": 4684,
+   "edges": 575,
+   "items_with_edges": 540,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\sarit\\items.jsonl": {
+   "offset": 354645,
+   "items": 83,
+   "edges": 50,
+   "items_with_edges": 32,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\valmikiramayan\\items.jsonl": {
+   "offset": 651289,
+   "items": 534,
+   "edges": 8,
+   "items_with_edges": 534,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\vedabase\\items.jsonl": {
+   "offset": 43079314,
+   "items": 10345,
+   "edges": 165,
+   "items_with_edges": 10345,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\vedicscriptures\\items.jsonl": {
+   "offset": 96815190,
+   "items": 29364,
+   "edges": 31,
+   "items_with_edges": 758,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\wikisource\\items.jsonl": {
+   "offset": 19499040,
+   "items": 7179,
+   "edges": 3630,
+   "items_with_edges": 3573,
+   "skipped_irrelevant": 2032,
+   "done": true
+  }
+ },
+ "updated_at": "2026-12-25T07:27:56Z"
+}

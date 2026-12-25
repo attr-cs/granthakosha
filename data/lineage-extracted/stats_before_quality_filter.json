@@ -1,0 +1,847 @@
+{
+ "generated_at": "2026-12-25T06:17:33Z",
+ "items_processed": 4509117,
+ "items_with_edges": 35047,
+ "items_skipped_irrelevant": 4237301,
+ "edges_raw": 21370,
+ "edges_total": 11987,
+ "edges_unique_triples": 11987,
+ "edges_canon_duplicate": 118,
+ "edges_by_relation": {
+  "authored_by": 5193,
+  "commentary_on": 2504,
+  "revised_by": 1452,
+  "commented_by": 1211,
+  "part_of": 753,
+  "translation_of": 508,
+  "translated_by": 366
+ },
+ "evidence_by_relation": {
+  "authored_by": 9403,
+  "commentary_on": 3728,
+  "part_of": 3370,
+  "commented_by": 2269,
+  "revised_by": 1509,
+  "translation_of": 700,
+  "translated_by": 391
+ },
+ "edges_by_confidence": {
+  "high": 9129,
+  "medium": 2858
+ },
+ "edges_by_source": {
+  "internet_archive": 6584,
+  "gretil": 1243,
+  "sarit": 87,
+  "wikisource": 875,
+  "sanskrit-data": 1256,
+  "sanskritdocuments": 1819,
+  "gitasupersite": 25,
+  "vedicscriptures": 30,
+  "bhagavad-gita-org": 6,
+  "vedabase": 164,
+  "sacred-texts": 87,
+  "valmikiramayan": 8,
+  "mahabharata": 2
+ },
+ "edges_by_rule": {
+  "field_author": 3563,
+  "commentary_on": 2478,
+  "by_author": 1287,
+  "field_editor": 1126,
+  "commentary_of": 593,
+  "part_n": 582,
+  "translation_of": 508,
+  "with_commentary_of": 422,
+  "of_author": 339,
+  "field_translator": 279,
+  "edited_by": 239,
+  "person_suffix": 133,
+  "translated_by": 87,
+  "canon_work_parent": 84,
+  "ramayana_kanda": 82,
+  "canon_work_part_of": 63,
+  "field_commentator": 59,
+  "mahabharata_parva": 53,
+  "editor": 49,
+  "krta": 40,
+  "compiled_by": 33,
+  "dev_commentary": 12,
+  "written_by": 11,
+  "part_of": 9,
+  "special_mahabhashya": 4,
+  "person_suffix_weak": 3,
+  "edited_translated_by": 3,
+  "dev_krta": 3,
+  "special_shariraka_bhashya": 2,
+  "revised_by": 2,
+  "special_sri_bhashya": 1,
+  "special_yoga_bhashya": 1
+ },
+ "persons_total": 4678,
+ "top_commentators": [
+  {
+   "name": "Adi Shankara",
+   "key": "shankara",
+   "count": 170
+  },
+  {
+   "name": "Patanjali",
+   "key": "patanjali",
+   "count": 145
+  },
+  {
+   "name": "Ramanuja",
+   "key": "ramanuja",
+   "count": 78
+  },
+  {
+   "name": "Medhatithi",
+   "key": "medhatithi",
+   "count": 77
+  },
+  {
+   "name": "Sayana",
+   "key": "sayana",
+   "count": 69
+  },
+  {
+   "name": "Sridhara Swami",
+   "key": "sridhara",
+   "count": 66
+  },
+  {
+   "name": "Vachaspati Mishra",
+   "key": "vachaspati-mishra",
+   "count": 42
+  },
+  {
+   "name": "A.C. Bhaktivedanta Swami Prabhupada",
+   "key": "prabhupada",
+   "count": 40
+  },
+  {
+   "name": "Amalananda",
+   "key": "amalananda",
+   "count": 37
+  },
+  {
+   "name": "Nimbarka",
+   "key": "nimbarka",
+   "count": 35
+  },
+  {
+   "name": "Swami Chidananda",
+   "key": "chidananda",
+   "count": 34
+  },
+  {
+   "name": "Madhva",
+   "key": "madhva",
+   "count": 33
+  },
+  {
+   "name": "Jayatirtha",
+   "key": "jayatirtha",
+   "count": 30
+  },
+  {
+   "name": "Gaudapada",
+   "key": "gaudapada",
+   "count": 29
+  },
+  {
+   "name": "Abhinavagupta",
+   "key": "abhinavagupta",
+   "count": 26
+  },
+  {
+   "name": "Anandagiri",
+   "key": "anandagiri",
+   "count": 24
+  },
+  {
+   "name": "Vallabha",
+   "key": "vallabha",
+   "count": 23
+  },
+  {
+   "name": "Nilakantha",
+   "key": "nilakantha",
+   "count": 20
+  },
+  {
+   "name": "Shabara",
+   "key": "shabara",
+   "count": 20
+  },
+  {
+   "name": "Upanishad-brahma-yogin",
+   "key": "upanishad-brahma-yogin",
+   "count": 20
+  },
+  {
+   "name": "Prashastapada",
+   "key": "prashastapada",
+   "count": 18
+  },
+  {
+   "name": "Vijnaneshvara",
+   "key": "vijnaneshvara",
+   "count": 18
+  },
+  {
+   "name": "Narayana",
+   "key": "narayana",
+   "count": 17
+  },
+  {
+   "name": "Mahesvara",
+   "key": "mahesvara",
+   "count": 17
+  },
+  {
+   "name": "Paramarathananada",
+   "key": "paramarathananada",
+   "count": 17
+  }
+ ],
+ "top_translators": [
+  {
+   "name": "Mandar Mali",
+   "key": "mandar-mali",
+   "count": 73
+  },
+  {
+   "name": "A.C. Bhaktivedanta Swami Prabhupada",
+   "key": "prabhupada",
+   "count": 64
+  },
+  {
+   "name": "N.Balasubramanian",
+   "key": "n-balasubramanian",
+   "count": 21
+  },
+  {
+   "name": "Julius Eggeling",
+   "key": "eggeling",
+   "count": 5
+  },
+  {
+   "name": "H. P. Venkat Rao",
+   "key": "h-p-venkat-rao",
+   "count": 4
+  },
+  {
+   "name": "P. R. Kannan prkannanvashi",
+   "key": "p-r-kannan-prkannanvashi",
+   "count": 4
+  },
+  {
+   "name": "Ram Govind Trivedi",
+   "key": "ram-govind-trivedi",
+   "count": 4
+  },
+  {
+   "name": "Sudhakar Malaviya",
+   "key": "sudhakar-malaviya",
+   "count": 3
+  },
+  {
+   "name": "Ravi Mayavaram",
+   "key": "ravi-mayavaram",
+   "count": 3
+  },
+  {
+   "name": "S . V . Ganesan",
+   "key": "s-v-ganesan",
+   "count": 3
+  },
+  {
+   "name": "मल्लिनाथः",
+   "key": "मललिनाथः",
+   "count": 3
+  },
+  {
+   "name": "शङ्करपाण्डुरङ्ग पण्डित",
+   "key": "शङकरपाणडुरङग-पणडित",
+   "count": 3
+  },
+  {
+   "name": "Adi Shankara",
+   "key": "shankara",
+   "count": 2
+  },
+  {
+   "name": "Alladi Mahadeva Sastri",
+   "key": "alladi-mahadeva-sastri",
+   "count": 2
+  },
+  {
+   "name": "Sivananda",
+   "key": "sivananda",
+   "count": 2
+  },
+  {
+   "name": "Swami Ramsukhdas",
+   "key": "ramsukhdas",
+   "count": 2
+  },
+  {
+   "name": "Johnson",
+   "key": "johnson",
+   "count": 2
+  },
+  {
+   "name": "Protap Chundra Roy.",
+   "key": "protap-chundra-roy",
+   "count": 2
+  },
+  {
+   "name": "Swami Gambhirananda",
+   "key": "gambhirananda",
+   "count": 2
+  },
+  {
+   "name": "V. S. Agrawala",
+   "key": "v-s-agrawala",
+   "count": 2
+  },
+  {
+   "name": "M Hiriyanna",
+   "key": "m-hiriyanna",
+   "count": 2
+  },
+  {
+   "name": "Purohit Swami",
+   "key": "purohit-swami",
+   "count": 2
+  },
+  {
+   "name": "Abenezer Burgess",
+   "key": "abenezer-burgess",
+   "count": 2
+  },
+  {
+   "name": "Adidevananda",
+   "key": "adidevananda",
+   "count": 2
+  },
+  {
+   "name": "Gautam Chatterji Gopinath Kaviraj",
+   "key": "gautam-chatterji-gopinath-kaviraj",
+   "count": 2
+  }
+ ],
+ "top_editors": [
+  {
+   "name": "Klaus Wille",
+   "key": "klaus-wille",
+   "count": 115
+  },
+  {
+   "name": "Oliver Hellwig",
+   "key": "oliver-hellwig",
+   "count": 45
+  },
+  {
+   "name": "Somadeva Vasudeva",
+   "key": "somadeva-vasudeva",
+   "count": 26
+  },
+  {
+   "name": "Hanuman Prasad Poddar",
+   "key": "hanuman-prasad-poddar",
+   "count": 24
+  },
+  {
+   "name": "Dhaval Patel",
+   "key": "dhaval-patel",
+   "count": 23
+  },
+  {
+   "name": "Muneo Tokunaga",
+   "key": "muneo-tokunaga",
+   "count": 16
+  },
+  {
+   "name": "जीवानन्दविद्यासागरभट्टाचार्यः",
+   "key": "जीवाननदविदयासागरभटटाचारयः",
+   "count": 16
+  },
+  {
+   "name": "Alok Tripathi",
+   "key": "alok-tripathi",
+   "count": 13
+  },
+  {
+   "name": "Arlo Griffiths",
+   "key": "arlo-griffiths",
+   "count": 13
+  },
+  {
+   "name": "Ramesh Kumar Pandey",
+   "key": "ramesh-kumar-pandey",
+   "count": 13
+  },
+  {
+   "name": "टि गणपतिशास्त्री",
+   "key": "टि-गणपतिशासतरी",
+   "count": 10
+  },
+  {
+   "name": "Daniele Cuneo",
+   "key": "daniele-cuneo",
+   "count": 10
+  },
+  {
+   "name": "Jan Brzezinski",
+   "key": "jan-brzezinski",
+   "count": 10
+  },
+  {
+   "name": "Marino Faliero",
+   "key": "marino-faliero",
+   "count": 10
+  },
+  {
+   "name": "P R Iyer",
+   "key": "p-r-iyer",
+   "count": 9
+  },
+  {
+   "name": "डा. रघुवीरः",
+   "key": "डा-रघुवीरः",
+   "count": 9
+  },
+  {
+   "name": "Dominic Goodall",
+   "key": "dominic-goodall",
+   "count": 8
+  },
+  {
+   "name": "Peter Schreiner",
+   "key": "peter-schreiner",
+   "count": 8
+  },
+  {
+   "name": "Sadanori Ishitobi",
+   "key": "sadanori-ishitobi",
+   "count": 8
+  },
+  {
+   "name": "Thomas Malten",
+   "key": "thomas-malten",
+   "count": 8
+  },
+  {
+   "name": "आनन्दाश्रमपण्डिताः",
+   "key": "आननदाशरमपणडिताः",
+   "count": 8
+  },
+  {
+   "name": "Andrea Acri",
+   "key": "andrea-acri",
+   "count": 7
+  },
+  {
+   "name": "Harunaga Isaacson",
+   "key": "harunaga-isaacson",
+   "count": 7
+  },
+  {
+   "name": "Mizue Sugita",
+   "key": "mizue-sugita",
+   "count": 7
+  },
+  {
+   "name": "Richard Mahoney",
+   "key": "richard-mahoney",
+   "count": 7
+  }
+ ],
+ "top_authors": [
+  {
+   "name": "Vyasa",
+   "key": "vyasa",
+   "count": 2470
+  },
+  {
+   "name": "Adi Shankara",
+   "key": "shankara",
+   "count": 341
+  },
+  {
+   "name": "Valmiki",
+   "key": "valmiki",
+   "count": 191
+  },
+  {
+   "name": "Kalidasa",
+   "key": "kalidasa",
+   "count": 187
+  },
+  {
+   "name": "Sachchidananda Shivabhinava Nrisimha Bharati",
+   "key": "sachchidananda-shivabhinava-nrisimha-bharati",
+   "count": 129
+  },
+  {
+   "name": "मैत्रावरुणिर्वसिष्ठः",
+   "key": "मैतरावरुणिरवसिषठः",
+   "count": 100
+  },
+  {
+   "name": "Abhinavagupta",
+   "key": "abhinavagupta",
+   "count": 69
+  },
+  {
+   "name": "Tulsidas",
+   "key": "tulsidas",
+   "count": 65
+  },
+  {
+   "name": "A.C. Bhaktivedanta Swami Prabhupada",
+   "key": "prabhupada",
+   "count": 64
+  },
+  {
+   "name": "Pankaj Oudhia",
+   "key": "pankaj-oudhia",
+   "count": 64
+  },
+  {
+   "name": "बार्हस्पत्यो भरद्वाजः",
+   "key": "बारहसपतयो-भरदवाजः",
+   "count": 57
+  },
+  {
+   "name": "Manu",
+   "key": "manu",
+   "count": 56
+  },
+  {
+   "name": "Vallabha",
+   "key": "vallabha",
+   "count": 55
+  },
+  {
+   "name": "वामदेवो गौतमः",
+   "key": "वामदेवो-गौतमः",
+   "count": 53
+  },
+  {
+   "name": "Patanjali",
+   "key": "patanjali",
+   "count": 50
+  },
+  {
+   "name": "Panini",
+   "key": "panini",
+   "count": 50
+  },
+  {
+   "name": "Narayana",
+   "key": "narayana",
+   "count": 49
+  },
+  {
+   "name": "Kapiladeva Dwivedi",
+   "key": "kapiladeva-dwivedi",
+   "count": 48
+  },
+  {
+   "name": "Rupa Goswami",
+   "key": "rupa-goswami",
+   "count": 45
+  },
+  {
+   "name": "गाथिनो विश्वामित्रः",
+   "key": "गाथिनो-विशवामितरः",
+   "count": 43
+  },
+  {
+   "name": "Ramanuja",
+   "key": "ramanuja",
+   "count": 41
+  },
+  {
+   "name": "Pushpa Srivatsan",
+   "key": "pushpa-srivatsan",
+   "count": 41
+  },
+  {
+   "name": "Madhva",
+   "key": "madhva",
+   "count": 40
+  },
+  {
+   "name": "लाला श्रीनिवासदास",
+   "key": "लाला-शरीनिवासदास",
+   "count": 37
+  },
+  {
+   "name": "गृत्समद भार्गवः शौनकः",
+   "key": "गृतसमद-भारगवः-शौनकः",
+   "count": 36
+  }
+ ],
+ "top_target_works": [
+  {
+   "key": "mahabharata",
+   "title": "Mahabharata",
+   "count": 1837
+  },
+  {
+   "key": "ramayana",
+   "title": "Ramayana",
+   "count": 601
+  },
+  {
+   "key": "bhagavad-gita",
+   "title": "Bhagavad Gita",
+   "count": 445
+  },
+  {
+   "key": "brahma-sutras",
+   "title": "Brahma Sutra",
+   "count": 360
+  },
+  {
+   "key": "yajurveda",
+   "title": "Yajurveda",
+   "count": 276
+  },
+  {
+   "key": "rigveda",
+   "title": "Rigveda",
+   "count": 228
+  },
+  {
+   "key": "manu-smriti",
+   "title": "Manusmriti",
+   "count": 211
+  },
+  {
+   "key": "markandeya-purana",
+   "title": "Markandeya Purana",
+   "count": 63
+  },
+  {
+   "key": "nyaya-sutras",
+   "title": "Nyaya Sutra",
+   "count": 58
+  },
+  {
+   "key": "upanishads",
+   "title": "Upanishads",
+   "count": 55
+  },
+  {
+   "key": "samkhya-karika",
+   "title": "Samkhya Karika",
+   "count": 54
+  },
+  {
+   "key": "ashtadhyayi",
+   "title": "Ashtadhyayi",
+   "count": 53
+  },
+  {
+   "key": "atharvaveda",
+   "title": "Atharvaveda",
+   "count": 50
+  },
+  {
+   "key": "samaveda",
+   "title": "Samaveda",
+   "count": 49
+  },
+  {
+   "key": "chandogya-upanishad",
+   "title": "Chandogya Upanishad",
+   "count": 41
+  },
+  {
+   "key": "taittiriya-samhita",
+   "title": "Taittiriya Samhita",
+   "count": 40
+  },
+  {
+   "key": "skanda-purana",
+   "title": "Skanda Purana",
+   "count": 38
+  },
+  {
+   "key": "bhamati",
+   "title": "Bhamati",
+   "count": 37
+  },
+  {
+   "key": "brahma-sutra",
+   "title": "Brahma Sutra",
+   "count": 37
+  },
+  {
+   "key": "mandukya-upanishad",
+   "title": "Mandukya Upanishad",
+   "count": 37
+  },
+  {
+   "key": "sacred-books-of-the-east",
+   "title": "Sacred Books of the East",
+   "count": 34
+  },
+  {
+   "key": "ramcharitmanas",
+   "title": "Ramcharitmanas",
+   "count": 32
+  },
+  {
+   "key": "vishnu-purana",
+   "title": "Vishnu Purana",
+   "count": 32
+  },
+  {
+   "key": "padma-purana",
+   "title": "Padma Purana",
+   "count": 30
+  },
+  {
+   "key": "anuvyakhyana",
+   "title": "Anuvyakhyana",
+   "count": 27
+  },
+  {
+   "key": "yoga-sutras",
+   "title": "Yoga Sutra",
+   "count": 24
+  },
+  {
+   "key": "brahmanda-purana",
+   "title": "Brahmanda Purana",
+   "count": 24
+  },
+  {
+   "key": "yoga-vasishtha",
+   "title": "Yoga Vasishtha",
+   "count": 23
+  },
+  {
+   "key": "bhagavata-purana",
+   "title": "Bhagavata Purana",
+   "count": 23
+  },
+  {
+   "key": "parashara-smriti",
+   "title": "Parashara Smriti",
+   "count": 22
+  }
+ ],
+ "canon": {
+  "works": 585,
+  "persons": 232,
+  "lineage_edges": 382
+ },
+ "inputs": [
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\data\\lineage-extracted\\sample\\items.jsonl",
+   "items": 51427,
+   "edges": 9675,
+   "skipped_irrelevant": 13247,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\bhagavad-gita-org\\items.jsonl",
+   "items": 653,
+   "edges": 6,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\gitasupersite\\items.jsonl",
+   "items": 701,
+   "edges": 25,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\gretil\\items.jsonl",
+   "items": 1312,
+   "edges": 1367,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\ia\\items.jsonl",
+   "items": 4401228,
+   "edges": 2701,
+   "skipped_irrelevant": 4222022,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\mahabharata\\items.jsonl",
+   "items": 24,
+   "edges": 2,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\sacred-texts\\items.jsonl",
+   "items": 90,
+   "edges": 102,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\sanskrit-data\\items.jsonl",
+   "items": 1493,
+   "edges": 1396,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\sanskritdocuments\\items.jsonl",
+   "items": 4684,
+   "edges": 1871,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\sarit\\items.jsonl",
+   "items": 83,
+   "edges": 90,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\valmikiramayan\\items.jsonl",
+   "items": 534,
+   "edges": 8,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\vedabase\\items.jsonl",
+   "items": 10345,
+   "edges": 165,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\vedicscriptures\\items.jsonl",
+   "items": 29364,
+   "edges": 31,
+   "skipped_irrelevant": 0,
+   "done": true
+  },
+  {
+   "path": "C:\\Users\\dhruv\\Documents\\granthakosha\\catalog\\raw\\wikisource\\items.jsonl",
+   "items": 7179,
+   "edges": 3931,
+   "skipped_irrelevant": 2032,
+   "done": true
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "queries": {
+  "jaigyan_commentary": {
+   "q": "collection:JaiGyan AND title:(bhashya OR bhasya OR tika OR teeka OR tippani OR vyakhya OR vartika OR varttika OR dipika OR deepika OR commentary OR commentaries OR vyakhyana OR vritti OR tippan OR panjika OR manjari OR prakasha OR prabha OR kaumudi OR chandrika OR viveka OR vivecana OR vichara OR bodhini OR subodhini OR ratnavali OR kusumanjali OR anuvad OR anuwad OR sahit OR savyakhya OR satika OR sateeka OR translated OR translation)",
+   "cap": 0,
+   "cursor": null,
+   "done": true,
+   "items": 6957,
+   "errors": 0,
+   "started_at": "2026-12-24T18:25:52Z",
+   "finished_at": "2026-12-24T18:26:08Z",
+   "total": 7530
+  },
+  "jaigyan_core": {
+   "q": "collection:JaiGyan AND title:(gita OR geeta OR upanishad OR upanisad OR ramayana OR ramayan OR mahabharata OR mahabharat OR purana OR puranam OR veda OR vedas OR rigveda OR yajurveda OR samaveda OR atharvaveda OR brahmasutra OR \"brahma sutra\" OR yogasutra OR \"yoga sutra\" OR nyaya OR mimamsa OR vedanta OR shankara OR sankara OR ramanuja OR madhva OR bhagavata OR tantra OR stotra OR sahasranama OR smriti OR grihya OR shrauta OR dharmashastra)",
+   "cap": 0,
+   "cursor": null,
+   "done": true,
+   "items": 7731,
+   "errors": 0,
+   "started_at": "2026-12-24T18:25:52Z",
+   "finished_at": "2026-12-24T18:26:32Z",
+   "total": 8614
+  },
+  "jaigyan_editors": {
+   "q": "collection:JaiGyan AND title:(\"translated by\" OR \"translation by\" OR \"edited by\" OR \"critically edited\" OR \"with english translation\" OR \"with hindi translation\" OR \"english translation\" OR \"hindi translation\" OR \"translated into english\" OR \"with commentary\" OR \"commentary by\" OR \"sanskrit text\")",
+   "cap": 0,
+   "cursor": null,
+   "done": true,
+   "items": 739,
+   "errors": 0,
+   "started_at": "2026-12-24T18:25:52Z",
+   "finished_at": "2026-12-24T18:26:04Z",
+   "total": 739
+  },
+  "san_outside": {
+   "q": "language:san AND NOT collection:JaiGyan",
+   "cap": 18000,
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6ImNoaXR0eXVwYW5pc2hhZGJoYXNoeWEtQ0dWLVNEUEItMDg1NyJ9XQ==",
+   "done": true,
+   "items": 18000,
+   "errors": 0,
+   "started_at": "2026-12-24T18:25:52Z",
+   "finished_at": "2026-12-24T18:27:32Z",
+   "total": 35823,
+   "note": "cap reached"
+  },
+  "hindu_subject_outside": {
+   "q": "(subject:(hinduism OR vedas OR vedic OR upanishad OR upanishads OR purana OR puranas OR tantra OR ramayana OR mahabharata OR bhashya OR stotra OR shaivism OR vaishnavism OR shaktism OR smriti) OR title:(bhashya OR tika OR commentary OR upanishad OR ramayana OR mahabharata OR purana OR vedas OR gita)) AND NOT collection:JaiGyan AND NOT collection:digitallibraryindia",
+   "cap": 18000,
+   "cursor": "W3siaWRlbnRpZmllclNvcnRlciI6Ik9JZnhfa3VtYXJhLXNhbWJoYXZhLXNhbnNrcml0LXN1YmplY3QtcHVyYW5hLW1pc3NpbmctcGFnZXMtZ3VydWt1bC1rYW5ncmktY29sbGVjdGlvbiJ9XQ==",
+   "done": true,
+   "items": 18000,
+   "errors": 0,
+   "started_at": "2026-12-24T18:26:04Z",
+   "finished_at": "2026-12-24T18:28:10Z",
+   "total": 89993,
+   "note": "cap reached"
+  }
+ },
+ "updated_at": "2026-12-24T18:28:10Z"
+}
