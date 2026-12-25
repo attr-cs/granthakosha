@@ -47,8 +47,8 @@ Not harvested: `letters` (letters) and `transcripts` (lectures/conversations) â€
 
 ## Counts (this run, partial)
 
-- 4,228 items built at 10:18 UTC: `bg` 657, 19 smaller books 387, `sb` 3,184 (of 8,265); `cc` 0 (of 11,363). The background harvest continues at ~96 verses/min; re-run `--build-only` to refresh `items.jsonl`/`text/`/`manifest.json`.
-- `items.jsonl` 22 MB; `text/` 7.8 MB gzip; cache ~20 MB.
+- 7,456 items built at 10:50 UTC: `bg` 657, 19 smaller books 387, `sb` 6,412 (of 8,265); `cc` 0 (of 11,363). The background harvest continues at ~98 verses/min; re-run `--build-only` to refresh `items.jsonl`/`text/`/`manifest.json`.
+- `items.jsonl` 34.4 MB; `text/` 12.3 MB gzip; cache ~35 MB.
 
 ## How to run
 
