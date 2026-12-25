@@ -32,9 +32,9 @@ Every leaf of every book's table of contents (English), one item per verse/secti
 | The Topmost Yoga System | `ttp` | 9 | complete |
 | Kṛṣṇa, the Reservoir of Pleasure | `krp` | 1 | complete |
 | Śrīmad-Bhāgavatam | `sb` | 8,265 | complete |
-| Śrī Caitanya-caritāmṛta | `cc` | 11,363 | in progress (resumable) |
+| Śrī Caitanya-caritāmṛta | `cc` | 11,363 | complete |
 
-Total leaves across all 22 books: **20,667**. The API's rate limit (120 verse requests/min) makes the two long books (SB 8,265 + CC 11,363 = 19,628 leaves) a ~3-hour background job; the harvest script runs in priority order (BG → 19 smaller books → SB → CC), caches every verse as JSON, and can be resumed at any time. `--build-only` assembles `items.jsonl` and `text/` from whatever is cached, so the output is valid at any point (see `manifest.json` for `counts_by_book` and `missing_count`).
+Total leaves across all 22 books: **20,672** (all harvested; 20,667 unique refs in the harvest queue). The API's rate limit (120 verse requests/min) made the two long books (SB 8,265 + CC 11,363 = 19,628 leaves) a ~3.5-hour background job; the harvest script runs in priority order (BG → 19 smaller books → SB → CC), caches every verse as JSON, and can be resumed at any time. `--build-only` assembles `items.jsonl` and `text/` from the cache.
 
 Not harvested: `letters` (letters) and `transcripts` (lectures/conversations) — not scripture; `music`, `audio`, `qa`, `btg` endpoints; non-English languages (`?lang=es|pt|hi|bn|zh|bul|fr|ru`).
 
@@ -45,10 +45,10 @@ Not harvested: `letters` (letters) and `transcripts` (lectures/conversations) �
 - `cache/_books.json`, `cache/toc_<code>.json`, `cache/verse_<ref>.json` — resumable cache.
 - `manifest.json`, `harvest.log`.
 
-## Counts (this run, partial)
+## Counts (this run, complete)
 
-- 10,345 items built at 11:20 IST: `bg` 657, 19 smaller books 387, `sb` 8,265 (complete), `cc` 1,036 (of 11,363). The background harvest continues at ~97 verses/min; re-run `--build-only` to refresh `items.jsonl`/`text/`/`manifest.json`.
-- `items.jsonl` 43.1 MB; `text/` 15.2 MB gzip; cache ~45 MB.
+- **20,672 / 20,672 items, 0 missing, 0 errors** (harvest 09:35–13:17 IST, 13,348 s at ~94–98 verses/min): `bg` 657, 19 smaller books 387, `sb` 8,265, `cc` 11,363.
+- `items.jsonl` 67.7 MB; `text/` 23.0 MB gzip; cache ~47 MB; directory 137.8 MB.
 
 ## How to run
 
@@ -69,6 +69,6 @@ API documentation: "The texts are the works of Śrīla Prabhupāda, offered for 
 
 ## Gaps / notes
 
-- SB and CC are long; at 120 verse requests/min they need ~2.7 more hours after the smaller books. The harvest is resumable and idempotent.
+- SB and CC are long; at 120 verse requests/min they took ~3.5 hours after the smaller books. The harvest is resumable and idempotent.
 - `letters` and `transcripts` (documents, not verses) were not harvested.
 - The API's `references` field (cross-quotations) is kept inside `metadata.raw.record`.
