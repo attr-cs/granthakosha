@@ -155,7 +155,8 @@ python agent\tests\test_agent.py --fixture-only
 
 ## Disk usage
 
-- `agent/` = 125.2 MB (budget 0.5 GB): `api/v1/` 124.6 MB (4,098 work files + 797 topic files + 41 MB `passages.jsonl`), `api/v1-fixtures/` 0.16 MB, `fixtures/` 0.13 MB, code and docs under 0.3 MB.
+- `agent/` = 125.2 MB apparent, 131 MB on disk (`du -sh agent`), budget 0.5 GB: `api/v1/` 124.6 MB (4,098 work files + 797 topic files + 41 MB `passages.jsonl`), `api/v1-fixtures/` 0.16 MB, `fixtures/` 0.13 MB, code and docs under 0.3 MB.
+- Project folder `C:\Users\dhruv\Documents\granthakosha\` = 5.18 GB across 94,552 files (cap 30 GB), measured 2026-12-25.
 - `api/v1/` is generated and gitignored; rebuild with `python agent/api/build_api.py`.
 - Building from the DB (`--source db`) produces about 715 MB (20,819 work files + 95,196 passages); write it outside the project folder if you need it.
 
