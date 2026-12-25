@@ -10,7 +10,7 @@
 
 ## Status (this run)
 
-**Partial: 25 of 2,128 sections cached** (the title page, translator's preface and first sections of Adi Parva). After the first 24 sections the Wayback Machine began returning **HTTP 429 Too Many Requests** for this network (headers `X-AS: 212238`, `X-RL: 0`), and stayed rate-limited for the rest of the run even at 1 request per 1.2 s with 2 workers and Retry-After backoff. The harvester is resumable and throttled; re-running it when the Wayback rate limit clears will fill the remaining sections.
+**Partial: 24 of 2,128 sections cached** (the title page, translator's preface and first sections of Adi Parva). After the first 24 sections the Wayback Machine began returning **HTTP 429 Too Many Requests** for this network (headers `X-AS: 212238`, `X-RL: 0`), and stayed rate-limited for the rest of the run even at 1 request per 1.2 s with 2 workers and Retry-After backoff. The harvester is resumable and throttled; re-running it when the Wayback rate limit clears will fill the remaining sections.
 
 ## Files
 
@@ -37,6 +37,6 @@ Kisari Mohan Ganguli translation (1883–1896) is in the public domain. `license
 
 ## Gaps / notes
 
-- 2,103 sections remain uncached because of the Wayback 429 rate limit (see Status).
+- 2,104 sections remain uncached because of the Wayback 429 rate limit (see Status).
 - The site's `/rajaji/` (Rajaji's Mahabharata retelling), `/stories/` and `/articles/` were not harvested.
 - The same Ganguli translation is also on sacred-texts.com (owned by another source thread); this source keeps the mahabharataonline.com provenance.
