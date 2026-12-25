@@ -8,10 +8,10 @@ re-run the merge after rebuilding a part.
 | Part | Present | Beings | Relations |
 |---|---|---|---|
 | cosmogony | yes | 682 | 2130 |
-| dynasties | yes | 869 | 2121 |
-| rishis | yes | 516 | 1145 |
+| dynasties | yes | 1272 | 3350 |
+| rishis | yes | 519 | 1232 |
 
-Totals: **1794 beings**, **5072 relations**.
+Totals: **2149 beings**, **6149 relations**.
 
 ## Files
 
@@ -31,12 +31,12 @@ Totals: **1794 beings**, **5072 relations**.
 
 ## Conflicts
 
-- type: 89
-- description: 273
-- name: 10
-- name_sa: 13
-- generation: 127
-- duplicate relations: 324
+- type: 99
+- description: 324
+- name: 24
+- name_sa: 29
+- generation: 149
+- duplicate relations: 563
 - dangling relations: 0
 - invalid relations: 0
 

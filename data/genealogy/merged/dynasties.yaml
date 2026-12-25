@@ -6,56 +6,59 @@ parts:
     relations: 2130
   dynasties:
     present: true
-    beings: 869
-    relations: 2121
+    beings: 1272
+    relations: 3350
   rishis:
     present: true
-    beings: 516
-    relations: 1145
+    beings: 519
+    relations: 1232
 totals:
-  beings: 1794
-  relations: 5072
+  beings: 2149
+  relations: 6149
 by_type:
-  apsara: 13
-  asura: 77
+  apsara: 14
+  asura: 78
   avatar: 35
-  deva: 155
-  devi: 102
+  deva: 154
+  devi: 100
   gandharva: 6
-  human: 51
-  king: 764
+  human: 88
+  king: 1088
   kinnara: 2
-  manu: 17
+  manu: 16
   naga: 27
-  other: 136
+  other: 137
   pitri: 5
-  prajapati: 19
+  prajapati: 18
   rakshasa: 26
-  rishi: 352
+  rishi: 348
   yaksha: 7
 by_relation:
   created_by: 21
-  daughter_of: 273
-  descended_from: 8
-  father_of: 1402
-  guru_of: 239
-  incarnation_of: 39
-  mother_of: 616
-  shishya_of: 239
-  sibling_of: 92
-  son_of: 1746
-  spouse_of: 397
+  daughter_of: 306
+  descended_from: 14
+  father_of: 1734
+  guru_of: 271
+  incarnation_of: 40
+  mother_of: 763
+  shishya_of: 271
+  sibling_of: 104
+  son_of: 2194
+  spouse_of: 431
 by_confidence:
-  high: 4775
+  high: 5862
   low: 4
-  medium: 293
+  medium: 283
 lineages:
+- root: devayani
+  name: Devayani
+  members: 213
 - root: dhritarashtra
   name: Dhritarashtra
   members: 102
 - root: manyu
   name: Manyu
-  members: 79
+  members: 83
 - root: nahusha
   name: Nahusha
   members: 64
@@ -71,9 +74,9 @@ lineages:
 - root: pandu
   name: Pandu
   members: 42
-- root: pururavas
-  name: Pururavas
-  members: 24
+- root: ila-manu
+  name: Ila
+  members: 28
 - root: khaninetra
   name: Khaninetra
   members: 22
@@ -89,12 +92,12 @@ lineages:
 - root: senajit
   name: Senajit
   members: 16
+- root: ahuka
+  name: Ahuka
+  members: 15
 - root: anga
   name: Anga
   members: 15
-- root: devayani
-  name: Devayani
-  members: 12
 - root: alarka
   name: Alarka
   members: 11
@@ -113,7 +116,13 @@ lineages:
 - root: nriga
   name: Nriga
   members: 7
-- root: nabhaga-manu
+- root: pradyumna
+  name: Pradyumna
+  members: 7
+- root: bhishmaka
+  name: Bhishmaka
+  members: 6
+- root: nabhaga
   name: Nabhaga
   members: 6
 - root: nipa-dvimidha
@@ -134,9 +143,9 @@ lineages:
 - root: vitihotra-narishyanta
   name: Vitihotra
   members: 4
+- root: jayasena-avanti
+  name: Jayasena
+  members: 3
 - root: ketuman-kashi
   name: Ketuman
-  members: 3
-- root: satyahita
-  name: Satyahita
   members: 3
